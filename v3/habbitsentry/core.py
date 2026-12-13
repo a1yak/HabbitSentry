@@ -55,26 +55,37 @@ STALE_BEFORE_MS = int(STALE_BEFORE.timestamp() * 1000)
 # Keyword sets (English + Lithuanian + Russian). Matching is done on
 # accent-stripped, lower-cased tokens; see classify_filename().
 # --------------------------------------------------------------------------
+# Three kinds of keyword per category:
+#   *_KEYWORDS  English words: whole token, or prefix/suffix of a concatenated token
+#               when the keyword has 4+ letters ('passportscan', 'swedbank').
+#   *_STEMS     Lithuanian/Russian stems: prefix of a token only, so every inflected
+#               form matches ('sutart' -> sutartis, sutarties, sutarti).
+#   *_WHOLE     short inflected forms that are only safe as whole tokens
+#               ('paso' but not 'pasaka'; 'банк' but not 'банкет').
 SENSITIVE_KEYWORDS = {
-    # English
-    "passport", "bank", "salary", "invoice", "contract", "tax", "id", "identity",
-    "cv", "resume", "payslip", "statement",
+    "passport", "passports", "bank", "salary", "salaries", "invoice", "contract", "tax", "id",
+    "identity", "cv", "resume", "payslip", "statement",
+}
+SENSITIVE_STEMS = {
     # Lithuanian
-    "pasas", "tapatybe", "saskaita", "saskaitos", "sutartis", "atlyginimas",
-    "mokesciai", "deklaracija", "israsas",
+    "tapatyb", "saskait", "sutart", "atlyginim", "mokesc", "deklaracij", "isras",
     # Russian
-    "паспорт", "банк", "зарплата", "счет", "договор", "налог", "резюме", "выписка",
+    "паспорт", "зарплат", "договор", "налог", "выписк", "резюме", "банков",
+}
+SENSITIVE_WHOLE = {
+    "pasas", "paso", "pasa", "pase", "pasu",
+    "банк", "банка", "банке", "банку", "счет", "счета", "счете", "счету", "счетом",
 }
 CREDENTIAL_KEYWORDS = {
-    # English
     "password", "passwords", "passwd", "pwd", "credential", "credentials",
     "login", "logins", "accounts", "wallet", "secret", "secrets", "seedphrase",
     "mnemonic",
-    # Lithuanian
-    "slaptazodis", "slaptazodziai", "prisijungimai", "prisijungimas",
-    # Russian
-    "пароль", "пароли", "логин", "логины",
 }
+CREDENTIAL_STEMS = {
+    "slaptazod", "prisijungim",   # Lithuanian
+    "парол", "логин",             # Russian
+}
+CREDENTIAL_WHOLE = set()
 # Keywords shorter than this are only matched as whole tokens.
 MIN_AFFIX_KEYWORD_LEN = 4
 
@@ -165,12 +176,16 @@ def tokenize_filename(stem):
 
 _NORM_SENSITIVE = {_normalise(k) for k in SENSITIVE_KEYWORDS}
 _NORM_CREDENTIAL = {_normalise(k) for k in CREDENTIAL_KEYWORDS}
+_STEM_SENSITIVE = {_normalise(k) for k in SENSITIVE_STEMS}
+_STEM_CREDENTIAL = {_normalise(k) for k in CREDENTIAL_STEMS}
+_WHOLE_SENSITIVE = {_normalise(k) for k in SENSITIVE_WHOLE}
+_WHOLE_CREDENTIAL = {_normalise(k) for k in CREDENTIAL_WHOLE}
 
 
 def _token_matches(token, keywords):
-    """Whole-token match, or (v3 fix) keyword as prefix/suffix of a concatenated
-    token for keywords of length >= 4. 'passportscan' and 'scanpassport' match
-    'passport'; 'video' does not match 'id'; 'embankment' does not match 'bank'."""
+    """English keywords: whole token, or prefix/suffix of a concatenated token for
+    keywords of 4+ letters. 'passportscan' and 'scanpassport' match 'passport';
+    'video' does not match 'id'; 'embankment' does not match 'bank'."""
     if token in keywords:
         return True
     for kw in keywords:
@@ -178,6 +193,21 @@ def _token_matches(token, keywords):
             if token.startswith(kw) or token.endswith(kw):
                 return True
     return False
+
+
+def _token_matches_stem(token, stems, whole):
+    """Lithuanian/Russian: inflected forms via stem prefix, short forms whole-token only."""
+    if token in whole:
+        return True
+    return any(token.startswith(stem) for stem in stems)
+
+
+def _is_sensitive_token(t):
+    return _token_matches(t, _NORM_SENSITIVE) or _token_matches_stem(t, _STEM_SENSITIVE, _WHOLE_SENSITIVE)
+
+
+def _is_credential_token(t):
+    return _token_matches(t, _NORM_CREDENTIAL) or _token_matches_stem(t, _STEM_CREDENTIAL, _WHOLE_CREDENTIAL)
 
 
 def classify_filename(name):
@@ -193,8 +223,8 @@ def classify_filename(name):
     stem = name[: len(name) - len(Path(name).suffix)] if Path(name).suffix else name
     tokens = tokenize_filename(stem)
     is_archive = ext in ARCHIVE_EXTENSIONS
-    is_sensitive = ext in DOCUMENT_EXTENSIONS and any(_token_matches(t, _NORM_SENSITIVE) for t in tokens)
-    is_credential = ext in PLAINTEXT_EXTENSIONS and any(_token_matches(t, _NORM_CREDENTIAL) for t in tokens)
+    is_sensitive = ext in DOCUMENT_EXTENSIONS and any(_is_sensitive_token(t) for t in tokens)
+    is_credential = ext in PLAINTEXT_EXTENSIONS and any(_is_credential_token(t) for t in tokens)
     return is_sensitive, is_credential, is_archive
 
 
@@ -373,7 +403,7 @@ class Scanner:
 
     def _win_bitlocker(self):
         """Non-admin probe via the Shell 'BitLockerProtection' volume property;
-        falls back to manage-bde when elevated."""
+        falls back to Get-BitLockerVolume when elevated."""
         drive = os.environ.get("SystemDrive", "C:")
         out = _powershell(
             "(New-Object -ComObject Shell.Application).NameSpace('%s').Self."
@@ -389,10 +419,13 @@ class Scanner:
             if code in (0, 2, 4, 5, 8):
                 return False
         if is_elevated():
-            out = _run(["manage-bde", "-status", drive])
-            if out:
-                self.diagnostics["bitlocker_source"] = "manage-bde"
-                return "Protection On" in out or "Apsauga įjungta" in out or "Защита включена" in out
+            # ProtectionStatus is an enum; PowerShell prints its English name
+            # ('On'/'Off') regardless of the Windows display language.
+            out = _powershell("(Get-BitLockerVolume -MountPoint '%s').ProtectionStatus" % drive)
+            self.diagnostics["bitlocker_ps_status"] = (out or "").strip()
+            if out and out.strip() in ("On", "Off"):
+                self.diagnostics["bitlocker_source"] = "Get-BitLockerVolume"
+                return out.strip() == "On"
         return UNKNOWN
 
     def _win_lock_timeout(self):

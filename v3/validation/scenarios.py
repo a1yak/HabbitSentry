@@ -156,6 +156,12 @@ def s_files_localized(h):
     touch(h / "Desktop", ["slaptažodžiai.txt", "паспорт.pdf", "sąskaita_faktūra.pdf"])
 
 
+def s_files_localized_inflected(h):
+    # Inflected Lithuanian/Russian forms, as people actually name files.
+    touch(h / "Desktop", ["Paso_kopija.pdf", "Darbo_sutarties_kopija.pdf"])
+    touch(h / "Downloads", ["выписки.pdf", "slaptažodžių_sąrašas.txt"])
+
+
 def s_pass_same_site_paths(h):
     # Same user name on three paths of ONE site must not count as reuse.
     login_db(h, [
@@ -200,6 +206,8 @@ SCENARIOS = [
      ["WARN_PASS_REUSE", "WARN_BROWSER_VAULT_ONLY", "WARN_NO_PASSWORD_MANAGER"], False),
     ("files_localized", s_files_localized, ["File Organization"],
      ["ERR_FILE_PLAINTEXT_CRED", "WARN_FILE_SENSITIVE_DESKTOP"], True),
+    ("files_localized_inflected", s_files_localized_inflected, ["File Organization"],
+     ["ERR_FILE_PLAINTEXT_CRED", "WARN_FILE_SENSITIVE_DESKTOP", "WARN_FILE_SENSITIVE_DOWNLOADS"], True),
     ("pass_same_site_paths", s_pass_same_site_paths, ["Password Management"],
      ["WARN_BROWSER_VAULT_ONLY", "WARN_NO_PASSWORD_MANAGER"], True),
     ("pass_never_save", s_pass_never_save, ["Password Management"],

@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "validation"))
 
 from habbitsentry.core import Scanner  # noqa: E402
 from scenarios import SCENARIOS  # noqa: E402
+import filename_cases  # noqa: E402
 
 
 def main():
@@ -88,11 +89,14 @@ def main():
     print("\nOverall: TP=%d FP=%d FN=%d  precision=%.2f recall=%.2f" % (tot[0], tot[1], tot[2], p, rc))
     print("Results written to", out_dir)
 
+    print()
+    name_errors = filename_cases.run()
+
     if args.keep:
         print("Seeded environments kept in", work)
     else:
         shutil.rmtree(work, ignore_errors=True)
-    return 0 if tot[1] == 0 and tot[2] == 0 else 1
+    return 0 if tot[1] == 0 and tot[2] == 0 and not name_errors else 1
 
 
 if __name__ == "__main__":
