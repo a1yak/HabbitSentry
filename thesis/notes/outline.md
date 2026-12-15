@@ -139,11 +139,11 @@ that section is edited anyway.
 
 ## 5. Questions for Anton (answer inline; they are also listed in STATE.md)
 - **Q1.** Is the chapter order of GOAL D1 right (Methodology *before* the technical chapter), even though the
-  instrument is described after the experiments that use it? The alternative is Instrument → Methodology.
+  instrument is described after the experiments that use it? The alternative is Instrument → Methodology. - Yes the order is fine.
 - **Q2.** May 1.11–1.12 be condensed by about 2.5 pages (GOAL rule 3 says keep wording unless needed)? Without it
-  the report reaches about 37–38 pages before the bibliography.
+  the report reaches about 37–38 pages before the bibliography. - UP to you, difference in 1-3 pages is not critical in this case. The requirement is set not to have 2x times larger document
 - **Q3.** The supervisor's DAMSS 2026 poster PDF could not be fetched by the earlier research. Please put it in
-  `thesis/inputs/` (or a summary of its method). Section 1.14 cites it only for what can be verified.
-- **Q4.** Accept the classes C1–C6 and the detector names D0–D4 above?
+  `thesis/inputs/` (or a summary of its method). Section 1.14 cites it only for what can be verified. - PUT there. 
+- **Q4.** Accept the classes C1–C6 and the detector names D0–D4 above? - YES.
 - **Q5.** Does the experiment design need ethics approval at VILNIUS TECH? The Ethics section will state what
-  is decided; until then it says `[TBD]`.
+  is decided; until then it says `[TBD]`. - No it does not need an approval.
