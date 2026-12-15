@@ -55,6 +55,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 ## Decisions log
 <!-- Short, dated. Anything decided that a later run must respect. -->
 - 2026-12-15 Anton: commit straight to main from now on, no branches or pull requests (GOAL §5 rule 6 updated).
+- 2026-12-15 Anton reversed the line above: keep GOAL §5 rule 6 as written. Every change goes on a branch from latest main with a pull request; Anton merges. Never push to main.
 - 2026-12-15 Anton chose to keep the thesis files in the public HabbitSentry repo.
 - 2026-12-15 Start from the MRW2 report. Edit a working copy of the original .docx so the university formatting is preserved.
 - 2026-12-14 The LightGBM ranker moves to future work (too few labelled profiles). Self-assessment is a comparison condition only.
