@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-15 by Anton (initial)
+Last updated: 2026-12-15 19:30 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -16,8 +16,8 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | ID | Task | Deliverable | Status | Owner | Depends on | Output / notes |
 |---|---|---|---|---|---|---|
 | H00 | Put MRW2 .docx, MRW1 .docx, supervisor feedback, research report and v3 changes into `thesis/inputs/` | — | DONE | Anton | — | Added 2026-12-15 at Anton's request: MRW2 .docx (as MRW2_AntonAliaksandrau.docx), supervisor_feedback.md, HabbitSentry_v3_changes.md, research_report_restructuring.md. MRW1 .docx not provided. |
-| T01 | Create the working copy from MRW2. Check that it can be unpacked, edited, re-zipped and rendered without changes. Record the style sheet (style names of headings, body text, captions, lists, tables) in `thesis/notes/styles.md` | D1 | TODO | agent | H00 | |
-| T02 | **GATE.** Restructuring outline `thesis/notes/outline.md`: map every MRW2 section to the new structure (keep / edit / move / new), list the new sections with 2–3 bullet contents each, and set a page budget per chapter | D1 | TODO | agent | T01 | |
+| T01 | Create the working copy from MRW2. Check that it can be unpacked, edited, re-zipped and rendered without changes. Record the style sheet (style names of headings, body text, captions, lists, tables) in `thesis/notes/styles.md` | D1 | DONE | agent | H00 | 2026-12-15: `thesis/MRW3_AntonAliaksandrau.docx` (MRW2 + safe run merge only; render pixel-identical, 26 pp.), `thesis/notes/styles.md` (style sheet, editing method, 7 known MRW2 inconsistencies), `thesis/tools/docx_safe_merge_runs.py`, `thesis/build/MRW3_latest.pdf`. DONE because it is a mechanical, verified copy with no content change. |
+| T02 | **GATE.** Restructuring outline `thesis/notes/outline.md`: map every MRW2 section to the new structure (keep / edit / move / new), list the new sections with 2–3 bullet contents each, and set a page budget per chapter | D1 | REVIEW | agent | T01 | 2026-12-15: `thesis/notes/outline.md` (section map keep/edit/move/new for every MRW2 section, new sections with contents, page budget 35 pp., Exp 1 classes C1–C6 proposal, questions Q1–Q5). Gate: waits for Anton (H01). |
 | T03 | Introduction: new problem statement, object, aim, objectives, RQs, novelty, practical value, thesis structure | D1 | TODO | agent | T02 DONE | |
 | T04a | Related work: new section on sensitive-data detection beyond keywords | D1 | TODO | agent | T02 DONE | |
 | T04b | Related work: new section on validity of competency measurement (self-report, AHP/BWM, fuzzy, supervisor's DAMSS poster) | D1 | TODO | agent | T02 DONE | |
@@ -47,10 +47,17 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | H02 | Re-run the 4 posture environments with v3 and add the results | D1 | TODO | Anton | — | |
 | H03 | Recruit experts; decide on the supervisor email | — | TODO | Anton | — | |
 | H04 | Check the 20% label sample of the pilot corpus | D2 | TODO | Anton | T09 | |
+| H05 | Put the supervisor's DAMSS 2026 poster PDF (ID IV-08) into `thesis/inputs/`, or a short summary of its method | D1 | TODO | Anton | — | Added by agent 2026-12-15: needed for T04b; the poster could not be fetched automatically. |
 
 ## Blockers and questions for Anton
 <!-- The agent adds items here and never deletes them. Anton answers inline and marks them RESOLVED. -->
-- (none yet)
+- 2026-12-15 (T02) **Gate H01:** please review `thesis/notes/outline.md` and set T02 to DONE (or comment). Every chapter task (T03–T07) and therefore the Exp 1 work (T08+) waits on it.
+- 2026-12-15 (T02) Q1: keep GOAL's order Methodology (Ch. 2) before the instrument chapter (Ch. 3), or put the instrument first?
+- 2026-12-15 (T02) Q2: may MRW2 sections 1.11–1.12 be condensed by about 2.5 pages? Otherwise the report is about 37–38 pages before the bibliography.
+- 2026-12-15 (T02) Q3 / H05: the DAMSS 2026 poster PDF is needed for section 1.14; it cannot be fetched automatically.
+- 2026-12-15 (T02) Q4: accept Exp 1 classes C1–C6 and detector names D0–D4 as proposed in outline.md?
+- 2026-12-15 (T02) Q5: is ethics approval needed? Until decided, the Ethics section will carry a [TBD].
+- 2026-12-15 (T01) Note: the Word table of contents is a field that the PDF renderer does not refresh; after headings change it must be updated in Word (planned in T18).
 
 ## Decisions log
 <!-- Short, dated. Anything decided that a later run must respect. -->
@@ -64,3 +71,5 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | Run (UTC) | Tasks touched | Result | Next suggested task |
 |---|---|---|---|
 | — | — | — | H00, then T01 |
+| 2026-12-15 18:31 | T01 → DONE | Working copy + style sheet; skill merge_runs.py alters TOC rendering, so a safe merger is used (see styles.md). PR #3. | T02 |
+| 2026-12-15 18:31 (same run) | T02 → REVIEW | Outline with section map, page budget (35 pp.) and Q1–Q5; added H05 (poster PDF). | Waiting for gate H01 (T02 DONE); no agent task is available until then |
