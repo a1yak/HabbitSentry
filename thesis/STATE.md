@@ -16,7 +16,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | ID | Task | Deliverable | Status | Owner | Depends on | Output / notes |
 |---|---|---|---|---|---|---|
 | H00 | Put MRW2 .docx, MRW1 .docx, supervisor feedback, research report and v3 changes into `thesis/inputs/` | — | DONE | Anton | — | Added 2026-12-15 at Anton's request: MRW2 .docx (as MRW2_AntonAliaksandrau.docx), supervisor_feedback.md, HabbitSentry_v3_changes.md, research_report_restructuring.md. MRW1 .docx not provided. |
-| T01 | Create the working copy from MRW2. Check that it can be unpacked, edited, re-zipped and rendered without changes. Record the style sheet (style names of headings, body text, captions, lists, tables) in `thesis/notes/styles.md` | D1 | TODO | agent | H00 | |
+| T01 | Create the working copy from MRW2. Check that it can be unpacked, edited, re-zipped and rendered without changes. Record the style sheet (style names of headings, body text, captions, lists, tables) in `thesis/notes/styles.md` | D1 | DOING | agent | H00 | Started 2026-12-15 18:40 UTC |
 | T02 | **GATE.** Restructuring outline `thesis/notes/outline.md`: map every MRW2 section to the new structure (keep / edit / move / new), list the new sections with 2–3 bullet contents each, and set a page budget per chapter | D1 | TODO | agent | T01 | |
 | T03 | Introduction: new problem statement, object, aim, objectives, RQs, novelty, practical value, thesis structure | D1 | TODO | agent | T02 DONE | |
 | T04a | Related work: new section on sensitive-data detection beyond keywords | D1 | TODO | agent | T02 DONE | |
