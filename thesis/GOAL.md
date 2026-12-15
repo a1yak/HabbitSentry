@@ -64,7 +64,7 @@ MRW3 is done when every item below is checked and Anton has accepted it in STATE
 3. Keep the existing MRW1/MRW2 wording unless a task requires changing it. When it must change, edit the sentence; do not rewrite whole sections.
 4. Do not send anything to anyone. Do not contact the supervisor or experts, and do not post anywhere.
 5. As the first point mentions not to invent data, however, it means not to imagine and put the fake numbers or anything like that in the work. If the situation asks for the data/results, create an synthetic environment, run scripts there and collect the real results from there.
-6. Every change goes in a commit whose message names the task ID. The commit should be done in separate branch and pull request opened to main and the user must be notified. Branch must be created, of course, from the latest version of main, by fetching/pulling, like in standard software engineering teams.
+6. Every change goes in a commit whose message names the task ID. Commit and push straight to `main`: pull the latest `main` before starting and before each push, never force-push, and do not create branches or pull requests.
  
 ## 6. Things only Anton can do (the agent lists them, never attempts them)
 - Put the original files into `thesis/inputs/` (prerequisite task H00).
