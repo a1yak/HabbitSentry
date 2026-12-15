@@ -1,0 +1,65 @@
+# STATE — MRW3 progress ledger (the agent keeps this updated)
+
+Last updated: 2026-12-15 by Anton (initial)
+Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
+
+## Task board
+- **Status values:**
+  - TODO;
+  - DOING;
+  - DONE;
+  - BLOCKED;
+  - REVIEW: the agent has finished the task and it waits for Anton's acceptance.
+- **Size rule:** one task fits in about 30–45 minutes of agent work and leaves a usable result on its own.
+- **GATE:** later tasks may not start until Anton marks the gate task DONE.
+
+| ID | Task | Deliverable | Status | Owner | Depends on | Output / notes |
+|---|---|---|---|---|---|---|
+| H00 | Put MRW2 .docx, MRW1 .docx, supervisor feedback, research report and v3 changes into `thesis/inputs/` | — | DONE | Anton | — | Added 2026-12-15 at Anton's request: MRW2 .docx (as MRW2_AntonAliaksandrau.docx), supervisor_feedback.md, HabbitSentry_v3_changes.md, research_report_restructuring.md. MRW1 .docx not provided. |
+| T01 | Create the working copy from MRW2. Check that it can be unpacked, edited, re-zipped and rendered without changes. Record the style sheet (style names of headings, body text, captions, lists, tables) in `thesis/notes/styles.md` | D1 | TODO | agent | H00 | |
+| T02 | **GATE.** Restructuring outline `thesis/notes/outline.md`: map every MRW2 section to the new structure (keep / edit / move / new), list the new sections with 2–3 bullet contents each, and set a page budget per chapter | D1 | TODO | agent | T01 | |
+| T03 | Introduction: new problem statement, object, aim, objectives, RQs, novelty, practical value, thesis structure | D1 | TODO | agent | T02 DONE | |
+| T04a | Related work: new section on sensitive-data detection beyond keywords | D1 | TODO | agent | T02 DONE | |
+| T04b | Related work: new section on validity of competency measurement (self-report, AHP/BWM, fuzzy, supervisor's DAMSS poster) | D1 | TODO | agent | T02 DONE | |
+| T04c | Related work: new sections on static vs temporal data and on GenAI privacy and advice quality | D1 | TODO | agent | T02 DONE | |
+| T04d | Related work: rewrite research gaps and summary; small edits so rules are presented as the baseline | D1 | TODO | agent | T04a–c | |
+| T05a | Methodology: research design, RQs and hypotheses table, Experiment 1 design | D1 | TODO | agent | T03 | |
+| T05b | Methodology: Experiments 2 and 3 design | D1 | TODO | agent | T05a | |
+| T05c | Methodology: statistics, ethics, threats to validity, schedule | D1 | TODO | agent | T05b | |
+| T06a | Technical part: rework MRW2 Chapter 2 into the "research instrument" chapter and update the algorithms to v3 | D1 | TODO | agent | T02 DONE | |
+| T06b | Technical part: v3 re-validation table, data-source privacy table, list of instrument extensions; LightGBM section moved to future work | D1 | TODO | agent | T06a | |
+| T07 | Research results chapter skeleton with placeholder tables; Conclusions draft | D1 | TODO | agent | T05c | |
+| T08 | Exp 1 corpus generator (templates, EN/LT/RU, C1–C6) and manifest | D2 | TODO | agent | T05a | |
+| T09 | Generate pilot corpus (150 files) and list a 20% sample for Anton to check | D2 | TODO | agent | T08 | |
+| T10 | Detectors D0 and D1 | D2 | TODO | agent | T09 | |
+| T11 | Detector D3 | D2 | TODO | agent | T09 | |
+| T12 | Try installing Presidio, GLiNER and a local LLM; record what works; implement the ones that do | D2 | TODO | agent | T09 | |
+| T13 | Evaluation script: metrics, McNemar, bootstrap; output CSV tables | D2 | TODO | agent | T10, T11 | |
+| T14 | Fill the Experiment 1 results section and tables from the CSVs | D1 | TODO | agent | T07, T13 | |
+| T15 | Reference verification pass (every new entry resolves, metadata correct) | D1 | TODO | agent | T04d, T05c | |
+| T16 | Citation and bibliography consistency check | D1 | TODO | agent | T15 | |
+| T17 | Review every remaining [TBD]: fill it or mark it "planned for semester 4" | D1 | TODO | agent | T14 | |
+| T18 | Style, formatting and length pass against GOAL §4 D1 | D1 | TODO | agent | T17 | |
+| T19 | Presentation slides | D3 | TODO | agent | T14 | |
+| T20 | Speech script | D3 | TODO | agent | T19 | |
+| T21 | 15 defence questions with answers | D4 | TODO | agent | T18 | |
+| H01 | Accept the T02 outline (or comment on it) | D1 | TODO | Anton | T02 | |
+| H02 | Re-run the 4 posture environments with v3 and add the results | D1 | TODO | Anton | — | |
+| H03 | Recruit experts; decide on the supervisor email | — | TODO | Anton | — | |
+| H04 | Check the 20% label sample of the pilot corpus | D2 | TODO | Anton | T09 | |
+
+## Blockers and questions for Anton
+<!-- The agent adds items here and never deletes them. Anton answers inline and marks them RESOLVED. -->
+- (none yet)
+
+## Decisions log
+<!-- Short, dated. Anything decided that a later run must respect. -->
+- 2026-12-15 Anton: commit straight to main from now on, no branches or pull requests (GOAL §5 rule 6 updated).
+- 2026-12-15 Anton chose to keep the thesis files in the public HabbitSentry repo.
+- 2026-12-15 Start from the MRW2 report. Edit a working copy of the original .docx so the university formatting is preserved.
+- 2026-12-14 The LightGBM ranker moves to future work (too few labelled profiles). Self-assessment is a comparison condition only.
+
+## Run log (keep the last 10; older runs are compressed into one line)
+| Run (UTC) | Tasks touched | Result | Next suggested task |
+|---|---|---|---|
+| — | — | — | H00, then T01 |
