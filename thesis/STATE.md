@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-15 by Anton (initial)
+Last updated: 2026-12-15 19:05 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -16,8 +16,8 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | ID | Task | Deliverable | Status | Owner | Depends on | Output / notes |
 |---|---|---|---|---|---|---|
 | H00 | Put MRW2 .docx, MRW1 .docx, supervisor feedback, research report and v3 changes into `thesis/inputs/` | — | DONE | Anton | — | Added 2026-12-15 at Anton's request: MRW2 .docx (as MRW2_AntonAliaksandrau.docx), supervisor_feedback.md, HabbitSentry_v3_changes.md, research_report_restructuring.md. MRW1 .docx not provided. |
-| T01 | Create the working copy from MRW2. Check that it can be unpacked, edited, re-zipped and rendered without changes. Record the style sheet (style names of headings, body text, captions, lists, tables) in `thesis/notes/styles.md` | D1 | DOING | agent | H00 | Started 2026-12-15 18:40 UTC |
-| T02 | **GATE.** Restructuring outline `thesis/notes/outline.md`: map every MRW2 section to the new structure (keep / edit / move / new), list the new sections with 2–3 bullet contents each, and set a page budget per chapter | D1 | TODO | agent | T01 | |
+| T01 | Create the working copy from MRW2. Check that it can be unpacked, edited, re-zipped and rendered without changes. Record the style sheet (style names of headings, body text, captions, lists, tables) in `thesis/notes/styles.md` | D1 | DONE | agent | H00 | 2026-12-15: `thesis/MRW3_AntonAliaksandrau.docx` (MRW2 + safe run merge only; render pixel-identical, 26 pp.), `thesis/notes/styles.md` (style sheet, editing method, 7 known MRW2 inconsistencies), `thesis/tools/docx_safe_merge_runs.py`, `thesis/build/MRW3_latest.pdf`. DONE because it is a mechanical, verified copy with no content change. |
+| T02 | **GATE.** Restructuring outline `thesis/notes/outline.md`: map every MRW2 section to the new structure (keep / edit / move / new), list the new sections with 2–3 bullet contents each, and set a page budget per chapter | D1 | DOING | agent | T01 | Started 2026-12-15 19:05 UTC |
 | T03 | Introduction: new problem statement, object, aim, objectives, RQs, novelty, practical value, thesis structure | D1 | TODO | agent | T02 DONE | |
 | T04a | Related work: new section on sensitive-data detection beyond keywords | D1 | TODO | agent | T02 DONE | |
 | T04b | Related work: new section on validity of competency measurement (self-report, AHP/BWM, fuzzy, supervisor's DAMSS poster) | D1 | TODO | agent | T02 DONE | |
@@ -64,3 +64,4 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | Run (UTC) | Tasks touched | Result | Next suggested task |
 |---|---|---|---|
 | — | — | — | H00, then T01 |
+| 2026-12-15 18:31 | T01 → DONE | Working copy + style sheet; skill merge_runs.py alters TOC rendering, so a safe merger is used (see styles.md). PR #3. | T02 |
