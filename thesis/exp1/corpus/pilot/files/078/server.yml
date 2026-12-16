@@ -1,0 +1,8 @@
+database:
+  dsn: "mysql://grace96:6xtHTmCLTBkCc@portal.homelab.example.net:3306/data"
+  pool_size: 4
+services:
+  smsgate:
+    endpoint: https://api.smsgate.example.com/v1
+    api_key: d6a10ec00043eea7d7f6e2516f65bd4a
+    timeout: 14

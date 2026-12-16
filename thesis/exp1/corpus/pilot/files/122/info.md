@@ -1,0 +1,5 @@
+- Elektroninių valdžios vartų paskyra: prisijungimas ruta, slaptažodis Ziema1098!
+- Netflix - vartotojas darius / slaptažodis: obuolys18
+- e. dienynas	slaptažodis WrxKAUAY_Udhl1Ik
+- Pigu.lt: prisijungimas indre.home, slaptažodis F+fp41Nc3TI
+- Telia savitarna	slaptažodis Obuolys54

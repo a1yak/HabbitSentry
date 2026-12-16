@@ -1,0 +1,61 @@
+id,path,file_name,language,class,label,format,template,sha256,n_sensitive,sensitive_kinds
+001,files/001/New Text Document.md,New Text Document.md,ru,C4,0,md,c4_helpdesk,f58742c2d6134255e1b8b012f2a15932ffccac674dd4d525cae0d4b9953f6147,0,
+002,files/002/svarbu.txt,svarbu.txt,lt,C5,0,txt,c5_checksums,3cee454cd566891ca07b66ce6ea0a7b9b6604f1cbe5064a1ccd2dd3b6071a0f9,0,
+003,files/003/kopija.txt,kopija.txt,lt,C6,0,txt,c6_shopping,7b7cbe4537f556ba2e5536ad67d2db8e3770ced88ae29eeeecc38187081dd6c8,0,
+004,files/004/contract.env,contract.env,en,C2,1,env,c2_env,7f1bfa357efac416950cd2ba848e23959890d58e43a815b569d979d47e2dc23c,6,api_token;connection_string;password
+005,files/005/passwords (1).md,passwords (1).md,lt,C3,1,md,c3_card,6f14f4dfa5c89d0ec52f584c673c46213e2682d761c025f1c598b06fb5e32af1,2,card_cvc;card_number
+006,files/006/settings.md,settings.md,en,C6,0,md,c6_travel_plan,c0eb5470d09536ee9aa842a7a9d1cf845d77bc40baa05deda192011e8f152c94,0,
+007,files/007/backup.md,backup.md,ru,C6,0,md,c6_recipe,451b623f491ab5b5c2e4a4d1d7cd94390419baa0d83ca825138e80d2bd049509,0,
+008,files/008/dokumentai.conf,dokumentai.conf,lt,C2,1,conf,c2_config,1a411a10a09a34bdc0b9e4a3468f7375eb79540138ee44aa8b565b93ae342fa6,3,api_token;connection_string;password
+009,files/009/important (2).csv,important (2).csv,ru,C3,1,csv,c3_family_csv,9476232affc5855aebdcef731d431af3fe91a33d0b1c21007e754bf3e5d6ef14,4,personal_code
+010,files/010/info_2025.md,info_2025.md,en,C5,0,md,c5_changelog,e5218d68c29e0d1b55ef64a6ff9fd7f77e9b4fca4b06836b54f64d1b0d2e84d7,0,
+011,files/011/contract_draft.docx,contract_draft.docx,en,C4,0,docx,c4_policy,6bc0f139f1f15d4fe3876ccf8b8d73c7b3877ba5a0d879e1f2bf4feb3fd59d1e,0,
+012,files/012/реквизиты.txt,реквизиты.txt,ru,C4,0,txt,c4_login_howto,325108acc6abffebbe248e1ef4a8699c0a448dba2b14f762a7fbbdca21aa0706,0,
+013,files/013/config_2022.docx,config_2022.docx,en,C6,0,docx,c6_letter,a81842642acfbbccbb9b5c24f21b5bf27edc0bcbbc3a5b71e327a1f9b7209071,0,
+014,files/014/accounts.txt,accounts.txt,ru,C6,0,txt,c6_travel_plan,3f06c36c4c7543b7f966237e9d5beffae3f2fd922a21611ca12bbe298c3b5a45,0,
+015,files/015/temp.txt,temp.txt,en,C3,1,txt,c3_bank,adf42f8b2260d0d444f72c76450af97b9bd7a063c28dba7fa28e9c5fb8c38356,1,iban
+016,files/016/поездка_2021.txt,поездка_2021.txt,ru,C4,0,txt,c4_policy,2cfa7610a0de34ac9a1b13f7617e96975111b9be0761206879f74930cac6e20a,0,
+017,files/017/shopping (1).docx,shopping (1).docx,en,C2,1,docx,c2_api_list,a23c666286f29ec9a4c39b8d465368f4ece2fb87503fdf2ef00f3d403040cacd,2,api_token
+018,files/018/совещание_2020.txt,совещание_2020.txt,ru,C3,1,txt,c3_bank,480c22210581ce9d253d3221b6d7997a98b4c236251cc9b1c6ca628d6e916fbb,2,bank_account;tax_id
+019,files/019/bank.txt,bank.txt,ru,C1,1,txt,c1_wifi,d57bdfccf6ae0f7678f849a6b29b6ab6683ce9cc3a98b3e95f5726bd023a3c59,2,password
+020,files/020/docs.txt,docs.txt,en,C5,0,txt,c5_checksums,a98cc0dcca335f7448801db04ee19b3ca4269ad35d2ed915d85d38950dea2d22,0,
+021,files/021/meeting.txt,meeting.txt,en,C2,1,txt,c2_ssh,0115b8b2c3cb3d4eb75181a6b6d7772da0d986a49bdfb8c996ca35bfda0d5d33,2,password
+022,files/022/data (3).txt,data (3).txt,ru,C3,1,txt,c3_form,b390fdc2d3522821ba4e51ff55d9d3f12b846e1af49eb5eb5e1aff45e9ea6067,3,id_document;personal_code;tax_id
+023,files/023/docs.docx,docs.docx,lt,C1,1,docx,c1_message,de8cbba7d9d29577bf73f047c00d65a8f7c8d17d8b9cb91dd3d7a9e1fed03238,1,password
+024,files/024/New Text Document.docx,New Text Document.docx,lt,C1,1,docx,c1_accounts_note,ffa142ccdd4f2b54cd8baa0d4d6b464368e8d26622da17e16507098ee802f2b3,3,password
+025,files/025/pastabos.md,pastabos.md,lt,C2,1,md,c2_server_blocks,fa3d62e038a223b22d088f0cecfbd53c874ea013ae448789886db458aa4a5804,3,password
+026,files/026/notes.md,notes.md,en,C6,0,md,c6_shopping,74fb058be4114501ba506763944a8bff1e49f4b41c96bd96bba9bd436669a45e,0,
+027,files/027/keys.txt,keys.txt,lt,C4,0,txt,c4_login_howto,1619613dd93e8c51076e093056023712bba16a5352a17a36f03b968fafaff727,0,
+028,files/028/personal.csv,personal.csv,en,C3,1,csv,c3_family_csv,b0ada515e75dd442fe0256b2caf9a7755bf1b3f8d65e23ee5417c3d44365ce42,2,personal_code
+029,files/029/заметки.txt,заметки.txt,ru,C6,0,txt,c6_shopping,7478173b0ee0c25982540a9ff00bfaf97b1fd83d490b83e45b3e336b6e326fbd,0,
+030,files/030/pasas_old.docx,pasas_old.docx,lt,C3,1,docx,c3_travel,8280e1dbc8841b58377b8c03d85947edec9ab38029e12efaa98373c2cae71128,1,id_document
+031,files/031/passwords.csv,passwords.csv,ru,C1,1,csv,c1_csv,e7f41e38b738d815b89d143084cd1b4095f3cd6399b073fba18aa28bbfc1594a,3,password
+032,files/032/docs_old.txt,docs_old.txt,lt,C4,0,txt,c4_course_notes,bb20c55a7c359788411eb41258cbea214fb6c2bdb5dee009c51d9fc0eab31256,0,
+033,files/033/draft (1).csv,draft (1).csv,lt,C3,1,csv,c3_family_csv,102a3515de107a0857d33d6bfd7a55c08186f182c7b71cf1a80e199dc20b36dc,2,personal_code
+034,files/034/misc.md,misc.md,lt,C4,0,md,c4_helpdesk,f71220ae9dbb7d135663e20a05d2dee546912817cf1b82b78208ede9ac08390b,0,
+035,files/035/important (3).md,important (3).md,en,C3,1,md,c3_travel,691f52748fca88e952e9f2808c5e9bac7ea81065e0c6b26c545bb7b6a9a495b8,1,id_document
+036,files/036/misc (2).csv,misc (2).csv,en,C6,0,csv,c6_books_csv,1643191a6ff6dba34cd54789e8a494f873c11bed3715edbad0efc62f89054175,0,
+037,files/037/list.md,list.md,ru,C2,1,md,c2_api_list,04c983d1c7756363b8db13f00939c6cc6b7f7568c2f2e069b36062df9860acc0,4,api_token
+038,files/038/accounts (3).csv,accounts (3).csv,lt,C1,1,csv,c1_csv,3c905053d5587ce0e18faf53557ab139ff493e63e72c1fd881c4e33d0a31316c,4,password
+039,files/039/temp.docx,temp.docx,lt,C6,0,docx,c6_letter,c3b25e4de68ea8755f9272ab12be802c9c5ac5fcdab949dc92aeabf1e84b9307,0,
+040,files/040/temp.md,temp.md,ru,C2,1,md,c2_server_blocks,5dd9151ba45e2439d3844b4dc8e0986cb36d5d1c87c597a65adb5df955cd057a,3,password
+041,files/041/darbas (1).csv,darbas (1).csv,lt,C5,0,csv,c5_orders,2db61cca87c826a02710ef26f4b2f1a977687252339a8b2e5fd7ceaae01ee786,0,
+042,files/042/notes.yml,notes.yml,ru,C5,0,yaml,c5_config,d7c1980c0d2a7da225453ab2f17af0f22a3154a1197a5e8fe553309361d57c02,0,
+043,files/043/настройки.md,настройки.md,ru,C2,1,md,c2_ssh,059c2549f2283d521258c2f9b9e134b8c688438f8bca5dca042ffc20c8b118a7,2,password
+044,files/044/keys.md,keys.md,ru,C1,1,md,c1_accounts_note,631851ca6d6a13c857c9273844dfd0e3a165aa600220afa4d54be4165f456d5e,4,password
+045,files/045/server.txt,server.txt,en,C6,0,txt,c6_meeting,fc99ae8db7c701ac3d732b18a12598664bbb72760669520b73c55506352dcbf0,0,
+046,files/046/accounts.md,accounts.md,lt,C2,1,md,c2_ssh,c7287744aad995a2d8e49571ce530a73a939d98a6de3c68b583850ab5d284e6d,2,password
+047,files/047/keys.json,keys.json,lt,C2,1,json,c2_json,d74724cc5388c69f91fbc66d3d7566e9e153bac7ebd66615938b057ffa6f075b,2,password
+048,files/048/important.md,important.md,lt,C6,0,md,c6_recipe,129253f01a30ef1bcedbaccf41f84325b29986db540a77cd37b85809cb99b711,0,
+049,files/049/draft (1).conf,draft (1).conf,ru,C2,1,conf,c2_config,1777fcc67b71b674adc85aa420d8158d38a65ef6e6184f44332ffa7599d0a5ee,3,api_token;connection_string;password
+050,files/050/logins (3).csv,logins (3).csv,ru,C6,0,csv,c6_books_csv,a4c920752af4bf5550e6d23305628efa2f3606ad6310f754a2f87b2432f33d19,0,
+051,files/051/id.csv,id.csv,ru,C5,0,csv,c5_orders,8b5225088e73c68893eb98f083927c52e18cc3c022e15ce05af9f43e6d5af6c1,0,
+052,files/052/backup.txt,backup.txt,en,C1,1,txt,c1_wifi,c88ddbf522dac5c8036196c73f366c7c631921976ca789208ad52f504c002570,1,password
+053,files/053/accounts.docx,accounts.docx,ru,C6,0,docx,c6_meeting,a8ae44db5ef84c680111ae5231322809a453af4ab09689e2933c36611d546e93,0,
+054,files/054/logins_old_2022.md,logins_old_2022.md,en,C4,0,md,c4_login_howto,09974cbfb0ebd0dda1826f8105f7d5d7654d21c58aaeb51af4ece24def528f94,0,
+055,files/055/notes.txt,notes.txt,lt,C6,0,txt,c6_meeting,5e8070ae4d6c4fbf7e1ce4224a43d003b32bf77b07c8a1f7ad6032dd17a08880,0,
+056,files/056/keys.docx,keys.docx,en,C1,1,docx,c1_message,da70fbf883ea76e0441625d4ab846fe01196530f19962a99ff082374d826e844,1,password
+057,files/057/family.txt,family.txt,en,C1,1,txt,c1_todo,3be35212933c8d2b2f3de6a2763b6fc313b3ebd260ce028fe726c59eed43f9e7,1,password
+058,files/058/dokumentai_2026.md,dokumentai_2026.md,lt,C6,0,md,c6_travel_plan,fac1c08b8767f778d847bacd7c02b54ebbea32eb39036e452f4a30bc4f7f2979,0,
+059,files/059/important.md,important.md,en,C2,1,md,c2_server_blocks,1d18c53458f87150015b9005a39367d7a7989a3721210ee7a6c901c0f925f6d0,3,password
+060,files/060/travel.txt,travel.txt,en,C4,0,txt,c4_course_notes,4c777c3cead725c2559c41aee92a3b80bc755b29129b9e02c5270d6b462c3703,0,

@@ -1,0 +1,8 @@
+Kaip prisijungti prie sistemos: studentų portalą
+1. Universiteto svetainėje atidarykite prisijungimo puslapį.
+2. Kaip vartotojo vardą įveskite savo studento numerį.
+3. Įveskite laikinąjį slaptažodį, kurį gavote el. paštu.
+4. Prisijungus pirmą kartą, sistema paprašys susikurti naują slaptažodį.
+5. Naujas slaptažodis turi skirtis nuo laikinojo, o jo ilgis turi būti ne mažesnis nei 8 simb.
+Pamiršus slaptažodį, spauskite nuorodą „Atkurti slaptažodį“; nuoroda bus išsiųsta į universiteto el. paštą.
+Dviejų veiksnių autentifikaciją galima įjungti paskyros nustatymuose.

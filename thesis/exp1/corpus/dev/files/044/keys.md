@@ -1,0 +1,4 @@
+- электронный дневник	пароль moskva6198!
+- Кинопоиск: логин pavel, пароль Uwzk2pbTx+KdKoU8n
+- Яндекс Почта	пароль Lyubov10*
+- Wildberries	пароль Os=4JuPkadf5UUVq

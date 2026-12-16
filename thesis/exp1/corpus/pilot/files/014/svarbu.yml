@@ -1,0 +1,18 @@
+app_id: "3784fcca-0722-482e-a1db-0f8ad4ea3ed8"
+title: "Mano nuotraukų biblioteka"
+version: "0.1.16"
+locale: "lt-LT"
+server:
+  host: "localhost"
+  port: 8000
+cache_dir: "C:/Users/Public/photos/cache"
+build: "a6cd80637d837cf73fa7d013b45850d1645df56d"
+features:
+  face_grouping: true
+  map_view: false
+  sync: false
+device_ids:
+  - 47b3bdaf-9ae1-4f0c-803c-055e10e8a685
+security:
+  password_min_length: 8
+  require_2fa: true

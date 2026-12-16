@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "servers": [
+    {
+      "name": "pi4",
+      "host": "192.0.2.187",
+      "port": 8443,
+      "user": "jonas_1983",
+      "auth": "kO4WqW%rKRiw"
+    },
+    {
+      "name": "media7",
+      "host": "nas.projektai.example.net",
+      "port": 2222,
+      "user": "ruta",
+      "auth": "meska20#"
+    }
+  ]
+}

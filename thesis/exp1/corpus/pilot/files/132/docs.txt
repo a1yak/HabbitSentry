@@ -1,0 +1,5 @@
+2bedb73dc53c5b8e325a519f61e4279650bc61b0  setup-0.19.38.exe
+4bcbefa87acd235b183d61cb9e1320adc12dc539  driver_1.0.24.msi
+60e94aeb24fe5b3af18f487896133a41f35a561c  ubuntu-24.04-desktop-amd64.iso
+f7fde0a467a39516d86982abdd169224096e0342  report_final.pdf
+1b0fc1fddff39c73677885ce0e6c05c07fa111ee  photos_2020.zip

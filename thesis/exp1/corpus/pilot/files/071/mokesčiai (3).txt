@@ -1,0 +1,8 @@
+Pakeitimų žurnalas
+
+## 1.18.24
+- b89f0b1 pridėta tamsi tema
+- 7f4b0ef pataisyta klaida paleidžiant
+- 1730a25bc569731341f86885d79d0a8c6d492d01 atnaujinti vertimai
+- 1058f0c pagreitinta paieška
+- 27343be0b5d0fff7195835de4fa7fae73c11d822 pašalinti nenaudojami paveikslėliai

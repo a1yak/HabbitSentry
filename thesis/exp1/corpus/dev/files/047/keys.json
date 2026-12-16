@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "servers": [
+    {
+      "name": "vps2",
+      "host": "db.namai.test",
+      "port": 8443,
+      "user": "paulius",
+      "auth": "*fzj4E4fqrH4ZXIV"
+    },
+    {
+      "name": "media5",
+      "host": "srv1.atsargine.example.com",
+      "port": 6379,
+      "user": "egle.home",
+      "auth": "sirdele262"
+    }
+  ]
+}

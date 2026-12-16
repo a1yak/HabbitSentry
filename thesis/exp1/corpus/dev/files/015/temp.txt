@@ -1,0 +1,4 @@
+Payment details for the rent
+Payee: Lucy Wright
+IBAN: GB17 YVQS 2881 5466 5678 79
+Reference: rent January

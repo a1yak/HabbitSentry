@@ -1,0 +1,4 @@
+Контрольные суммы MD5 скачанных файлов
+c782cbf0f5b471da0a883319573f98a9  backup_docs.tar.gz
+113369720d74ae5d5d4c036925779c83  report_final.pdf
+dc47a86a7e55ae47bbd58fb56c2c895a  ubuntu-24.04-desktop-amd64.iso

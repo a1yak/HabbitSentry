@@ -1,0 +1,10 @@
+Notes from the security course
+
+23/10/2024
+A long passphrase of four or five random words is easier to remember than a short complex password.
+Password reuse is dangerous: one leaked password opens every account that uses it.
+A password manager generates and stores a unique password for every site.
+Check whether your e-mail appeared in a data breach and change the passwords of affected accounts.
+Enable two-factor authentication for e-mail and banking first.
+Phishing pages copy the login form of a real site; always check the address bar.
+Security questions are weak because the answers are often public.

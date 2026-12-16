@@ -1,0 +1,6 @@
+Namų Wi-Fi
+Tinklas: Zyxel-4154
+Slaptažodis: Draugas26.
+
+Maršrutizatoriaus nustatymai: http://198.51.100.5
+Administratoriaus slaptažodis: DP3D?z8q9ZefWTU
