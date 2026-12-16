@@ -6,8 +6,8 @@ standard library; the generator also imports the HabbitSentry v3 keyword lists f
 repository.
 
 Status: the corpus generator (T08), the pilot corpus, the development set and the 20% label-check
-sample (T09) are ready. The detectors (T10–T12) and the evaluation script (T13) follow; this README
-is extended by each of those tasks.
+sample (T09), and detectors D0 and D1 (T10) are ready. D3 (T11), the model-based detectors D2/D4
+(T12) and the evaluation script (T13) follow; this README is extended by each of those tasks.
 
 ## Data
 
@@ -126,3 +126,27 @@ python3 thesis/exp1/generate_corpus.py --seed <other seed> --scale 0.4 --out the
 ```
 
 The same seed always produces byte-identical files (the .docx writer uses fixed ZIP timestamps).
+
+## Detectors
+
+| ID | Detector | Reads content | Implementation |
+|---|---|---|---|
+| D0 | File-name rules of HabbitSentry v3: flagged when v3 `classify_filename()` marks the name as a sensitive document or a plaintext credential file | no | `detectors.d0_filename` |
+| D1 | The same v3 keyword lists (sensitive and credential) applied to the text, tokenized line by line with the v3 tokenizer | yes | `detectors.d1_content_keywords` |
+
+D0 and D1 call the v3 code in `v3/habbitsentry/core.py` directly, so they use its keyword lists and
+matching rules unchanged; nothing is tuned on the pilot. Text extraction (`detectors.extract_text`)
+reads text files as UTF-8 and .docx files paragraph by paragraph.
+
+```bash
+python3 thesis/exp1/run_detectors.py --corpus thesis/exp1/corpus/pilot --detectors D0,D1
+```
+
+writes `outputs/pilot/D0.csv` and `outputs/pilot/D1.csv` (`id`, `prediction`, `seconds` = median of
+3 timed runs, `evidence` = matched keywords) and `outputs/pilot/run_info.json` (Python version and
+machine). The detectors receive only the path, name and content of a file, never the manifest.
+
+Note for the analysis: class C2 is defined as "no credential keyword of v3", so D1 cannot find C2
+files through credential keywords by construction; D1 can only flag a C2 file through a sensitive
+keyword. This is intended (C2 measures what keyword rules miss) and must be stated when D1's recall
+on C2 is reported.

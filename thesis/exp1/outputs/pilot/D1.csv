@@ -1,0 +1,151 @@
+id,prediction,seconds,evidence
+001,0,0.000372,
+002,0,0.000447,
+003,0,0.000101,
+004,0,0.000292,
+005,0,0.000520,
+006,0,0.000498,
+007,0,0.000542,
+008,0,0.000282,
+009,0,0.000717,
+010,0,0.000344,
+011,1,0.000811,cred:пароли cred:пароля
+012,0,0.000146,
+013,1,0.000243,cred:login cred:password sens:tax
+014,1,0.000882,cred:password sens:id
+015,1,0.000845,cred:accounts cred:login cred:password cred:passwords sens:banking
+016,0,0.000329,
+017,0,0.000450,
+018,0,0.000141,
+019,0,0.000400,
+020,1,0.000826,cred:prisijungimo cred:slaptazodi cred:slaptazodis
+021,0,0.000140,
+022,1,0.000430,sens:tapatybes
+023,0,0.000500,
+024,1,0.000261,cred:slaptazodis
+025,0,0.000430,
+026,0,0.000416,
+027,1,0.000516,cred:accounts cred:login cred:password cred:passwords
+028,1,0.000713,cred:accounts cred:password cred:passwords
+029,1,0.000276,cred:пароль
+030,1,0.000929,cred:password sens:id
+031,0,0.000437,
+032,1,0.000227,cred:slaptazodis
+033,0,0.000364,
+034,0,0.000523,
+035,0,0.000137,
+036,1,0.000676,cred:login cred:password sens:id
+037,1,0.000593,cred:логин cred:пароль
+038,0,0.000808,
+039,1,0.000293,cred:password
+040,0,0.000146,
+041,1,0.000528,cred:login cred:password sens:tax
+042,0,0.000153,
+043,1,0.000417,cred:login cred:password sens:tax
+044,0,0.000373,
+045,1,0.000635,cred:логин cred:пароль
+046,0,0.000272,
+047,0,0.000167,
+048,0,0.000520,
+049,0,0.000964,
+050,0,0.000485,
+051,1,0.000805,cred:паролеи cred:пароль cred:парольная cred:пароля
+052,0,0.000469,
+053,1,0.000411,sens:paso
+054,0,0.000460,
+055,1,0.000200,cred:пароль
+056,0,0.000284,
+057,0,0.000409,
+058,0,0.000476,
+059,0,0.000322,
+060,0,0.000464,
+061,1,0.000547,sens:паспорт
+062,0,0.000574,
+063,1,0.000230,sens:счет
+064,0,0.000238,
+065,0,0.000243,
+066,1,0.000508,cred:пароли cred:пароль
+067,1,0.000841,cred:slaptazodi cred:slaptazodziai cred:slaptazodzio cred:slaptazodziu
+068,1,0.000182,cred:prisijungimas cred:slaptazodis
+069,0,0.000224,
+070,0,0.000127,
+071,0,0.000588,
+072,0,0.000302,
+073,1,0.000122,sens:счет
+074,0,0.000244,
+075,1,0.000161,cred:prisijungimas cred:slaptazodis
+076,1,0.000331,cred:логин cred:пароль
+077,1,0.000758,cred:password cred:passwords
+078,0,0.000285,
+079,1,0.000215,cred:credentials cred:password cred:passwords
+080,0,0.000194,
+081,0,0.000097,
+082,0,0.000166,
+083,0,0.000210,
+084,1,0.000290,cred:паролеи cred:пароль cred:парольная
+085,1,0.000397,cred:slaptazodzio cred:slaptazodziu
+086,0,0.000215,
+087,0,0.000275,
+088,1,0.000410,cred:login cred:password sens:id
+089,0,0.000196,
+090,0,0.000335,
+091,1,0.000159,sens:passport
+092,1,0.000554,cred:prisijungimo cred:slaptazodis cred:slaptazodzio cred:slaptazodziu
+093,1,0.000499,cred:slaptazodzio cred:slaptazodziu
+094,0,0.000338,
+095,0,0.000366,
+096,1,0.000304,sens:passport
+097,0,0.000420,
+098,1,0.000394,sens:passport
+099,0,0.000404,
+100,0,0.000922,
+101,0,0.000119,
+102,1,0.000463,cred:password
+103,0,0.000172,
+104,0,0.000361,
+105,0,0.000448,
+106,0,0.000629,
+107,0,0.000316,
+108,1,0.000462,cred:логин cred:пароль
+109,1,0.000247,cred:slaptazodis
+110,0,0.000168,
+111,0,0.000354,
+112,0,0.000308,
+113,0,0.000530,
+114,0,0.000449,
+115,1,0.000245,cred:password
+116,1,0.000265,cred:password sens:bank
+117,1,0.000301,cred:login cred:password
+118,0,0.000327,
+119,0,0.000384,
+120,1,0.000602,cred:паролеи cred:пароли cred:пароль cred:парольную sens:банка
+121,1,0.000749,cred:логин cred:пароль
+122,1,0.000334,cred:prisijungimas cred:slaptazodis
+123,1,0.000296,cred:accounts cred:login cred:password
+124,0,0.000198,
+125,0,0.000269,
+126,1,0.000229,cred:пароль
+127,0,0.000337,
+128,0,0.000370,
+129,1,0.000737,cred:пароли cred:пароля
+130,1,0.000530,cred:slaptazodis cred:slaptazodzio cred:slaptazodziu
+131,0,0.000190,
+132,0,0.000861,
+133,0,0.000381,
+134,1,0.000261,cred:пароль sens:банковского
+135,0,0.001071,
+136,0,0.000207,
+137,1,0.000561,sens:id
+138,0,0.000204,
+139,0,0.000060,
+140,1,0.000375,sens:contractor
+141,1,0.000232,cred:slaptazodzius sens:bankui
+142,1,0.000161,cred:prisijungimas cred:slaptazodis
+143,1,0.000401,cred:паролеи cred:пароль
+144,0,0.000294,
+145,1,0.000483,cred:slaptazodi cred:slaptazodis cred:slaptazodziu cred:slaptazodzius sens:bankui
+146,0,0.000281,
+147,1,0.000256,cred:slaptazodis
+148,1,0.000273,sens:паспорт
+149,1,0.000299,sens:paso
+150,0,0.000337,
