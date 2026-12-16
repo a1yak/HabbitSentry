@@ -5,9 +5,33 @@ thesis (`thesis/MRW3_AntonAliaksandrau.docx`). Everything runs locally with Pyth
 standard library; the generator also imports the HabbitSentry v3 keyword lists from `v3/` in this
 repository.
 
-Status: the corpus generator is ready (task T08). Generating the pilot corpus and the 20% label
-sample (T09), the detectors (T10–T12) and the evaluation script (T13) follow; this README is
-extended by each of those tasks.
+Status: the corpus generator (T08), the pilot corpus, the development set and the 20% label-check
+sample (T09) are ready. The detectors (T10–T12) and the evaluation script (T13) follow; this README
+is extended by each of those tasks.
+
+## Data
+
+| Folder | Seed | Files | Use |
+|---|---|---|---|
+| `corpus/pilot/` | 20261216 | 150 (50 per language; Table 2 counts) | evaluation only |
+| `corpus/dev/` | 20261217 | 60 (`--scale 0.4`: 20 per language) | D3 thresholds and the D4 prompt; never used for reported results |
+| `corpus/pilot/label_check/` | 20261218 | 30 (stratified 20% of the pilot) | manual label check by Anton (task H04) |
+
+To rebuild them exactly (the files are byte-identical for the same seed):
+
+```bash
+python3 thesis/exp1/generate_corpus.py --seed 20261216 --out thesis/exp1/corpus/pilot
+python3 thesis/exp1/generate_corpus.py --seed 20261217 --scale 0.4 --out thesis/exp1/corpus/dev
+python3 thesis/exp1/make_label_sample.py --corpus thesis/exp1/corpus/pilot --seed 20261218
+```
+
+### Label check (H04)
+
+`make_label_sample.py` draws 20% of the pilot files, stratified by language and class (10 per
+language: C1 2, C2 2, C3 1, C4 2, C5 1, C6 2, by largest remainder). `label_check/sample.md` shows
+each sampled file with its class, label and marked values; `label_check/sample.csv` has empty
+columns `reviewer_label`, `class_ok`, `values_ok` and `comment` for the reviewer. The share of files
+where the reviewer disagrees with the generator is reported in Section 4.1 of the thesis.
 
 ## Corpus generator
 
@@ -21,6 +45,7 @@ extended by each of those tasks.
 | `lang_data.py` | Names, words and the shared file-name pool for EN, LT and RU |
 | `writers.py` | Writes .txt, .md, .csv, .json, .yml, .ini, .conf, .env and .docx files |
 | `check_generator.py` | Self-checks of the generator (see below) |
+| `make_label_sample.py` | Draws the stratified 20% label-check sample |
 
 ### Classes and templates
 
@@ -101,4 +126,3 @@ python3 thesis/exp1/generate_corpus.py --seed <other seed> --scale 0.4 --out the
 ```
 
 The same seed always produces byte-identical files (the .docx writer uses fixed ZIP timestamps).
-The seeds of the pilot and development sets are fixed in T09 and recorded here.
