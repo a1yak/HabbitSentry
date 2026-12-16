@@ -52,10 +52,18 @@ def main():
             w.writeheader()
             w.writerows(res)
         print("%s (%s): %d of %d files flagged" % (d, title, sum(r["prediction"] for r in res), len(res)))
-    with open(os.path.join(out, "run_info.json"), "w", encoding="utf-8") as f:
-        json.dump({"python": platform.python_version(), "machine": platform.machine(),
-                   "system": platform.system(), "processor": platform.processor(),
-                   "repeats": a.repeats}, f, indent=1)
+    info_path = os.path.join(out, "run_info.json")
+    info = {}
+    if os.path.exists(info_path):
+        with open(info_path, encoding="utf-8") as f:
+            info = json.load(f)
+        if "python" in info:  # older single-entry format
+            info = {}
+    for d in a.detectors.split(","):
+        info[d] = {"python": platform.python_version(), "machine": platform.machine(),
+                   "system": platform.system(), "cpus": os.cpu_count(), "repeats": a.repeats}
+    with open(info_path, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(info.items())), f, indent=1)
 
 
 if __name__ == "__main__":

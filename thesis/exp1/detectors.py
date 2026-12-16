@@ -275,3 +275,12 @@ def d3_cooccurrence(path, name, text, params=None):
 
 
 DETECTORS["D3"] = ("candidates and co-occurrence", d3_cooccurrence, True)
+
+
+# D2 needs Presidio (requirements-d2.txt); it is registered only when Presidio can be imported.
+try:
+    import detectors_d2  # noqa: E402
+
+    DETECTORS["D2"] = ("off-the-shelf PII detection (Presidio only)", detectors_d2.d2_presidio, True)
+except ImportError:
+    pass

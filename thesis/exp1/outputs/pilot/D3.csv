@@ -1,151 +1,151 @@
 id,prediction,seconds,evidence
-001,0,0.000414,
-002,1,0.000340,label-value@3 label-value@4 label-value@5
-003,1,0.000242,check-digit:card
-004,0,0.000287,
+001,0,0.000214,
+002,1,0.000212,label-value@3 label-value@4 label-value@5
+003,1,0.000104,check-digit:card
+004,0,0.000223,
 005,0,0.000308,
-006,0,0.000265,
-007,0,0.000371,
-008,1,0.000229,check-digit:lt_personal_code
-009,1,0.000270,url-credentials label-value@5 cooccurrence@2 cooccurrence@3 cooccurrence@5 cooccurrence@7
-010,0,0.000179,
-011,0,0.000470,
-012,0,0.000113,
-013,1,0.000164,cooccurrence@1 cooccurrence@3
-014,1,0.000482,label-value@8 cooccurrence@8
-015,0,0.000652,
-016,0,0.000339,
-017,1,0.000290,label-value@3 label-value@4 label-value@5
-018,1,0.000116,check-digit:card
-019,0,0.000165,
-020,0,0.000600,
-021,0,0.000120,
-022,1,0.000321,check-digit:lt_personal_code
-023,0,0.000237,
-024,1,0.000222,label-value@2 label-value@6 cooccurrence@2
-025,0,0.000178,
-026,1,0.000202,url-credentials
-027,0,0.000338,
-028,0,0.000423,
-029,0,0.000202,
-030,0,0.000645,
-031,1,0.000307,label-value@3 label-value@4
-032,0,0.000332,
-033,0,0.000337,
-034,0,0.000228,
-035,1,0.000081,check-digit:card
-036,0,0.000348,
-037,1,0.000346,cooccurrence@2 cooccurrence@5 cooccurrence@7
-038,0,0.000314,
-039,0,0.000200,
-040,0,0.000152,
-041,1,0.000308,cooccurrence@3 cooccurrence@4 cooccurrence@6
-042,0,0.000089,
-043,1,0.000234,cooccurrence@2 cooccurrence@3 cooccurrence@4 cooccurrence@5
-044,1,0.000258,url-credentials label-value@2 label-value@3 cooccurrence@4
-045,1,0.000330,cooccurrence@4 cooccurrence@5 cooccurrence@6 cooccurrence@7
-046,0,0.000220,
-047,1,0.000149,check-digit:iban
-048,0,0.000345,
-049,0,0.000441,
-050,1,0.000298,cooccurrence@3 cooccurrence@8 cooccurrence@13 cooccurrence@18
-051,0,0.000381,
-052,0,0.000279,
-053,1,0.000310,check-digit:lt_personal_code
-054,1,0.000371,label-value@3 label-value@4
-055,1,0.000223,label-value@6
-056,1,0.000239,cooccurrence@4 cooccurrence@6
-057,0,0.000268,
-058,0,0.000386,
-059,1,0.000262,cooccurrence@4 cooccurrence@6
-060,1,0.000173,url-credentials cooccurrence@2 cooccurrence@3 cooccurrence@5 cooccurrence@6
-061,1,0.000274,"check-digit:inn,snils"
-062,0,0.000338,
-063,1,0.000229,check-digit:inn
-064,1,0.000201,url-credentials label-value@2 label-value@3 cooccurrence@4
-065,1,0.000188,url-credentials cooccurrence@2 cooccurrence@3 cooccurrence@5
-066,0,0.000440,
-067,0,0.000422,
-068,0,0.000192,
-069,1,0.000120,check-digit:card
-070,0,0.000116,
-071,0,0.000347,
-072,0,0.000265,
-073,1,0.000152,check-digit:inn
-074,1,0.000214,url-credentials cooccurrence@2 cooccurrence@3 cooccurrence@5
-075,1,0.000239,cooccurrence@2 cooccurrence@3
-076,1,0.000224,cooccurrence@3 cooccurrence@5 cooccurrence@6
-077,0,0.000428,
-078,1,0.000193,url-credentials
-079,0,0.000237,
-080,1,0.000165,cooccurrence@3 cooccurrence@5
-081,0,0.000128,
-082,1,0.000150,cooccurrence@6
-083,1,0.000251,label-value@16
-084,0,0.000219,
-085,0,0.000377,
-086,0,0.000269,
-087,1,0.000227,url-credentials label-value@6 cooccurrence@2 cooccurrence@3 cooccurrence@5 cooccurrence@6
+006,0,0.000258,
+007,0,0.000277,
+008,1,0.000178,check-digit:lt_personal_code
+009,1,0.000296,url-credentials label-value@5 cooccurrence@2 cooccurrence@3 cooccurrence@5 cooccurrence@7
+010,0,0.000172,
+011,0,0.000437,
+012,0,0.000175,
+013,1,0.000155,cooccurrence@1 cooccurrence@3
+014,1,0.000510,label-value@8 cooccurrence@8
+015,0,0.000505,
+016,0,0.000233,
+017,1,0.000243,label-value@3 label-value@4 label-value@5
+018,1,0.000089,check-digit:card
+019,0,0.000155,
+020,0,0.000544,
+021,0,0.000166,
+022,1,0.000315,check-digit:lt_personal_code
+023,0,0.000232,
+024,1,0.000208,label-value@2 label-value@6 cooccurrence@2
+025,0,0.000196,
+026,1,0.000184,url-credentials
+027,0,0.000272,
+028,0,0.000418,
+029,0,0.000198,
+030,0,0.000517,
+031,1,0.000251,label-value@3 label-value@4
+032,0,0.000202,
+033,0,0.000192,
+034,0,0.000237,
+035,1,0.000074,check-digit:card
+036,0,0.000324,
+037,1,0.000266,cooccurrence@2 cooccurrence@5 cooccurrence@7
+038,0,0.000241,
+039,0,0.000169,
+040,0,0.000144,
+041,1,0.000290,cooccurrence@3 cooccurrence@4 cooccurrence@6
+042,0,0.000080,
+043,1,0.000213,cooccurrence@2 cooccurrence@3 cooccurrence@4 cooccurrence@5
+044,1,0.000208,url-credentials label-value@2 label-value@3 cooccurrence@4
+045,1,0.000281,cooccurrence@4 cooccurrence@5 cooccurrence@6 cooccurrence@7
+046,0,0.000183,
+047,1,0.000111,check-digit:iban
+048,0,0.000297,
+049,0,0.000366,
+050,1,0.000250,cooccurrence@3 cooccurrence@8 cooccurrence@13 cooccurrence@18
+051,0,0.000365,
+052,0,0.000257,
+053,1,0.000275,check-digit:lt_personal_code
+054,1,0.000222,label-value@3 label-value@4
+055,1,0.000136,label-value@6
+056,1,0.000130,cooccurrence@4 cooccurrence@6
+057,0,0.000150,
+058,0,0.000229,
+059,1,0.000140,cooccurrence@4 cooccurrence@6
+060,1,0.000210,url-credentials cooccurrence@2 cooccurrence@3 cooccurrence@5 cooccurrence@6
+061,1,0.000312,"check-digit:inn,snils"
+062,0,0.000337,
+063,1,0.000227,check-digit:inn
+064,1,0.000197,url-credentials label-value@2 label-value@3 cooccurrence@4
+065,1,0.000175,url-credentials cooccurrence@2 cooccurrence@3 cooccurrence@5
+066,0,0.000412,
+067,0,0.000405,
+068,0,0.000194,
+069,1,0.000091,check-digit:card
+070,0,0.000114,
+071,0,0.000317,
+072,0,0.000260,
+073,1,0.000141,check-digit:inn
+074,1,0.000192,url-credentials cooccurrence@2 cooccurrence@3 cooccurrence@5
+075,1,0.000232,cooccurrence@2 cooccurrence@3
+076,1,0.000238,cooccurrence@3 cooccurrence@5 cooccurrence@6
+077,0,0.000330,
+078,1,0.000176,url-credentials
+079,0,0.000223,
+080,1,0.000157,cooccurrence@3 cooccurrence@5
+081,0,0.000188,
+082,1,0.000198,cooccurrence@6
+083,1,0.000253,label-value@16
+084,0,0.000220,
+085,0,0.000340,
+086,0,0.000248,
+087,1,0.000223,url-credentials label-value@6 cooccurrence@2 cooccurrence@3 cooccurrence@5 cooccurrence@6
 088,0,0.000395,
 089,1,0.000138,cooccurrence@4 cooccurrence@9
-090,0,0.000239,
-091,0,0.000178,
-092,0,0.000463,
-093,0,0.000396,
-094,1,0.000160,cooccurrence@4
+090,0,0.000230,
+091,0,0.000166,
+092,0,0.000530,
+093,0,0.000390,
+094,1,0.000152,cooccurrence@4
 095,0,0.000216,
-096,0,0.000208,
+096,0,0.000200,
 097,0,0.000267,
-098,0,0.000247,
-099,0,0.000228,
-100,0,0.000384,
-101,0,0.000146,
-102,0,0.000243,
-103,0,0.000119,
-104,1,0.000308,label-value@9 cooccurrence@9
-105,0,0.000299,
-106,0,0.000343,
-107,0,0.000222,
-108,1,0.000233,label-value@7 cooccurrence@3 cooccurrence@4 cooccurrence@5 cooccurrence@6 cooccurrence@7
-109,0,0.000226,
-110,1,0.000114,check-digit:iban
-111,0,0.000193,
-112,1,0.000141,cooccurrence@4
-113,1,0.000207,cooccurrence@4 cooccurrence@9 cooccurrence@13
-114,0,0.000259,
-115,1,0.000132,label-value@2 label-value@3 cooccurrence@2 cooccurrence@3
-116,1,0.000178,label-value@4
-117,0,0.000168,
-118,0,0.000155,
-119,1,0.000260,label-value@16 cooccurrence@16
-120,0,0.000312,
-121,0,0.000377,
-122,1,0.000289,cooccurrence@1 cooccurrence@3 cooccurrence@4
-123,1,0.000232,cooccurrence@3 cooccurrence@4 cooccurrence@5 cooccurrence@6 cooccurrence@7
-124,0,0.000116,
-125,0,0.000190,
-126,0,0.000185,
-127,1,0.000196,cooccurrence@4 cooccurrence@9 cooccurrence@14
-128,0,0.000188,
-129,0,0.000408,
-130,0,0.000352,
-131,1,0.000164,check-digit:lt_personal_code
-132,0,0.000357,
-133,1,0.000182,url-credentials label-value@2 label-value@3
-134,1,0.000175,label-value@6
-135,0,0.000486,
-136,1,0.000138,check-digit:snils
-137,1,0.000474,label-value@8 cooccurrence@8
-138,1,0.000205,url-credentials label-value@7 cooccurrence@7
-139,0,0.000109,
-140,0,0.000396,
-141,0,0.000267,
-142,1,0.000209,cooccurrence@2 cooccurrence@3
-143,0,0.000217,
-144,0,0.000219,
-145,0,0.000459,
-146,0,0.000238,
-147,0,0.000272,
-148,1,0.000295,"check-digit:inn,snils"
-149,0,0.000242,
-150,0,0.000140,
+098,0,0.000249,
+099,0,0.000224,
+100,0,0.000359,
+101,0,0.000154,
+102,0,0.000280,
+103,0,0.000103,
+104,1,0.000252,label-value@9 cooccurrence@9
+105,0,0.000264,
+106,0,0.000294,
+107,0,0.000205,
+108,1,0.000266,label-value@7 cooccurrence@3 cooccurrence@4 cooccurrence@5 cooccurrence@6 cooccurrence@7
+109,0,0.000242,
+110,1,0.000146,check-digit:iban
+111,0,0.000213,
+112,1,0.000156,cooccurrence@4
+113,1,0.000233,cooccurrence@4 cooccurrence@9 cooccurrence@13
+114,0,0.000304,
+115,1,0.000145,label-value@2 label-value@3 cooccurrence@2 cooccurrence@3
+116,1,0.000188,label-value@4
+117,0,0.000186,
+118,0,0.000184,
+119,1,0.000309,label-value@16 cooccurrence@16
+120,0,0.000300,
+121,0,0.000440,
+122,1,0.000313,cooccurrence@1 cooccurrence@3 cooccurrence@4
+123,1,0.000273,cooccurrence@3 cooccurrence@4 cooccurrence@5 cooccurrence@6 cooccurrence@7
+124,0,0.000107,
+125,0,0.000223,
+126,0,0.000171,
+127,1,0.000207,cooccurrence@4 cooccurrence@9 cooccurrence@14
+128,0,0.000210,
+129,0,0.000439,
+130,0,0.000357,
+131,1,0.000172,check-digit:lt_personal_code
+132,0,0.000360,
+133,1,0.000184,url-credentials label-value@2 label-value@3
+134,1,0.000172,label-value@6
+135,0,0.000435,
+136,1,0.000142,check-digit:snils
+137,1,0.000479,label-value@8 cooccurrence@8
+138,1,0.000201,url-credentials label-value@7 cooccurrence@7
+139,0,0.000112,
+140,0,0.000407,
+141,0,0.000257,
+142,1,0.000199,cooccurrence@2 cooccurrence@3
+143,0,0.000191,
+144,0,0.000215,
+145,0,0.000401,
+146,0,0.000295,
+147,0,0.000253,
+148,1,0.000267,"check-digit:inn,snils"
+149,0,0.000232,
+150,0,0.000155,

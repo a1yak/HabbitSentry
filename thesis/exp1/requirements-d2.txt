@@ -1,0 +1,5 @@
+# D2 (Presidio) environment used for the pilot run (Python 3.13, Linux x86_64, CPU only)
+presidio_analyzer==2.2.366
+spacy==3.8.21
+# spaCy model, installed with: python -m spacy download en_core_web_lg
+en_core_web_lg==3.8.0

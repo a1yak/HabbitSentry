@@ -6,8 +6,9 @@ standard library; the generator also imports the HabbitSentry v3 keyword lists f
 repository.
 
 Status: the corpus generator (T08), the pilot corpus, the development set and the 20% label-check
-sample (T09), and detectors D0, D1 (T10) and D3 (T11) are ready. The model-based detectors D2/D4
-(T12) and the evaluation script (T13) follow; this README is extended by each of those tasks.
+sample (T09), detectors D0, D1 (T10), D3 (T11) and D2 with Presidio only (T12a) are ready. GLiNER
+and the local language model D4 are blocked (T12b, see below). The evaluation script (T13) follows;
+this README is extended by each task.
 
 ## Data
 
@@ -133,7 +134,9 @@ The same seed always produces byte-identical files (the .docx writer uses fixed 
 |---|---|---|---|
 | D0 | File-name rules of HabbitSentry v3: flagged when v3 `classify_filename()` marks the name as a sensitive document or a plaintext credential file | no | `detectors.d0_filename` |
 | D1 | The same v3 keyword lists (sensitive and credential) applied to the text, tokenized line by line with the v3 tokenizer | yes | `detectors.d1_content_keywords` |
+| D2 | Off-the-shelf PII detection: Presidio with all defaults; flagged when an identifier or credential entity is found (GLiNER planned, not installable here) | yes | `detectors_d2.d2_presidio` |
 | D3 | Candidates and co-occurrence (no keyword lists): flagged by any of R1–R4 below | yes | `detectors.d3_cooccurrence` |
+| D4 | Local language-model classifier | — | not run: blocked (T12b) |
 
 D0 and D1 call the v3 code in `v3/habbitsentry/core.py` directly, so they use its keyword lists and
 matching rules unchanged; nothing is tuned on the pilot. Text extraction (`detectors.extract_text`)
@@ -191,3 +194,31 @@ Threat to validity: D3 and the generator were written by the same author, and th
 developed while looking at development-set files from the same generator (never at the pilot).
 D3 may therefore fit the templates better than it would fit real files; the thesis states this
 when D3's results are discussed.
+
+### D2: Presidio (and why GLiNER and D4 are missing)
+
+D2 runs Presidio Analyzer with its defaults: `AnalyzerEngine()`, the default spaCy model
+`en_core_web_lg`, the default recognizers, language `en` (the default recognizers are registered
+for English only, so Lithuanian and Russian files are analysed with the English configuration) and
+the default score threshold. A file is flagged when Presidio returns at least one entity of the
+types `CREDIT_CARD`, `CRYPTO`, `IBAN_CODE`, `MEDICAL_LICENSE`, `UK_NHS`, `US_BANK_NUMBER`,
+`US_DRIVER_LICENSE`, `US_ITIN`, `US_PASSPORT` or `US_SSN`; names, places, dates, contact data, URLs,
+IP/MAC addresses and UUIDs do not count. This set was fixed before D2 was run on any corpus. Presidio
+has no password or API-key recognizer, so D2 is expected to find mainly class C3.
+
+```bash
+python3 -m venv .venv-d2 && .venv-d2/bin/pip install presidio_analyzer==2.2.366
+.venv-d2/bin/python -m spacy download en_core_web_lg
+.venv-d2/bin/python thesis/exp1/run_detectors.py --corpus thesis/exp1/corpus/pilot --detectors D2
+```
+
+(`requirements-d2.txt` lists the versions used.) During the run Presidio's `tldextract` dependency
+tried to download the public-suffix list from publicsuffix.org, which the build environment blocks;
+it fell back to its bundled copy. This only affects the e-mail and URL recognizers, which D2 does
+not count.
+
+GLiNER and D4 could not be installed in the build environment on 2026-12-16: both need model files
+from huggingface.co, and the environment's network policy refuses that host (HTTP 403 from the
+proxy); the CPU build of PyTorch from download.pytorch.org is refused as well. Following the thesis
+(Section 2.3), no results are reported for them and this is stated as a limitation, unless the
+host is allowed and they are run in a later task (T12b).
