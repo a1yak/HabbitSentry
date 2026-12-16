@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-16 01:40 UTC by agent (scheduled run)
+Last updated: 2026-12-16 02:20 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -20,7 +20,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | T02 | **GATE.** Restructuring outline `thesis/notes/outline.md`: map every MRW2 section to the new structure (keep / edit / move / new), list the new sections with 2–3 bullet contents each, and set a page budget per chapter | D1 | DONE | agent | T01 | 2026-12-15: `thesis/notes/outline.md` (section map keep/edit/move/new for every MRW2 section, new sections with contents, page budget 35 pp., Exp 1 classes C1–C6 proposal, questions Q1–Q5). Gate: waits for Anton (H01). |
 | T03 | Introduction: new problem statement, object, aim, objectives, RQs, novelty, practical value, thesis structure | D1 | REVIEW | agent | T02 DONE | 2026-12-16: Introduction in the working copy (PDF pp. 4–6): Relevance +1 sentence; Problem statement keeps MRW2 text and adds the three untested assumptions (keyword detection, fixed weights/single scan/no expert reference, GenAI inference); new Object and Aim; Objectives 1–6 (obj. 1 kept, 2–6 aligned to instrument, RQ1–RQ3, pilot); new "Research questions" RQ1–RQ3 (bullets, numId 9); Novelty moved after the RQs and edited; Practical value last sentence replaced; new "Structure of the thesis". No new citations. Intro is about 2.9 pp. (budget 2.5). |
 | T04a | Related work: new section on sensitive-data detection beyond keywords | D1 | REVIEW | agent | T02 DONE | 2026-12-16: new 1.13 "Sensitive-Data Detection Beyond Keywords" (PDF pp. 15–16, 4 paragraphs, about 0.9 p.): secret scanners and their precision/recall trade-off (Meli et al., 2019; Basak et al., 2023), co-occurrence context (AssetHarvester, Basak et al., 2025), PII/NER tools (Presidio; GLiNER), contains-vs-about and multilingual encoders (XLM-R), gap → Exp 1. Old 1.13/1.14 renumbered to 1.17/1.18 (T04d renames them). 6 new bibliography entries; metadata checked on arXiv/ACL Anthology/NDSS/author pages, but the ICSE 2025 DOI of AssetHarvester was not found (arXiv link used, T15). |
-| T04b | Related work: new section on validity of competency measurement (self-report, AHP/BWM, fuzzy, supervisor's DAMSS poster) | D1 | TODO | agent | T02 DONE | |
+| T04b | Related work: new section on validity of competency measurement (self-report, AHP/BWM, fuzzy, supervisor's DAMSS poster) | D1 | REVIEW | agent | T02 DONE | 2026-12-16: new 1.14 "Validity of Competency Measurement" (PDF pp. 17–18, 4 paragraphs, about 1.2 pp.): self-report vs behaviour (SeBIS; Wash et al., 2017; Sawaya et al., 2017); AHP/BWM and consistency ratio (Saaty, 2008; Rezaei, 2015); DAMSS poster (Litvinaitis & Ramanauskaitė, 2026) summarised only from `inputs/DAMSS poster.pdf`; Mamdani fuzzy inference; ICC/weighted kappa (Koo & Li, 2016; Cohen, 1968) → Exp 2. 9 new bibliography entries, metadata checked on Crossref/publisher pages. Not checked: the wording of the Wash et al. (2017) finding (abstract not reachable; from the research report) — T15. |
 | T04c | Related work: new sections on static vs temporal data and on GenAI privacy and advice quality | D1 | TODO | agent | T02 DONE | |
 | T04d | Related work: rewrite research gaps and summary; small edits so rules are presented as the baseline | D1 | TODO | agent | T04a–c | |
 | T05a | Methodology: research design, RQs and hypotheses table, Experiment 1 design | D1 | TODO | agent | T03 | |
@@ -57,6 +57,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 - 2026-12-15 (T02) [Answered: poster added to inputs/] Q3 / H05: the DAMSS 2026 poster PDF is needed for section 1.14; it cannot be fetched automatically.
 - 2026-12-15 (T02) [Answered by Anton in outline.md: yes] Q4: accept Exp 1 classes C1–C6 and detector names D0–D4 as proposed in outline.md?
 - 2026-12-15 (T02) [Answered by Anton in outline.md: no approval needed] Q5: is ethics approval needed? Until decided, the Ethics section will carry a [TBD].
+- 2026-12-16 (T03/T04) Note for T18: the LibreOffice render now has blank pages before Chapter 1 and before Chapter 2 (PDF pp. 7 and 19), because the chapter breaks are an empty paragraph plus a manual page break; when the previous page is full they spill. Fix in T18 (e.g. page-break-before on the chapter heading) and check in Word.
 - 2026-12-15 (T01) Note: the Word table of contents is a field that the PDF renderer does not refresh; after headings change it must be updated in Word (planned in T18).
 
 ## Decisions log
@@ -76,3 +77,4 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | 2026-12-15 18:31 (same run) | T02 → REVIEW | Outline with section map, page budget (35 pp.) and Q1–Q5; added H05 (poster PDF). | Waiting for gate H01 (T02 DONE); no agent task is available until then |
 | 2026-12-16 00:31 | T03 → REVIEW | Anton's gate T02 DONE and answers Q1–Q5 recorded; Introduction rewritten (28 pp. now). PR #4. | T04a |
 | 2026-12-16 00:31 (same run) | T04a → REVIEW | Section 1.13 with 6 verified references; report now 30 pp. (TOC not refreshed until T18). | T04b |
+| 2026-12-16 00:31 (same run) | T04b → REVIEW | Section 1.14 with the DAMSS poster and 9 references; 33 pp. incl. 2 blank render pages (noted for T18). | T04c |
