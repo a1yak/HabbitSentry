@@ -6,7 +6,7 @@ standard library; the generator also imports the HabbitSentry v3 keyword lists f
 repository.
 
 Status: the corpus generator (T08), the pilot corpus, the development set and the 20% label-check
-sample (T09), and detectors D0 and D1 (T10) are ready. D3 (T11), the model-based detectors D2/D4
+sample (T09), and detectors D0, D1 (T10) and D3 (T11) are ready. The model-based detectors D2/D4
 (T12) and the evaluation script (T13) follow; this README is extended by each of those tasks.
 
 ## Data
@@ -133,16 +133,17 @@ The same seed always produces byte-identical files (the .docx writer uses fixed 
 |---|---|---|---|
 | D0 | File-name rules of HabbitSentry v3: flagged when v3 `classify_filename()` marks the name as a sensitive document or a plaintext credential file | no | `detectors.d0_filename` |
 | D1 | The same v3 keyword lists (sensitive and credential) applied to the text, tokenized line by line with the v3 tokenizer | yes | `detectors.d1_content_keywords` |
+| D3 | Candidates and co-occurrence (no keyword lists): flagged by any of R1–R4 below | yes | `detectors.d3_cooccurrence` |
 
 D0 and D1 call the v3 code in `v3/habbitsentry/core.py` directly, so they use its keyword lists and
 matching rules unchanged; nothing is tuned on the pilot. Text extraction (`detectors.extract_text`)
 reads text files as UTF-8 and .docx files paragraph by paragraph.
 
 ```bash
-python3 thesis/exp1/run_detectors.py --corpus thesis/exp1/corpus/pilot --detectors D0,D1
+python3 thesis/exp1/run_detectors.py --corpus thesis/exp1/corpus/pilot --detectors D0,D1,D3
 ```
 
-writes `outputs/pilot/D0.csv` and `outputs/pilot/D1.csv` (`id`, `prediction`, `seconds` = median of
+writes `outputs/pilot/D0.csv`, `D1.csv` and `D3.csv` (`id`, `prediction`, `seconds` = median of
 3 timed runs, `evidence` = matched keywords) and `outputs/pilot/run_info.json` (Python version and
 machine). The detectors receive only the path, name and content of a file, never the manifest.
 
@@ -150,3 +151,43 @@ Note for the analysis: class C2 is defined as "no credential keyword of v3", so 
 files through credential keywords by construction; D1 can only flag a C2 file through a sensitive
 keyword. This is intended (C2 measures what keyword rules miss) and must be stated when D1's recall
 on C2 is reported.
+
+### D3: candidates and co-occurrence
+
+D3 uses no keyword list. Per line it extracts candidates: secret-like tokens (ASCII, at least
+`min_len` characters, not a UUID, URL, e-mail, host, IP, number, date or file name, and either at
+least `min_classes` of lower case / upper case / digit / symbol with a digit or symbol among them, or
+16+ characters with Shannon entropy of at least `entropy` bits per character), hosts (domain names
+whose last label is not a file extension, IPv4 addresses), e-mail addresses, service labels (a line
+that starts with a short label followed by `:`, `=`, ` - ` or a tab) and identifier-like tokens
+(user-name shapes with a digit, dot, underscore or hyphen; the argument of `-u`, `-l`, `--user`; a
+line holding a single lower-case name). A file is flagged when any rule fires:
+
+- R1: credentials inside a URL (`scheme://user:secret@host`);
+- R2: a structured identifier with valid check digits (payment card by Luhn with 4-digit grouping,
+  IBAN, Lithuanian personal code with a valid birth date, SNILS, 12-digit INN);
+- R3: a secret-like token with a host or service label and an identifier-like token within
+  `window` lines of it (secret–asset pairing, Basak et al., 2025);
+- R4 (if `label_value`): a secret-like token that is not pure hex is the only value of a
+  `label: value` line.
+
+Pure hex strings (hashes, commit ids and some API keys look the same) count as secrets only in R3.
+Identifiers without check digits (UK National Insurance numbers, passport and identity-card numbers)
+are not covered by R2, so D3 can only find such files through R3 or R4.
+
+The parameters were chosen on the development set only:
+
+```bash
+python3 thesis/exp1/tune_d3.py --corpus thesis/exp1/corpus/dev
+```
+
+tries 216 combinations of `min_len` {8, 10, 12}, `min_classes` {2, 3, 4}, `entropy` {3.0, 3.5, 4.0},
+`window` {0, 1, 2, 3} and `label_value` {on, off}, writes every result to
+`outputs/dev/d3_tuning.csv` and the best by F1 (ties: precision, smaller window, longer `min_len`) to
+`d3_params.json`, which D3 reads. Chosen: `min_len` 10, `min_classes` 3, `entropy` 4.0, `window` 2,
+`label_value` on (development set: P 1.00, R 0.83, F1 0.91). The script refuses to run on the pilot.
+
+Threat to validity: D3 and the generator were written by the same author, and the rules of D3 were
+developed while looking at development-set files from the same generator (never at the pilot).
+D3 may therefore fit the templates better than it would fit real files; the thesis states this
+when D3's results are discussed.
