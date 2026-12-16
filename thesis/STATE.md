@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-16 01:10 UTC by agent (scheduled run)
+Last updated: 2026-12-16 01:40 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -19,7 +19,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | T01 | Create the working copy from MRW2. Check that it can be unpacked, edited, re-zipped and rendered without changes. Record the style sheet (style names of headings, body text, captions, lists, tables) in `thesis/notes/styles.md` | D1 | DONE | agent | H00 | 2026-12-15: `thesis/MRW3_AntonAliaksandrau.docx` (MRW2 + safe run merge only; render pixel-identical, 26 pp.), `thesis/notes/styles.md` (style sheet, editing method, 7 known MRW2 inconsistencies), `thesis/tools/docx_safe_merge_runs.py`, `thesis/build/MRW3_latest.pdf`. DONE because it is a mechanical, verified copy with no content change. |
 | T02 | **GATE.** Restructuring outline `thesis/notes/outline.md`: map every MRW2 section to the new structure (keep / edit / move / new), list the new sections with 2–3 bullet contents each, and set a page budget per chapter | D1 | DONE | agent | T01 | 2026-12-15: `thesis/notes/outline.md` (section map keep/edit/move/new for every MRW2 section, new sections with contents, page budget 35 pp., Exp 1 classes C1–C6 proposal, questions Q1–Q5). Gate: waits for Anton (H01). |
 | T03 | Introduction: new problem statement, object, aim, objectives, RQs, novelty, practical value, thesis structure | D1 | REVIEW | agent | T02 DONE | 2026-12-16: Introduction in the working copy (PDF pp. 4–6): Relevance +1 sentence; Problem statement keeps MRW2 text and adds the three untested assumptions (keyword detection, fixed weights/single scan/no expert reference, GenAI inference); new Object and Aim; Objectives 1–6 (obj. 1 kept, 2–6 aligned to instrument, RQ1–RQ3, pilot); new "Research questions" RQ1–RQ3 (bullets, numId 9); Novelty moved after the RQs and edited; Practical value last sentence replaced; new "Structure of the thesis". No new citations. Intro is about 2.9 pp. (budget 2.5). |
-| T04a | Related work: new section on sensitive-data detection beyond keywords | D1 | TODO | agent | T02 DONE | |
+| T04a | Related work: new section on sensitive-data detection beyond keywords | D1 | REVIEW | agent | T02 DONE | 2026-12-16: new 1.13 "Sensitive-Data Detection Beyond Keywords" (PDF pp. 15–16, 4 paragraphs, about 0.9 p.): secret scanners and their precision/recall trade-off (Meli et al., 2019; Basak et al., 2023), co-occurrence context (AssetHarvester, Basak et al., 2025), PII/NER tools (Presidio; GLiNER), contains-vs-about and multilingual encoders (XLM-R), gap → Exp 1. Old 1.13/1.14 renumbered to 1.17/1.18 (T04d renames them). 6 new bibliography entries; metadata checked on arXiv/ACL Anthology/NDSS/author pages, but the ICSE 2025 DOI of AssetHarvester was not found (arXiv link used, T15). |
 | T04b | Related work: new section on validity of competency measurement (self-report, AHP/BWM, fuzzy, supervisor's DAMSS poster) | D1 | TODO | agent | T02 DONE | |
 | T04c | Related work: new sections on static vs temporal data and on GenAI privacy and advice quality | D1 | TODO | agent | T02 DONE | |
 | T04d | Related work: rewrite research gaps and summary; small edits so rules are presented as the baseline | D1 | TODO | agent | T04a–c | |
@@ -75,3 +75,4 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | 2026-12-15 18:31 | T01 → DONE | Working copy + style sheet; skill merge_runs.py alters TOC rendering, so a safe merger is used (see styles.md). PR #3. | T02 |
 | 2026-12-15 18:31 (same run) | T02 → REVIEW | Outline with section map, page budget (35 pp.) and Q1–Q5; added H05 (poster PDF). | Waiting for gate H01 (T02 DONE); no agent task is available until then |
 | 2026-12-16 00:31 | T03 → REVIEW | Anton's gate T02 DONE and answers Q1–Q5 recorded; Introduction rewritten (28 pp. now). PR #4. | T04a |
+| 2026-12-16 00:31 (same run) | T04a → REVIEW | Section 1.13 with 6 verified references; report now 30 pp. (TOC not refreshed until T18). | T04b |
