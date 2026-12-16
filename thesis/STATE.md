@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-16 03:10 UTC by agent (scheduled run)
+Last updated: 2026-12-16 06:40 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -23,7 +23,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | T04b | Related work: new section on validity of competency measurement (self-report, AHP/BWM, fuzzy, supervisor's DAMSS poster) | D1 | REVIEW | agent | T02 DONE | 2026-12-16: new 1.14 "Validity of Competency Measurement" (PDF pp. 17–18, 4 paragraphs, about 1.2 pp.): self-report vs behaviour (SeBIS; Wash et al., 2017; Sawaya et al., 2017); AHP/BWM and consistency ratio (Saaty, 2008; Rezaei, 2015); DAMSS poster (Litvinaitis & Ramanauskaitė, 2026) summarised only from `inputs/DAMSS poster.pdf`; Mamdani fuzzy inference; ICC/weighted kappa (Koo & Li, 2016; Cohen, 1968) → Exp 2. 9 new bibliography entries, metadata checked on Crossref/publisher pages. Not checked: the wording of the Wash et al. (2017) finding (abstract not reachable; from the research report) — T15. |
 | T04c | Related work: new sections on static vs temporal data and on GenAI privacy and advice quality | D1 | REVIEW | agent | T02 DONE | 2026-12-16: new 1.15 "Static Versus Temporal Behavioural Data" (Canali et al., 2014; Forget et al., 2016 → Exp 2) and 1.16 "GenAI Privacy and the Quality of Security Advice" (Staab et al., 2024; Yukhymenko et al., 2024; Siyan et al., 2025 [PAPILLON]; Redmiles et al., 2020; Chen et al., 2023 → Exp 3), PDF pp. 18–19, about 1.6 pp. 7 new bibliography entries; numbers checked against the abstracts on publisher/author pages. Canali et al. (2014) has no page numbers yet (ACM page not reachable) — T15. |
 | T04d | Related work: rewrite research gaps and summary; small edits so rules are presented as the baseline | D1 | REVIEW | agent | T04a–c | 2026-12-16: 1.4 +1 sentence (rules = interpretable baseline tested in Exp 1–2), PDF p. 9; "1.17 Research Gaps" (renamed): 2 MRW2 gaps kept (individual users, centralized collection), 3 dropped (integrated assessment, explainable rules, detection–recommendation link) and 4 new gaps mapped to RQ1–RQ3 and 1.13–1.16; closing sentence rewritten; "1.18 Summary" (renamed): one sentence edited, last sentence replaced by a new paragraph summarising 1.13–1.16. PDF pp. 19–20. No new references. Chapter 1 title and the missing "1.1" number are left for T18. |
-| T05a | Methodology: research design, RQs and hypotheses table, Experiment 1 design | D1 | TODO | agent | T03 | |
+| T05a | Methodology: research design, RQs and hypotheses table, Experiment 1 design | D1 | DOING | agent | T03 | 2026-12-16 06:40 UTC started (scheduled run). |
 | T05b | Methodology: Experiments 2 and 3 design | D1 | TODO | agent | T05a | |
 | T05c | Methodology: statistics, ethics, threats to validity, schedule | D1 | TODO | agent | T05b | |
 | T06a | Technical part: rework MRW2 Chapter 2 into the "research instrument" chapter and update the algorithms to v3 | D1 | TODO | agent | T02 DONE | |
