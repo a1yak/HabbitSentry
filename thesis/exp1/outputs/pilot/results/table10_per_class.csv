@@ -1,0 +1,25 @@
+detector,class,files,flagged,metric,value,CI_low,CI_high
+D0,C1,24,7,recall,0.29,0.12,0.50
+D0,C2,30,3,recall,0.10,0.00,0.23
+D0,C3,21,9,recall,0.43,0.24,0.62
+D0,C4,24,7,false-positive rate,0.29,0.12,0.50
+D0,C5,15,5,false-positive rate,0.33,0.13,0.60
+D0,C6,36,11,false-positive rate,0.31,0.17,0.47
+D1,C1,24,24,recall,1.00,1.00,1.00
+D1,C2,30,0,recall,0.00,0.00,0.00
+D1,C3,21,10,recall,0.48,0.29,0.71
+D1,C4,24,24,false-positive rate,1.00,1.00,1.00
+D1,C5,15,3,false-positive rate,0.20,0.00,0.40
+D1,C6,36,1,false-positive rate,0.03,0.00,0.08
+D2,C1,24,0,recall,0.00,0.00,0.00
+D2,C2,30,8,recall,0.27,0.13,0.43
+D2,C3,21,19,recall,0.90,0.76,1.00
+D2,C4,24,0,false-positive rate,0.00,0.00,0.00
+D2,C5,15,8,false-positive rate,0.53,0.27,0.80
+D2,C6,36,0,false-positive rate,0.00,0.00,0.00
+D3,C1,24,16,recall,0.67,0.46,0.83
+D3,C2,30,28,recall,0.93,0.83,1.00
+D3,C3,21,15,recall,0.71,0.52,0.90
+D3,C4,24,0,false-positive rate,0.00,0.00,0.00
+D3,C5,15,2,false-positive rate,0.13,0.00,0.33
+D3,C6,36,0,false-positive rate,0.00,0.00,0.00

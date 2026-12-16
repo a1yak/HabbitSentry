@@ -6,9 +6,9 @@ standard library; the generator also imports the HabbitSentry v3 keyword lists f
 repository.
 
 Status: the corpus generator (T08), the pilot corpus, the development set and the 20% label-check
-sample (T09), detectors D0, D1 (T10), D3 (T11) and D2 with Presidio only (T12a) are ready. GLiNER
-and the local language model D4 are blocked (T12b, see below). The evaluation script (T13) follows;
-this README is extended by each task.
+sample (T09), detectors D0, D1 (T10), D3 (T11) and D2 with Presidio only (T12a), and the evaluation
+script with the pilot results (T13) are ready. GLiNER and the local language model D4 are blocked
+(T12b, see below).
 
 ## Data
 
@@ -222,3 +222,20 @@ from huggingface.co, and the environment's network policy refuses that host (HTT
 proxy); the CPU build of PyTorch from download.pytorch.org is refused as well. Following the thesis
 (Section 2.3), no results are reported for them and this is stated as a limitation, unless the
 host is allowed and they are run in a later task (T12b).
+
+## Evaluation
+
+```bash
+python3 thesis/exp1/evaluate.py --corpus thesis/exp1/corpus/pilot
+```
+
+reads the manifest and every `outputs/pilot/D*.csv` and writes `outputs/pilot/results/`:
+`table9_overall.csv` (TP/FP/FN/TN, precision, recall, F1 with 95% CI, F1 per language with CI,
+median and mean seconds per file), `table10_per_class.csv` (recall on C1–C3 and false-positive rate
+on C4–C6 with CI), `table11_paired.csv` (H1a: D3 vs D1 recall on C2; H1b: D3 vs D1 and D3 vs D2
+false-positive rate on C4–C5; H1c: D4 vs D3 F1, empty while D4 is not run; and F1 of every other
+pair on all files) and `summary.md` (the same tables in Markdown, the source for Section 4.1).
+Confidence intervals are percentile bootstrap intervals with 10,000 resamples of files (seed
+20261219); both detectors of a pair are evaluated on the same resampled files. McNemar's test is
+computed in its exact binomial form on the files where exactly one of the two detectors is correct.
+The script uses only the standard library and takes about 15 seconds.
