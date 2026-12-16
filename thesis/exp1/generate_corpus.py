@@ -25,6 +25,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import shutil
 import sys
 
@@ -72,7 +73,13 @@ def _check_identifier(m):
     if m["kind"] == "iban":
         return fakes.iban_valid(v)
     if m["kind"] == "personal_code" and v.isdigit() and len(v) == 11:
-        return fakes.lt_personal_code_check(v[:10]) == v[10]
+        return fakes.lt_personal_code_valid(v)
+    if m["kind"] == "personal_code" and re.fullmatch(r"\d{3}-\d{3}-\d{3} \d{2}", v):
+        return fakes.snils_valid(v)
+    if m["kind"] == "tax_id":
+        return fakes.inn_person_valid(v)
+    if m["kind"] == "bank_account":
+        return True  # checked with its BIK in check_generator.py
     return True
 
 

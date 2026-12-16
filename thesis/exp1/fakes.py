@@ -13,6 +13,7 @@ generated on purpose: API keys are generic random tokens for invented services.
 
 import datetime
 import hashlib
+import re
 import string
 import uuid
 
@@ -208,7 +209,11 @@ def ru_snils(r):
         d = "".join(r.choice(string.digits) for _ in range(9))
         if int(d) > 1001998:
             break
-    s = sum(int(c) * w for c, w in zip(d, range(9, 0, -1)))
+    return "%s-%s-%s %s" % (d[:3], d[3:6], d[6:], snils_check(d))
+
+
+def snils_check(d9):
+    s = sum(int(c) * w for c, w in zip(d9, range(9, 0, -1)))
     if s < 100:
         cs = s
     elif s in (100, 101):
@@ -217,7 +222,12 @@ def ru_snils(r):
         cs = s % 101
         if cs == 100:
             cs = 0
-    return "%s-%s-%s %02d" % (d[:3], d[3:6], d[6:], cs)
+    return "%02d" % cs
+
+
+def snils_valid(value):
+    d = re.sub(r"\D", "", value)
+    return len(d) == 11 and snils_check(d[:9]) == d[9:]
 
 
 def ru_inn_person(r):
@@ -231,6 +241,20 @@ def ru_inn_person(r):
     n12 = sum(a * b for a, b in zip(d, w12)) % 11 % 10
     d.append(n12)
     return "".join(map(str, d))
+
+
+def inn_person_valid(value):
+    d = [int(x) for x in value]
+    if len(d) != 12:
+        return False
+    w11 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8]
+    w12 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8]
+    return (sum(a * b for a, b in zip(d, w11)) % 11 % 10 == d[10] and
+            sum(a * b for a, b in zip(d, w12)) % 11 % 10 == d[11])
+
+
+def lt_personal_code_valid(value):
+    return len(value) == 11 and value.isdigit() and lt_personal_code_check(value[:10]) == value[10]
 
 
 def ru_passport(r):
