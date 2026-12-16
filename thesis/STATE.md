@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-16 12:46 UTC by agent (scheduled run)
+Last updated: 2026-12-16 18:40 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -35,7 +35,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | T07 | Research results chapter skeleton with placeholder tables; Conclusions draft, with the "Future work" paragraph from `notes/future_work_from_old_3.7.md` (LightGBM ranker) | D1 | REVIEW | agent | T05c | 2026-12-16: split into T07a and T07b; both REVIEW. |
 | T07a | Chapter 4 "Research Results" skeleton: 4.1 Exp 1 pilot with placeholder tables (detectors overall and per language, per class, pairwise tests, label check), 4.2 and 4.3 status of Exp 2–3 with planned-output tables marked "[TBD — planned for semester 4]", 4.4 discussion placeholder | D1 | REVIEW | agent | T05c | 2026-12-16: new "4. Research Results" (PDF pp. 42–44, page break before): intro paragraph; 4.1 "Experiment 1 Pilot: Sensitive-Data Detection" with the label-check sentence ([TBD], H04) and placeholder Tables 9 (P/R/F1 [CI], F1 per language, seconds per file, D0–D4), 10 (recall C1–C3, FPR C4–C6) and 11 (paired comparisons for H1a–H1c and D3 vs D0: discordant files, McNemar p, difference [CI]), all cells [TBD] for T14; 4.2 and 4.3 status paragraphs with Tables 12 (S0/S1/S2: κ, MAE with/without temporal features, ICC, ρ, CR exclusions) and 13 (P0–P4 and majority baseline: top-1/top-3, nDCG@5, incorrect advice), all "[TBD — planned for semester 4]"; 4.4 "Discussion of the Pilot" placeholder ([TBD], written in T14). Removed 8 empty paragraphs before the Bibliography and gave its heading page-break-before. No new references. 50 pp. |
 | T07b | Conclusions (one per objective; pilot findings only from 4.1, otherwise [TBD]) and "Future work" (LightGBM ranker from `notes/future_work_from_old_3.7.md`, full Exp 2–3, behaviour logging) | D1 | REVIEW | agent | T07a | 2026-12-16: new unnumbered "CONCLUSIONS" (PDF pp. 45–46, page break before): lead-in sentence and 6 numbered conclusions, one per objective (new list instance numId 21 on the objectives' abstractNum 15, restarting at 1); 1–2 stated from Chapter 1 and Section 3.5.6 (Windows posture re-run [TBD]); 3 is [TBD] until T14 (pilot findings only from 4.1); 4–5 say "designed, results planned for the fourth semester"; 6 points to 2.6–2.9 and the full-corpus size [TBD]. New "Future Work" (Heading2, unnumbered): one paragraph condensed from `notes/future_work_from_old_3.7.md` (LightGBM learning-to-rank ranker postponed, catalogue of learning materials as candidates, behaviour logging, file-structure features). No new references. 52 pp. in total (about 40 pp. of body before the Bibliography, see the length note). |
-| T08 | Exp 1 corpus generator (templates, EN/LT/RU, C1–C6) and manifest | D2 | TODO | agent | T05a | |
+| T08 | Exp 1 corpus generator (templates, EN/LT/RU, C1–C6) and manifest | D2 | DOING | agent | T05a | 2026-12-16 18:40 UTC started (scheduled run). |
 | T09 | Generate pilot corpus (150 files) and list a 20% sample for Anton to check | D2 | TODO | agent | T08 | |
 | T10 | Detectors D0 and D1 | D2 | TODO | agent | T09 | |
 | T11 | Detector D3 | D2 | TODO | agent | T09 | |
