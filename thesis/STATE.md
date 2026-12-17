@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-16 21:05 UTC by agent (scheduled run)
+Last updated: 2026-12-17 00:40 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -43,7 +43,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | T12a | D2 with Presidio: install, implement, run on the pilot | D2 | REVIEW | agent | T09 | 2026-12-16: Presidio 2.2.366 + spaCy en_core_web_lg installed in a venv (`thesis/exp1/requirements-d2.txt`); `thesis/exp1/detectors_d2.py`: AnalyzerEngine() with all defaults, language en, flagged on identifier/credential entity types (CREDIT_CARD, CRYPTO, IBAN_CODE, MEDICAL_LICENSE, UK_NHS, US_BANK_NUMBER, US_DRIVER_LICENSE, US_ITIN, US_PASSPORT, US_SSN; set fixed before any run); output `thesis/exp1/outputs/pilot/D2.csv`; README "D2" section. Presidio has no password/API-key recognizer. publicsuffix.org blocked (tldextract used its bundled list; affects only e-mail/URL recognizers, not counted). |
 | T12b | GLiNER (second half of D2) and D4 local LLM classifier | D2 | BLOCKED | agent | T12a | 2026-12-16: huggingface.co (model files for GLiNER and any local LLM) and download.pytorch.org are refused by the build environment's network policy (proxy HTTP 403). No results are produced for them; see Blockers. |
 | T13 | Evaluation script: metrics, McNemar, bootstrap; output CSV tables | D2 | REVIEW | agent | T10, T11 | 2026-12-16: `thesis/exp1/evaluate.py` (stdlib; percentile bootstrap 10,000 resamples of files, seed 20261219, paired for comparisons; exact McNemar) → `thesis/exp1/outputs/pilot/results/` `table9_overall.csv`, `table10_per_class.csv`, `table11_paired.csv`, `summary.md`; README "Evaluation" section. Pilot (150 files, D0–D3): F1 D0 0.32 [0.21, 0.43], D1 0.50 [0.39, 0.59], D2 (Presidio only) 0.49 [0.37, 0.60], D3 0.87 [0.80, 0.92]; H1a recall on C2 D3 0.93 vs D1 0.00 (diff 0.93 [0.83, 1.00], McNemar p < 0.0001); H1b FPR on C4–C5 D3 0.05 vs D1 0.69 (p < 0.0001) and vs D2 0.21 (diff −0.15 [−0.28, −0.03], McNemar p = 0.07); H1c not run (no D4). These numbers wait for H04 (label check) and must be read with the T11 note (D3 and the generator share an author; D1's C2 recall is 0 by construction). |
-| T14 | Fill the Experiment 1 results section and tables from the CSVs | D1 | TODO | agent | T07, T13 | |
+| T14 | Fill the Experiment 1 results section and tables from the CSVs | D1 | DOING | agent | T07, T13 | 2026-12-17 00:40 UTC started (scheduled run). |
 | T15 | Reference verification pass (every new entry resolves, metadata correct) | D1 | TODO | agent | T04d, T05c | |
 | T16 | Citation and bibliography consistency check | D1 | TODO | agent | T15 | |
 | T17 | Review every remaining [TBD]: fill it or mark it "planned for semester 4" | D1 | TODO | agent | T14 | |
