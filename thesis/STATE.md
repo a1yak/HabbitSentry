@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-17 07:30 UTC by agent (scheduled run)
+Last updated: 2026-12-17 06:40 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -49,7 +49,10 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | T16b | APA 7 clean-up of MRW2 bibliography entries: Krombholz et al. (n.d., stray author "Research, S."), Herley (2010, no venue), Kirlappos et al. (2014, no venue), Chawande (2024, "Corresponding author" text, issue "2024(02)"), Ofusori et al. (2025, "Discover Computing 2025 28:1", page "241-"), Zeijlemaker et al. (2025, "Systems 2025, Vol. 13, Page 835"), "2024 Data Breach Investigations Report" / IBM / ENISA (title used as author, n.d.). Verify each before changing; update in-text citations if a year or author changes | D1 | REVIEW | agent | T16 | Added by agent 2026-12-17 (found in T16). 2026-12-17: all 9 entries verified (Crossref, USENIX, ENISA, IBM and Verizon pages) and rewritten in APA 7; record in `thesis/notes/reference_check.md` (T16b section). In-text changes: (IBM, 2025; Verizon Business, 2024) in 1.1 (was title-as-author, n.d.); (ENISA, 2019). ; Herley 2010 → 2009 (NSPW 2009); Krombholz et al. n.d. → 2017. Entries re-sorted (PDF pp. 50–55). `check_citations.py`: 55/55 consistent. Found that citations and Bibliography are Mendeley content controls (Q9); `notes/styles.md` corrected. |
 | T17 | Review every remaining [TBD]: fill it or mark it "planned for semester 4" | D1 | REVIEW | agent | T14 | 2026-12-17: all 39 [TBD] markers listed in `thesis/notes/tbd_inventory.md`. 31 (cells of Tables 12–13) already read "[TBD — planned for semester 4]", no change. The other 8 wait for Anton's H02 (Windows posture re-run: 3.5.6 text, 3 cells of Table 7, Conclusion 2) and H04 (label check: 4.1, 4.4, Conclusion 3); they cannot be filled honestly by the agent, so they were relabelled "[TBD — pending]" / "[TBD — Windows re-run pending]" / "[TBD — label check pending]" (PDF pp. 40, 43, 47, 48; two sentences reworded in 4.1 and Conclusion 3, one clause added in 4.4). Follow-up T17b fills them or converts them to semester 4 wording in POLISH. 55 pp., validated and rendered. |
 | T17b | Fill the 8 pre-submission [TBD] markers from H02 (Windows re-run) and H04 (label check); if either is still open when POLISH starts (2027-01-07), reword those markers as "planned for semester 4" | D1 | TODO | agent | H02 or H04, or POLISH phase | Added by agent 2026-12-17 (T17). List and actions in `thesis/notes/tbd_inventory.md` part B. |
-| T18 | Style, formatting and length pass against GOAL §4 D1 | D1 | TODO | agent | T17 | Does not need T17b. |
+| T18 | Style, formatting and length pass against GOAL §4 D1 | D1 | TODO | agent | T17 | Does not need T17b. 2026-12-17: split into T18a–T18c. |
+| T18a | Formatting fixes: blank render pages before chapters (page-break-before on chapter headings instead of empty paragraph + manual break), missing "1.1" number, Chapter 1 title capitals, first-person wording in Chapter 3 | D1 | DOING | agent | T17 | 2026-12-17: started (scheduled run). |
+| T18b | Front matter: list of figures and tables (typed text) brought up to date with the captions; TOC instructions for Word (field update), check that all Heading2/3 carry _Toc bookmarks | D1 | TODO | agent | T18a | |
+| T18c | Length pass: measure body pages per chapter against the outline budget; propose cuts (1.11–1.12 condensing, Chapter 2, merging Tables 12–13) as a list for Anton before cutting substance | D1 | TODO | agent | T18b | |
 | T19 | Presentation slides | D4 | TODO | agent | T14 | |
 | T20 | Speech script | D4 | TODO | agent | T19 | |
 | T21 | 15 defence questions with answers | D5 | TODO | agent | T18 | |
