@@ -36,3 +36,25 @@ PyPI metadata. "OK" = the DOI/URL resolves and title, authors, year, venue and p
 
 Open (need Anton or a library check): GDPR OJ page range, Saaty end page 98, Wilcoxon end page 83,
 Wash et al. (2017) finding wording.
+
+## T16b: APA clean-up of MRW2 entries (2026-12-17)
+
+| Entry (before) | Checked against | Change |
+|---|---|---|
+| "2024 Data Breach Investigations Report. (n.d.)" | Verizon DBIR site (the 2024 report is in its archive; the landing page now shows the 2026 edition) | → "Verizon Business. (2024). *2024 data breach investigations report*. Verizon."; in-text "(Verizon Business, 2024)". No stable 2024 URL verified, so none given |
+| "Cost of a data breach 2025 \| IBM. (n.d.)" | ibm.com/reports/data-breach (now shows the 2026 edition) | → "IBM. (2025). *Cost of a data breach report 2025*. Retrieved December 3, 2025, from …" (MRW2's retrieval date kept); in-text "(IBM, 2025)" |
+| "Cybersecurity Culture Guidelines … \| ENISA. (n.d.)" | ENISA publication page: published 16 Apr 2019 | → "ENISA. (2019). *Cybersecurity culture guidelines: Behavioural aspects of cybersecurity*. European Union Agency for Cybersecurity. URL"; in-text "(ENISA, 2019)." (missing full stop after it added) |
+| Herley (2010), no venue | Crossref 10.1145/1719030.1719050: NSPW 2009, pp. 133–144 | → Herley (2009) with venue, pages, DOI; in-text year 2010 → 2009 |
+| Kirlappos et al. (2014), no venue | Crossref 10.14722/USEC.2014.23007 | venue "Proceedings 2014 Workshop on Usable Security (USEC 2014)", Internet Society added |
+| Krombholz et al. (n.d.), stray author "Research, S." | USENIX Security 17 page: 4 authors (all SBA Research), pp. 1339–1356 | → (2017), stray author removed, venue and pages added; in-text n.d. → 2017 |
+| Chawande (2024), "Corresponding author: …", "2024(02)" | Crossref 10.30574/wjaets.2024.11.2.0014: vol. 11(2), 683–696 | junk text removed, volume 11(2) |
+| Ofusori et al. (2025), "Discover Computing 2025 28:1", "241-" | Crossref 10.1007/s10791-025-09760-6: 28(1), article 241 | → *Discover Computing*, 28(1), Article 241 |
+| Zeijlemaker et al. (2025), "Systems 2025, Vol. 13, Page 835" | Crossref 10.3390/systems13100835: 13(10), article 835 | → *Systems*, 13(10), Article 835 |
+
+Not changed: other MRW2 entries (title-case titles, venue strings like "Proceedings - IEEE Symposium …"
+are APA-tolerable; left for T18 if Anton wants full sentence case).
+
+**Mendeley:** the MRW2 in-text citations (38) and the whole Bibliography are Mendeley Cite content
+controls (`MENDELEY_CITATION_v3`, `MENDELEY_BIBLIOGRAPHY`). The 26 new entries and all edits above are
+plain text inside them. A Mendeley "Refresh" in Word would regenerate the bibliography from Mendeley's
+library and drop or revert them. See Q9 in STATE.md.

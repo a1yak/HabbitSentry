@@ -43,7 +43,7 @@ footers and section settings are unchanged.
 | Algorithm caption | pPr `spacing before=120 after=40 line=240 auto`; run `<w:b/><w:color w:val="16203A"/><w:sz w:val="22"/>` text `Algorithm N. Title.` | |
 | Pseudocode line | pPr `<w:spacing w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:left="360"/>`; run `<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/><w:sz w:val="19"/>` | One paragraph per line; spacer after block: pPr `spacing after=40`, empty. |
 | Bibliography entry | `<w:pStyle w:val="ThesisReference"/>` | Hanging 567, justified. APA 7, alphabetical. Plain text, no citation manager fields. |
-| In-text citation | plain text `(Author, Year)`, `(A et al., Year; B & C, Year)` | APA 7. No Zotero/Mendeley fields in the file. |
+| In-text citation | plain text `(Author, Year)`, `(A et al., Year; B & C, Year)` | APA 7. **Correction (T16b):** the MRW2 citations are Mendeley Cite content controls (`w:sdt` tagged `MENDELEY_CITATION_v3`), and the Bibliography is one `MENDELEY_BIBLIOGRAPHY` control. New citations are plain text. Do not refresh Mendeley (see STATE Q9). |
 
 ## Fields
 - Table of contents: one `TOC` field (levels 1–2, `TOC1`/`TOC2` styles) with `PAGEREF _Toc…` entries; Heading
