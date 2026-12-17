@@ -239,3 +239,18 @@ Confidence intervals are percentile bootstrap intervals with 10,000 resamples of
 20261219); both detectors of a pair are evaluated on the same resampled files. McNemar's test is
 computed in its exact binomial form on the files where exactly one of the two detectors is correct.
 The script uses only the standard library and takes about 15 seconds.
+
+## Size of the full corpus (power)
+
+```bash
+python3 thesis/exp1/power.py
+```
+
+reads `outputs/pilot/results/table11_paired.csv` and writes `outputs/pilot/results/power.md`: the
+power of the exact McNemar test (alpha 0.05, 4,000 simulated corpora per size, seed 20261220) for
+the H1a and H1b comparisons at 150–900 files, using the discordant-pair proportions of the pilot
+and the class proportions of Table 2, and the half-width of a 95% Wilson interval for a recall of
+0.70 per class and language. The pilot gives a power of 0.45 for D3 vs D2 on C4–C5 at 150 files,
+0.85 at 300 and 0.97 at 450, so Section 4.4 plans the full corpus with 450 files (150 per
+language). H1c is not planned from the pilot, because D4 was not run. The pilot discordant counts
+are small (7 / 1), so this is a rough guide, not a formal sample-size calculation.
