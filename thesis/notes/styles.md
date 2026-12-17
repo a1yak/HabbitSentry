@@ -46,11 +46,13 @@ footers and section settings are unchanged.
 | In-text citation | plain text `(Author, Year)`, `(A et al., Year; B & C, Year)` | APA 7. **Correction (T16b):** the MRW2 citations are Mendeley Cite content controls (`w:sdt` tagged `MENDELEY_CITATION_v3`), and the Bibliography is one `MENDELEY_BIBLIOGRAPHY` control. New citations are plain text. Do not refresh Mendeley (see STATE Q9). |
 
 ## Fields
-- Table of contents: one `TOC` field (levels 1–2, `TOC1`/`TOC2` styles) with `PAGEREF _Toc…` entries; Heading
-  paragraphs carry `_Toc` bookmarks. LibreOffice rendering does **not** refresh the TOC, so new or renamed
-  headings will not appear there until the field is updated (Word: right-click → Update field → entire table).
-  Plan this for T18.
-- "Table of Figures" list on page 3 is typed text (one entry: `Figure 1. …`, while the caption says `Fig. 1.`).
+- Table of contents: one `TOC` field (`\o "1-3"`, `TOC1`–`TOC3` styles) with `PAGEREF _Toc…` entries; every Heading1–3
+  paragraph carries a `_Toc` bookmark (T18b added 31 missing ones, named `_Toc91000001`…). LibreOffice does **not**
+  refresh the field, so after heading or page changes run `thesis/tools/rebuild_front_lists.py UNPACKED PDF` twice
+  (render in between) to rewrite the cached TOC entries; in Word, Update field → entire table does the same.
+- "Table of Figures" and "List of Tables" (added in T18b) are typed text, one entry per `Fig. N.` / `Table N.` caption,
+  page numbers = PDF page index of the LibreOffice render; rebuilt by the same script. The old single entry
+  (`Figure 1. …` with a hyperlink to a SharePoint editing URL, relationship rId9) was replaced and rId9 removed.
 
 ## Known inconsistencies in MRW2 (for T02/T18, not fixed in T01)
 1. Section 1.1 heading lacks its number: `Human Factors in Cybersecurity` (all other sections are numbered).
