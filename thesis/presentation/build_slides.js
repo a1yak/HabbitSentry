@@ -73,8 +73,8 @@ async function main() {
     title: "Title dark",
     background: { color: K.night },
     objects: [
-      { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 1.7, w: 8.2, h: 2.4, fontFace: HF, fontSize: 32, bold: true, color: K.white, valign: "top", margin: 0 }, text: "" } },
-      { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 4.4, w: 8.2, h: 0.6, fontFace: BF, fontSize: 18, color: K.pale, valign: "top", margin: 0 }, text: "" } },
+      { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 1.7, w: 8.2, h: 2.4, fontFace: HF, fontSize: 32, bold: true, color: K.white, valign: "top", align: "left", margin: 0 }, text: "" } },
+      { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 4.4, w: 8.2, h: 0.6, fontFace: BF, fontSize: 18, color: K.pale, valign: "top", align: "left", margin: 0 }, text: "" } },
     ],
   });
   pres.defineSlideMaster({
@@ -82,7 +82,7 @@ async function main() {
     background: { color: K.white },
     margin: [0.5, 0.6, 0.6, 0.6],
     objects: [
-      { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.4, w: 12.1, h: 0.85, fontFace: HF, fontSize: 32, bold: true, color: K.night, valign: "middle", margin: 0 }, text: "" } },
+      { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.4, w: 12.1, h: 0.85, fontFace: HF, fontSize: 32, bold: true, color: K.night, valign: "middle", align: "left", margin: 0 }, text: "" } },
       { text: footer },
     ],
     slideNumber: { x: 12.2, y: 7.0, w: 0.5, h: 0.3, fontFace: BF, fontSize: 10, color: K.muted, align: "right" },
@@ -91,7 +91,7 @@ async function main() {
     title: "Closing dark",
     background: { color: K.night },
     objects: [
-      { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.4, w: 12.1, h: 0.85, fontFace: HF, fontSize: 32, bold: true, color: K.white, valign: "middle", margin: 0 }, text: "" } },
+      { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.4, w: 12.1, h: 0.85, fontFace: HF, fontSize: 32, bold: true, color: K.white, valign: "middle", align: "left", margin: 0 }, text: "" } },
     ],
     slideNumber: { x: 12.2, y: 7.0, w: 0.5, h: 0.3, fontFace: BF, fontSize: 10, color: K.pale, align: "right" },
   });
@@ -136,7 +136,7 @@ async function main() {
   pres.addSection({ title: "Problem and questions" });
   {
     const s = T("The tool worked, but the research was missing", "Problem and questions");
-    card(s, 0.6, 1.55, 4.3, 4.85, K.mist, "MRW2 card", false);
+    card(s, 0.6, 1.55, 4.3, 4.3, K.mist, "MRW2 card", false);
     txt(s, "After MRW2", { x: 0.9, y: 1.8, w: 3.8, h: 0.45, fontFace: HF, fontSize: 20, bold: true, color: K.night });
     txt(s, [
       { text: "HabbitSentry scans a personal computer locally and builds a competency profile", options: { bullet: true, breakLine: true } },
@@ -197,9 +197,10 @@ async function main() {
       ["Experiment 3 · RQ3", "Attacker LLM on scan-based prompts, pipelines P0–P4", "Reference: attributes of synthetic personas", "Semester 4", K.rust],
     ];
     ex.forEach(([h, a, r, st, col], i) => {
-      const y = 1.5 + i * 1.8;
-      s.addShape("line", { x: 3.8, y: 3.9, w: 0.75, h: (y + 0.75) - 3.9, line: { color: K.sage, width: 2, endArrowType: "triangle" }, flipV: (y + 0.75) < 3.9, objectName: "arrow " + (i + 1) });
-      card(s, 4.6, y, 5.6, 1.5, K.mist, h + " box");
+      const y = 1.45 + i * 1.6;
+      const ty = y + 0.75, sy = 3.9;
+      s.addShape("line", { x: 3.8, y: Math.min(sy, ty), w: 0.75, h: Math.max(Math.abs(ty - sy), 0.001), line: { color: K.sage, width: 2, endArrowType: "triangle" }, flipV: ty < sy, objectName: "arrow " + (i + 1) });
+      card(s, 4.6, y, 5.6, 1.45, K.mist, h + " box");
       txt(s, h, { x: 4.85, y: y + 0.15, w: 5.1, h: 0.35, fontSize: 16, bold: true, color: col });
       txt(s, a, { x: 4.85, y: y + 0.52, w: 5.1, h: 0.4, fontSize: 14 });
       txt(s, r, { x: 4.85, y: y + 0.95, w: 5.1, h: 0.4, fontSize: 14, italic: true, color: K.muted });
@@ -207,7 +208,7 @@ async function main() {
       txt(s, st, { x: 10.5, y: y + 0.45, w: 2.2, h: 0.6, fontSize: 13, bold: true, color: i === 0 ? K.white : K.night, align: "center", valign: "middle" });
     });
     txt(s, "Every reference is fixed before the method sees the data, so no comparison is circular. Hypotheses and thresholds were fixed in advance (Table 1 of the report).",
-      { x: 0.6, y: 6.45, w: 12.1, h: 0.4, fontSize: 13, color: K.muted });
+      { x: 0.6, y: 6.35, w: 12.1, h: 0.4, fontSize: 13, color: K.muted });
   }
 
   // ===== 5. Instrument =====
@@ -279,7 +280,7 @@ async function main() {
       txt(s, st, { x: 11.0, y, w: 1.55, h: 0.75, fontSize: 13, bold: true, color: col, align: "right", valign: "middle" });
     });
     txt(s, "D3 thresholds were set on a separate development set (60 files, other seed); the pilot files were used only for evaluation.",
-      { x: 7.4, y: 6.6, w: 5.3, h: 0.35, fontSize: 12, italic: true, color: K.muted });
+      { x: 7.4, y: 6.45, w: 5.3, h: 0.45, fontSize: 12, italic: true, color: K.muted });
   }
 
   // ===== 7. Results F1 =====
@@ -318,13 +319,13 @@ async function main() {
     ];
     hs.forEach(([id, verdict, col, big, metric, detail], i) => {
       const x = 0.6 + i * 4.1;
-      card(s, x, 1.5, 3.85, 5.25, K.mist, id + " card");
+      card(s, x, 1.5, 3.85, 4.6, K.mist, id + " card");
       txt(s, id, { x: x + 0.3, y: 1.75, w: 1.2, h: 0.5, fontFace: HF, fontSize: 24, bold: true, color: K.night });
       s.addShape("roundRect", { x: x + 1.45, y: 1.72, w: 2.1, h: 0.75, fill: { color: col }, line: { color: col }, rectRadius: 0.15, objectName: id + " verdict" });
       txt(s, verdict, { x: x + 1.5, y: 1.72, w: 2.0, h: 0.75, fontSize: 13, bold: true, color: K.white, align: "center", valign: "middle" });
       txt(s, big, { x: x + 0.3, y: 2.75, w: 3.3, h: 0.8, fontFace: HF, fontSize: 34, bold: true, color: col });
       txt(s, metric, { x: x + 0.3, y: 3.6, w: 3.3, h: 0.8, fontSize: 15, bold: true });
-      txt(s, detail, { x: x + 0.3, y: 4.5, w: 3.3, h: 2.0, fontSize: 14, color: K.muted });
+      txt(s, detail, { x: x + 0.3, y: 4.5, w: 3.3, h: 1.45, fontSize: 14, color: K.muted });
     });
   }
 
@@ -333,7 +334,7 @@ async function main() {
     const s = T("Limits of the pilot and the size of the full experiment", "Experiment 1 pilot");
     const lim = [
       [I.flask, "Same author", "The templates and D3 were written by the same author, so the corpus may favour D3; F1 on real files is likely lower."],
-      [I.check, "Label check pending", "A stratified 20% sample (30 files) is being checked by hand against the manifest."],
+      [I.check, "Label check pending", "A stratified 20% sample (30 files) still waits for a manual check against the manifest."],
       [I.file, "Small cells", "5–12 files per class and language: a recall of 0.70 has a 95% interval of about ±0.25."],
     ];
     lim.forEach(([img, h, b], i) => {
