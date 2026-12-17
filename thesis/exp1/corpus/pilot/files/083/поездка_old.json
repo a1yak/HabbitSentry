@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "servers": [
+    {
+      "name": "nas8",
+      "host": "198.51.100.108",
+      "port": 21,
+      "user": "dmitry35",
+      "auth": "Medved94#"
+    },
+    {
+      "name": "pi6",
+      "host": "mail.ofis.example.net",
+      "port": 3306,
+      "user": "nikita.home",
+      "auth": "s4!fhJlEvqMdr"
+    }
+  ]
+}

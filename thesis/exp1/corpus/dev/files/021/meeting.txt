@@ -1,0 +1,5 @@
+connect to the home server
+ssh -p 3389 dan_2004@git.office.test
+DX@Z9sEgkNG
+
+mysql -h 203.0.113.209 -u james -pdE4Gs9Uk7GwGQ5fb site

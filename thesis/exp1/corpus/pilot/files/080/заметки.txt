@@ -1,0 +1,5 @@
+подключение к домашнему серверу
+ssh -p 8443 pavel96@vpn.ofis.example.org
+b5d2gd5=P7TpuTh6
+
+mysql -h 192.0.2.26 -u nikita.work -p1bCSeAsRfp shop

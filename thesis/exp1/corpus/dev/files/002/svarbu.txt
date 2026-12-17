@@ -1,0 +1,4 @@
+Atsisiųstų failų SHA1 kontrolinės sumos
+de3cda30412bb74f30a9398d387511feb17900ba  driver_2.10.11.msi
+05001f603eb07bf898eb571658d869eea611aae8  photos_2025.zip
+5ed27cf22b649d8f7861438008acd0c6de6b7bc6  report_final.pdf

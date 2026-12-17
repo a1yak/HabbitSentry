@@ -1,0 +1,4 @@
+Payment details for the rent
+Payee: Grace Hughes
+IBAN: GB55 CCFB 9049 6128 3897 09
+Reference: rent January

@@ -1,0 +1,6 @@
+Changelog
+
+## 3.6.38
+- 8f0dfd2 remove unused images
+- 8935d41 update translations
+- 1e72353 speed up search

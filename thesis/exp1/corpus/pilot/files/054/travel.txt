@@ -1,0 +1,5 @@
+Integrations
+
+MailRelay	w8JvOgftB84GJPpUVX8iZmjPT8qfVpq
+BotCloud: iW3R2xTapz7ezszlwz6dPagtG6fzIwMOOQPHn
+MapTiles - af8b732441a24489c4f3c7b14b1970def9d10abd

@@ -1,0 +1,30 @@
+{
+ "D0": {
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "system": "Linux",
+  "cpus": 4,
+  "repeats": 3
+ },
+ "D1": {
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "system": "Linux",
+  "cpus": 4,
+  "repeats": 3
+ },
+ "D2": {
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "system": "Linux",
+  "cpus": 4,
+  "repeats": 3
+ },
+ "D3": {
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "system": "Linux",
+  "cpus": 4,
+  "repeats": 3
+ }
+}

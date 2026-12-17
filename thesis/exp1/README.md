@@ -1,0 +1,256 @@
+# Experiment 1: sensitive-data detection (pilot)
+
+This folder holds the code and data of the Experiment 1 pilot described in Section 2.3 of the
+thesis (`thesis/MRW3_AntonAliaksandrau.docx`). Everything runs locally with Python 3.9+ and the
+standard library; the generator also imports the HabbitSentry v3 keyword lists from `v3/` in this
+repository.
+
+Status: the corpus generator (T08), the pilot corpus, the development set and the 20% label-check
+sample (T09), detectors D0, D1 (T10), D3 (T11) and D2 with Presidio only (T12a), and the evaluation
+script with the pilot results (T13) are ready. GLiNER and the local language model D4 are blocked
+(T12b, see below).
+
+## Data
+
+| Folder | Seed | Files | Use |
+|---|---|---|---|
+| `corpus/pilot/` | 20261216 | 150 (50 per language; Table 2 counts) | evaluation only |
+| `corpus/dev/` | 20261217 | 60 (`--scale 0.4`: 20 per language) | D3 thresholds and the D4 prompt; never used for reported results |
+| `corpus/pilot/label_check/` | 20261218 | 30 (stratified 20% of the pilot) | manual label check by Anton (task H04) |
+
+To rebuild them exactly (the files are byte-identical for the same seed):
+
+```bash
+python3 thesis/exp1/generate_corpus.py --seed 20261216 --out thesis/exp1/corpus/pilot
+python3 thesis/exp1/generate_corpus.py --seed 20261217 --scale 0.4 --out thesis/exp1/corpus/dev
+python3 thesis/exp1/make_label_sample.py --corpus thesis/exp1/corpus/pilot --seed 20261218
+```
+
+### Label check (H04)
+
+`make_label_sample.py` draws 20% of the pilot files, stratified by language and class (10 per
+language: C1 2, C2 2, C3 1, C4 2, C5 1, C6 2, by largest remainder). `label_check/sample.md` shows
+each sampled file with its class, label and marked values; `label_check/sample.csv` has empty
+columns `reviewer_label`, `class_ok`, `values_ok` and `comment` for the reviewer. The share of files
+where the reviewer disagrees with the generator is reported in Section 4.1 of the thesis.
+
+## Corpus generator
+
+| File | Role |
+|---|---|
+| `generate_corpus.py` | Builds a corpus from a seed: plans the files per language and class (Table 2), fills templates, writes the files and the manifest, and enforces the class rules |
+| `templates_sensitive.py` | Templates of the sensitive classes C1–C3 |
+| `templates_negative.py` | Templates of the non-sensitive classes C4–C6 |
+| `tpl_common.py` | Template context: random helpers and the marking of sensitive values |
+| `fakes.py` | Fictitious values: passwords, tokens, hosts, and identifiers with check digits |
+| `lang_data.py` | Names, words and the shared file-name pool for EN, LT and RU |
+| `writers.py` | Writes .txt, .md, .csv, .json, .yml, .ini, .conf, .env and .docx files |
+| `check_generator.py` | Self-checks of the generator (see below) |
+| `make_label_sample.py` | Draws the stratified 20% label-check sample |
+
+### Classes and templates
+
+| Class | Label | Templates (each in EN, LT and RU) | Formats |
+|---|---|---|---|
+| C1 credentials with a keyword | sensitive | account list, home Wi-Fi note, accounts spreadsheet, message passing on a shared password, to-do note with a password or PIN | txt, md, docx, csv |
+| C2 credentials without a keyword | sensitive | host / login / secret blocks (like `serveriai.txt`), `.env` with connection strings and tokens, YAML/INI/conf service configuration, JSON server list, list of invented services and their tokens, shell commands with the secret on the next line | txt, md, env, yml, ini, conf, json, docx |
+| C3 personal identifiers | sensitive | application form, payment details, payment card note, family members table, flight booking | txt, md, docx, csv |
+| C4 documents about passwords | not sensitive (hard negative) | password policy, login instructions for a university system, security course notes, IT meeting minutes on two-factor authentication, helpdesk FAQ | txt, md, docx |
+| C5 look-alike strings | not sensitive (hard negative) | checksum list, order export with tracking and 16-digit reference numbers that fail the Luhn check, application configuration with UUIDs and build hashes, changelog with commit hashes, device inventory with serial numbers, UUIDs and MAC addresses | txt, csv, json, yml, md |
+| C6 ordinary documents | not sensitive | shopping list, residents' meeting minutes, letter to a landlord, recipe, weekend travel plan, reading list | txt, md, docx, csv |
+
+The generator cycles through the templates of a class, so each template is used about equally
+often, and picks the format at random among the formats the template supports. Sentences are
+drawn as random subsets, and all values are random, so files from the same template differ.
+
+### Rules the generator enforces
+
+A file is regenerated (with the next random values) until it meets the rules of its class:
+
+- C1–C3 contain at least one marked sensitive value; C4–C6 contain none.
+- C1: a credential keyword of HabbitSentry v3 (`password`, `slaptažodis`, `пароль`, `login`, ...)
+  is on the same line as a secret, or, in a CSV file, in the header row.
+- C2: no credential keyword of v3 appears anywhere in the file (content tokenized like v3 tokenizes
+  file names: camelCase and digit boundaries, accents removed, LT/RU stems).
+- C3: at least one personal identifier, and every identifier has valid check digits.
+- C4: the text contains at least one credential keyword (it discusses passwords).
+
+### Fictitious values
+
+- Passwords are either random strings or "word + digits + symbol" combinations; API tokens are
+  random hex or base62 strings for invented services. Provider-specific token formats (cloud
+  access keys, code-hosting tokens) are deliberately not produced.
+- Host names use reserved domains (`example.com`, `example.org`, `example.net`, `*.test`;
+  RFC 2606 / RFC 6761) and IP addresses come from the documentation ranges of RFC 5737.
+- Identifiers have valid check digits: Lithuanian personal codes (official algorithm, gender and
+  birth date consistent with the person in the file), IBANs (ISO 7064 mod 97; LT and GB), payment
+  card numbers (Luhn), Russian SNILS and 12-digit INN, and Russian bank accounts whose control key
+  matches the BIK. UK National Insurance numbers and passport or identity-card numbers have no
+  check digit and only follow the format. All these values are drawn at random; they are not taken
+  from any list of real people, cards or accounts.
+- `check_generator.py` tests the check-digit functions on published example values
+  (Lithuanian personal code 33309240064, SNILS 112-233-445 95, INN 500100732259, IBAN
+  GB82 WEST 1234 5698 7654 32, test card 4111 1111 1111 1111) and on altered copies of them. The
+  Russian account key is only checked for consistency between the generator and the validator.
+
+### File names
+
+Each file is stored in its own folder `files/<NNN>/`, so names can repeat as on real disks. `NNN`
+is an opaque number assigned after shuffling, so it does not reveal the class. File names are
+drawn from one pool per language, shared by all classes; the pool mixes neutral names (`notes`,
+`užrašai`, `заметки`, `New Text Document`) with names that contain keywords (`passwords`,
+`slaptažodžiai`, `пароли`, `bank`, `sutartis`), and the English names are in every pool.
+The extension follows the format of the file.
+
+### Manifest
+
+`manifest.csv` has one row per file: `id`, `path`, `file_name`, `language`, `class`, `label`
+(1 = sensitive), `format`, `template`, `sha256`, `n_sensitive` and `sensitive_kinds`.
+`manifest.json` has the same rows plus `spans`: every marked value with its `kind` (for example
+`password`, `api_token`, `connection_string`, `personal_code`, `iban`, `card_number`), its `role`
+(`sensitive`, or `context` for a host name or login that is not sensitive on its own), the value
+itself, and its position as `line` (1-based; for .docx the paragraph number) and character offsets
+`start`/`end` within that line. `corpus_info.json` records the seed, the counts and the template
+list.
+
+### Commands
+
+```bash
+# self-checks (reproducibility, Table 2 counts, positions, class rules, .docx validity, reserved hosts)
+python3 thesis/exp1/check_generator.py
+
+# a corpus with the Table 2 counts (50 files per language, 150 in total)
+python3 thesis/exp1/generate_corpus.py --seed <seed> --out thesis/exp1/corpus/pilot
+
+# a smaller development set from another seed (for D3 thresholds and the D4 prompt)
+python3 thesis/exp1/generate_corpus.py --seed <other seed> --scale 0.4 --out thesis/exp1/corpus/dev
+```
+
+The same seed always produces byte-identical files (the .docx writer uses fixed ZIP timestamps).
+
+## Detectors
+
+| ID | Detector | Reads content | Implementation |
+|---|---|---|---|
+| D0 | File-name rules of HabbitSentry v3: flagged when v3 `classify_filename()` marks the name as a sensitive document or a plaintext credential file | no | `detectors.d0_filename` |
+| D1 | The same v3 keyword lists (sensitive and credential) applied to the text, tokenized line by line with the v3 tokenizer | yes | `detectors.d1_content_keywords` |
+| D2 | Off-the-shelf PII detection: Presidio with all defaults; flagged when an identifier or credential entity is found (GLiNER planned, not installable here) | yes | `detectors_d2.d2_presidio` |
+| D3 | Candidates and co-occurrence (no keyword lists): flagged by any of R1–R4 below | yes | `detectors.d3_cooccurrence` |
+| D4 | Local language-model classifier | — | not run: blocked (T12b) |
+
+D0 and D1 call the v3 code in `v3/habbitsentry/core.py` directly, so they use its keyword lists and
+matching rules unchanged; nothing is tuned on the pilot. Text extraction (`detectors.extract_text`)
+reads text files as UTF-8 and .docx files paragraph by paragraph.
+
+```bash
+python3 thesis/exp1/run_detectors.py --corpus thesis/exp1/corpus/pilot --detectors D0,D1,D3
+```
+
+writes `outputs/pilot/D0.csv`, `D1.csv` and `D3.csv` (`id`, `prediction`, `seconds` = median of
+3 timed runs, `evidence` = matched keywords) and `outputs/pilot/run_info.json` (Python version and
+machine). The detectors receive only the path, name and content of a file, never the manifest.
+
+Note for the analysis: class C2 is defined as "no credential keyword of v3", so D1 cannot find C2
+files through credential keywords by construction; D1 can only flag a C2 file through a sensitive
+keyword. This is intended (C2 measures what keyword rules miss) and must be stated when D1's recall
+on C2 is reported.
+
+### D3: candidates and co-occurrence
+
+D3 uses no keyword list. Per line it extracts candidates: secret-like tokens (ASCII, at least
+`min_len` characters, not a UUID, URL, e-mail, host, IP, number, date or file name, and either at
+least `min_classes` of lower case / upper case / digit / symbol with a digit or symbol among them, or
+16+ characters with Shannon entropy of at least `entropy` bits per character), hosts (domain names
+whose last label is not a file extension, IPv4 addresses), e-mail addresses, service labels (a line
+that starts with a short label followed by `:`, `=`, ` - ` or a tab) and identifier-like tokens
+(user-name shapes with a digit, dot, underscore or hyphen; the argument of `-u`, `-l`, `--user`; a
+line holding a single lower-case name). A file is flagged when any rule fires:
+
+- R1: credentials inside a URL (`scheme://user:secret@host`);
+- R2: a structured identifier with valid check digits (payment card by Luhn with 4-digit grouping,
+  IBAN, Lithuanian personal code with a valid birth date, SNILS, 12-digit INN);
+- R3: a secret-like token with a host or service label and an identifier-like token within
+  `window` lines of it (secret–asset pairing, Basak et al., 2025);
+- R4 (if `label_value`): a secret-like token that is not pure hex is the only value of a
+  `label: value` line.
+
+Pure hex strings (hashes, commit ids and some API keys look the same) count as secrets only in R3.
+Identifiers without check digits (UK National Insurance numbers, passport and identity-card numbers)
+are not covered by R2, so D3 can only find such files through R3 or R4.
+
+The parameters were chosen on the development set only:
+
+```bash
+python3 thesis/exp1/tune_d3.py --corpus thesis/exp1/corpus/dev
+```
+
+tries 216 combinations of `min_len` {8, 10, 12}, `min_classes` {2, 3, 4}, `entropy` {3.0, 3.5, 4.0},
+`window` {0, 1, 2, 3} and `label_value` {on, off}, writes every result to
+`outputs/dev/d3_tuning.csv` and the best by F1 (ties: precision, smaller window, longer `min_len`) to
+`d3_params.json`, which D3 reads. Chosen: `min_len` 10, `min_classes` 3, `entropy` 4.0, `window` 2,
+`label_value` on (development set: P 1.00, R 0.83, F1 0.91). The script refuses to run on the pilot.
+
+Threat to validity: D3 and the generator were written by the same author, and the rules of D3 were
+developed while looking at development-set files from the same generator (never at the pilot).
+D3 may therefore fit the templates better than it would fit real files; the thesis states this
+when D3's results are discussed.
+
+### D2: Presidio (and why GLiNER and D4 are missing)
+
+D2 runs Presidio Analyzer with its defaults: `AnalyzerEngine()`, the default spaCy model
+`en_core_web_lg`, the default recognizers, language `en` (the default recognizers are registered
+for English only, so Lithuanian and Russian files are analysed with the English configuration) and
+the default score threshold. A file is flagged when Presidio returns at least one entity of the
+types `CREDIT_CARD`, `CRYPTO`, `IBAN_CODE`, `MEDICAL_LICENSE`, `UK_NHS`, `US_BANK_NUMBER`,
+`US_DRIVER_LICENSE`, `US_ITIN`, `US_PASSPORT` or `US_SSN`; names, places, dates, contact data, URLs,
+IP/MAC addresses and UUIDs do not count. This set was fixed before D2 was run on any corpus. Presidio
+has no password or API-key recognizer, so D2 is expected to find mainly class C3.
+
+```bash
+python3 -m venv .venv-d2 && .venv-d2/bin/pip install presidio_analyzer==2.2.366
+.venv-d2/bin/python -m spacy download en_core_web_lg
+.venv-d2/bin/python thesis/exp1/run_detectors.py --corpus thesis/exp1/corpus/pilot --detectors D2
+```
+
+(`requirements-d2.txt` lists the versions used.) During the run Presidio's `tldextract` dependency
+tried to download the public-suffix list from publicsuffix.org, which the build environment blocks;
+it fell back to its bundled copy. This only affects the e-mail and URL recognizers, which D2 does
+not count.
+
+GLiNER and D4 could not be installed in the build environment on 2026-12-16: both need model files
+from huggingface.co, and the environment's network policy refuses that host (HTTP 403 from the
+proxy); the CPU build of PyTorch from download.pytorch.org is refused as well. Following the thesis
+(Section 2.3), no results are reported for them and this is stated as a limitation, unless the
+host is allowed and they are run in a later task (T12b).
+
+## Evaluation
+
+```bash
+python3 thesis/exp1/evaluate.py --corpus thesis/exp1/corpus/pilot
+```
+
+reads the manifest and every `outputs/pilot/D*.csv` and writes `outputs/pilot/results/`:
+`table9_overall.csv` (TP/FP/FN/TN, precision, recall, F1 with 95% CI, F1 per language with CI,
+median and mean seconds per file), `table10_per_class.csv` (recall on C1–C3 and false-positive rate
+on C4–C6 with CI), `table11_paired.csv` (H1a: D3 vs D1 recall on C2; H1b: D3 vs D1 and D3 vs D2
+false-positive rate on C4–C5; H1c: D4 vs D3 F1, empty while D4 is not run; and F1 of every other
+pair on all files) and `summary.md` (the same tables in Markdown, the source for Section 4.1).
+Confidence intervals are percentile bootstrap intervals with 10,000 resamples of files (seed
+20261219); both detectors of a pair are evaluated on the same resampled files. McNemar's test is
+computed in its exact binomial form on the files where exactly one of the two detectors is correct.
+The script uses only the standard library and takes about 15 seconds.
+
+## Size of the full corpus (power)
+
+```bash
+python3 thesis/exp1/power.py
+```
+
+reads `outputs/pilot/results/table11_paired.csv` and writes `outputs/pilot/results/power.md`: the
+power of the exact McNemar test (alpha 0.05, 4,000 simulated corpora per size, seed 20261220) for
+the H1a and H1b comparisons at 150–900 files, using the discordant-pair proportions of the pilot
+and the class proportions of Table 2, and the half-width of a 95% Wilson interval for a recall of
+0.70 per class and language. The pilot gives a power of 0.45 for D3 vs D2 on C4–C5 at 150 files,
+0.85 at 300 and 0.97 at 450, so Section 4.4 plans the full corpus with 450 files (150 per
+language). H1c is not planned from the pilot, because D4 was not run. The pilot discordant counts
+are small (7 / 1), so this is a rough guide, not a formal sample-size calculation.

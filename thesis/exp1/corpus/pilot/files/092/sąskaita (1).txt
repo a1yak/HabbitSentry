@@ -1,0 +1,9 @@
+Slaptažodžių politika
+
+Mažiausias leistinas slaptažodžio ilgis – 10 simb.
+Negalima pakartotinai naudoti nė vieno iš penkių paskutinių slaptažodžių.
+Slaptažodis galioja 180 dienų, po to jį būtina pakeisti.
+Niekada neužsirašykite slaptažodžio ir nesakykite jo kolegoms, net IT darbuotojams.
+Darbo prisijungimo duomenims saugoti naudokite įmonės patvirtintą slaptažodžių tvarkyklę.
+Po penkių nesėkmingų bandymų prisijungti paskyra užblokuojama 15 minučių.
+Įtarę, kad slaptažodis nutekėjo, nedelsdami praneškite pagalbos tarnybai.

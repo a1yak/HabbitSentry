@@ -1,0 +1,20 @@
+app_id: "c9771dac-de45-4803-8ad3-d5bc96c98f2f"
+title: "Моя фотобиблиотека"
+version: "3.8.31"
+locale: "ru-RU"
+server:
+  host: "localhost"
+  port: 8080
+cache_dir: "~/.cache/photos"
+build: "e970b2b712345d94ab3e53bb12b80c38962b9f87"
+features:
+  face_grouping: false
+  map_view: true
+  sync: false
+device_ids:
+  - 66ad15e9-6133-41aa-b9e7-fe78b5d0ca7b
+  - 018f86f5-a38c-4d82-9bf9-678de3c18806
+  - ec869170-b3b7-4624-9731-cc48f5dd27d2
+security:
+  password_min_length: 8
+  require_2fa: true

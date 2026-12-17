@@ -1,0 +1,1948 @@
+[
+ {
+  "id": "001",
+  "path": "files/001/New Text Document.md",
+  "file_name": "New Text Document.md",
+  "language": "ru",
+  "class": "C4",
+  "label": 0,
+  "format": "md",
+  "template": "c4_helpdesk",
+  "retries": 0,
+  "sha256": "f58742c2d6134255e1b8b012f2a15932ffccac674dd4d525cae0d4b9953f6147",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "002",
+  "path": "files/002/svarbu.txt",
+  "file_name": "svarbu.txt",
+  "language": "lt",
+  "class": "C5",
+  "label": 0,
+  "format": "txt",
+  "template": "c5_checksums",
+  "retries": 0,
+  "sha256": "3cee454cd566891ca07b66ce6ea0a7b9b6604f1cbe5064a1ccd2dd3b6071a0f9",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "003",
+  "path": "files/003/kopija.txt",
+  "file_name": "kopija.txt",
+  "language": "lt",
+  "class": "C6",
+  "label": 0,
+  "format": "txt",
+  "template": "c6_shopping",
+  "retries": 0,
+  "sha256": "7b7cbe4537f556ba2e5536ad67d2db8e3770ced88ae29eeeecc38187081dd6c8",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "004",
+  "path": "files/004/contract.env",
+  "file_name": "contract.env",
+  "language": "en",
+  "class": "C2",
+  "label": 1,
+  "format": "env",
+  "template": "c2_env",
+  "retries": 0,
+  "sha256": "7f1bfa357efac416950cd2ba848e23959890d58e43a815b569d979d47e2dc23c",
+  "n_sensitive": 6,
+  "sensitive_kinds": "api_token;connection_string;password",
+  "spans": [
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "oliver_1987",
+    "line": 4,
+    "start": 26,
+    "end": 37
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Monkey4",
+    "line": 4,
+    "start": 38,
+    "end": 45
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "portal.family.test",
+    "line": 4,
+    "start": 46,
+    "end": 64
+   },
+   {
+    "kind": "connection_string",
+    "role": "sensitive",
+    "value": "postgresql://oliver_1987:Monkey4@portal.family.test:5432/app",
+    "line": 4,
+    "start": 13,
+    "end": 73
+   },
+   {
+    "kind": "api_token",
+    "role": "sensitive",
+    "value": "JxpGy5NAokSzo8Glw32YHUXzSE47k9x",
+    "line": 5,
+    "start": 17,
+    "end": 48
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "jack57",
+    "line": 6,
+    "start": 16,
+    "end": 22
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "sunshine2607",
+    "line": 6,
+    "start": 23,
+    "end": 35
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "vpn.homelab.example.org",
+    "line": 6,
+    "start": 36,
+    "end": 59
+   },
+   {
+    "kind": "connection_string",
+    "role": "sensitive",
+    "value": "smtp://jack57:sunshine2607@vpn.homelab.example.org:587",
+    "line": 6,
+    "start": 9,
+    "end": 63
+   },
+   {
+    "kind": "api_token",
+    "role": "sensitive",
+    "value": "ysN0KRE4Z5xLWHrydJAQbZA3",
+    "line": 7,
+    "start": 11,
+    "end": 35
+   }
+  ]
+ },
+ {
+  "id": "005",
+  "path": "files/005/passwords (1).md",
+  "file_name": "passwords (1).md",
+  "language": "lt",
+  "class": "C3",
+  "label": 1,
+  "format": "md",
+  "template": "c3_card",
+  "retries": 0,
+  "sha256": "6f14f4dfa5c89d0ec52f584c673c46213e2682d761c025f1c598b06fb5e32af1",
+  "n_sensitive": 2,
+  "sensitive_kinds": "card_cvc;card_number",
+  "spans": [
+   {
+    "kind": "card_number",
+    "role": "sensitive",
+    "value": "4500 6120 7344 2674",
+    "line": 2,
+    "start": 0,
+    "end": 19
+   },
+   {
+    "kind": "card_cvc",
+    "role": "sensitive",
+    "value": "416",
+    "line": 4,
+    "start": 4,
+    "end": 7
+   }
+  ]
+ },
+ {
+  "id": "006",
+  "path": "files/006/settings.md",
+  "file_name": "settings.md",
+  "language": "en",
+  "class": "C6",
+  "label": 0,
+  "format": "md",
+  "template": "c6_travel_plan",
+  "retries": 0,
+  "sha256": "c0eb5470d09536ee9aa842a7a9d1cf845d77bc40baa05deda192011e8f152c94",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "007",
+  "path": "files/007/backup.md",
+  "file_name": "backup.md",
+  "language": "ru",
+  "class": "C6",
+  "label": 0,
+  "format": "md",
+  "template": "c6_recipe",
+  "retries": 0,
+  "sha256": "451b623f491ab5b5c2e4a4d1d7cd94390419baa0d83ca825138e80d2bd049509",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "008",
+  "path": "files/008/dokumentai.conf",
+  "file_name": "dokumentai.conf",
+  "language": "lt",
+  "class": "C2",
+  "label": 1,
+  "format": "conf",
+  "template": "c2_config",
+  "retries": 0,
+  "sha256": "1a411a10a09a34bdc0b9e4a3468f7375eb79540138ee44aa8b565b93ae342fa6",
+  "n_sensitive": 3,
+  "sensitive_kinds": "api_token;connection_string;password",
+  "spans": [
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "egle_2002",
+    "line": 2,
+    "start": 15,
+    "end": 24
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Saulute43",
+    "line": 2,
+    "start": 25,
+    "end": 34
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "vpn.sodyba.example.org",
+    "line": 2,
+    "start": 35,
+    "end": 57
+   },
+   {
+    "kind": "connection_string",
+    "role": "sensitive",
+    "value": "mysql://egle_2002:Saulute43@vpn.sodyba.example.org:3306/wp",
+    "line": 2,
+    "start": 7,
+    "end": 65
+   },
+   {
+    "kind": "api_token",
+    "role": "sensitive",
+    "value": "WS5RA4VKal5wGGjFCcAloaqY",
+    "line": 4,
+    "start": 6,
+    "end": 30
+   }
+  ]
+ },
+ {
+  "id": "009",
+  "path": "files/009/important (2).csv",
+  "file_name": "important (2).csv",
+  "language": "ru",
+  "class": "C3",
+  "label": 1,
+  "format": "csv",
+  "template": "c3_family_csv",
+  "retries": 0,
+  "sha256": "9476232affc5855aebdcef731d431af3fe91a33d0b1c21007e754bf3e5d6ef14",
+  "n_sensitive": 4,
+  "sensitive_kinds": "personal_code",
+  "spans": [
+   {
+    "kind": "personal_code",
+    "role": "sensitive",
+    "value": "180-927-121 72",
+    "line": 2,
+    "start": 28,
+    "end": 42
+   },
+   {
+    "kind": "personal_code",
+    "role": "sensitive",
+    "value": "108-493-549 77",
+    "line": 3,
+    "start": 27,
+    "end": 41
+   },
+   {
+    "kind": "personal_code",
+    "role": "sensitive",
+    "value": "368-006-493 87",
+    "line": 4,
+    "start": 25,
+    "end": 39
+   },
+   {
+    "kind": "personal_code",
+    "role": "sensitive",
+    "value": "234-073-766 55",
+    "line": 5,
+    "start": 25,
+    "end": 39
+   }
+  ]
+ },
+ {
+  "id": "010",
+  "path": "files/010/info_2025.md",
+  "file_name": "info_2025.md",
+  "language": "en",
+  "class": "C5",
+  "label": 0,
+  "format": "md",
+  "template": "c5_changelog",
+  "retries": 0,
+  "sha256": "e5218d68c29e0d1b55ef64a6ff9fd7f77e9b4fca4b06836b54f64d1b0d2e84d7",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "011",
+  "path": "files/011/contract_draft.docx",
+  "file_name": "contract_draft.docx",
+  "language": "en",
+  "class": "C4",
+  "label": 0,
+  "format": "docx",
+  "template": "c4_policy",
+  "retries": 0,
+  "sha256": "6bc0f139f1f15d4fe3876ccf8b8d73c7b3877ba5a0d879e1f2bf4feb3fd59d1e",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "012",
+  "path": "files/012/реквизиты.txt",
+  "file_name": "реквизиты.txt",
+  "language": "ru",
+  "class": "C4",
+  "label": 0,
+  "format": "txt",
+  "template": "c4_login_howto",
+  "retries": 0,
+  "sha256": "325108acc6abffebbe248e1ef4a8699c0a448dba2b14f762a7fbbdca21aa0706",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "013",
+  "path": "files/013/config_2022.docx",
+  "file_name": "config_2022.docx",
+  "language": "en",
+  "class": "C6",
+  "label": 0,
+  "format": "docx",
+  "template": "c6_letter",
+  "retries": 0,
+  "sha256": "a81842642acfbbccbb9b5c24f21b5bf27edc0bcbbc3a5b71e327a1f9b7209071",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "014",
+  "path": "files/014/accounts.txt",
+  "file_name": "accounts.txt",
+  "language": "ru",
+  "class": "C6",
+  "label": 0,
+  "format": "txt",
+  "template": "c6_travel_plan",
+  "retries": 0,
+  "sha256": "3f06c36c4c7543b7f966237e9d5beffae3f2fd922a21611ca12bbe298c3b5a45",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "015",
+  "path": "files/015/temp.txt",
+  "file_name": "temp.txt",
+  "language": "en",
+  "class": "C3",
+  "label": 1,
+  "format": "txt",
+  "template": "c3_bank",
+  "retries": 0,
+  "sha256": "adf42f8b2260d0d444f72c76450af97b9bd7a063c28dba7fa28e9c5fb8c38356",
+  "n_sensitive": 1,
+  "sensitive_kinds": "iban",
+  "spans": [
+   {
+    "kind": "iban",
+    "role": "sensitive",
+    "value": "GB17 YVQS 2881 5466 5678 79",
+    "line": 3,
+    "start": 6,
+    "end": 33
+   }
+  ]
+ },
+ {
+  "id": "016",
+  "path": "files/016/поездка_2021.txt",
+  "file_name": "поездка_2021.txt",
+  "language": "ru",
+  "class": "C4",
+  "label": 0,
+  "format": "txt",
+  "template": "c4_policy",
+  "retries": 0,
+  "sha256": "2cfa7610a0de34ac9a1b13f7617e96975111b9be0761206879f74930cac6e20a",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "017",
+  "path": "files/017/shopping (1).docx",
+  "file_name": "shopping (1).docx",
+  "language": "en",
+  "class": "C2",
+  "label": 1,
+  "format": "docx",
+  "template": "c2_api_list",
+  "retries": 0,
+  "sha256": "a23c666286f29ec9a4c39b8d465368f4ece2fb87503fdf2ef00f3d403040cacd",
+  "n_sensitive": 2,
+  "sensitive_kinds": "api_token",
+  "spans": [
+   {
+    "kind": "api_token",
+    "role": "sensitive",
+    "value": "hBCwdoEWQJrZ2yRUpPi7tFcYcG2RV4",
+    "line": 3,
+    "start": 12,
+    "end": 42
+   },
+   {
+    "kind": "api_token",
+    "role": "sensitive",
+    "value": "zPfD42b4SkOQ1TMziHaQqscnc7l9a6hjxFQTPaH",
+    "line": 4,
+    "start": 8,
+    "end": 47
+   }
+  ]
+ },
+ {
+  "id": "018",
+  "path": "files/018/совещание_2020.txt",
+  "file_name": "совещание_2020.txt",
+  "language": "ru",
+  "class": "C3",
+  "label": 1,
+  "format": "txt",
+  "template": "c3_bank",
+  "retries": 0,
+  "sha256": "480c22210581ce9d253d3221b6d7997a98b4c236251cc9b1c6ca628d6e916fbb",
+  "n_sensitive": 2,
+  "sensitive_kinds": "bank_account;tax_id",
+  "spans": [
+   {
+    "kind": "bank_account",
+    "role": "sensitive",
+    "value": "40817810635785154264",
+    "line": 3,
+    "start": 6,
+    "end": 26
+   },
+   {
+    "kind": "tax_id",
+    "role": "sensitive",
+    "value": "691852034781",
+    "line": 5,
+    "start": 16,
+    "end": 28
+   }
+  ]
+ },
+ {
+  "id": "019",
+  "path": "files/019/bank.txt",
+  "file_name": "bank.txt",
+  "language": "ru",
+  "class": "C1",
+  "label": 1,
+  "format": "txt",
+  "template": "c1_wifi",
+  "retries": 0,
+  "sha256": "d57bdfccf6ae0f7678f849a6b29b6ab6683ce9cc3a98b3e95f5726bd023a3c59",
+  "n_sensitive": 2,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "phW0R167F2=",
+    "line": 3,
+    "start": 8,
+    "end": 19
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "192.0.2.217",
+    "line": 5,
+    "start": 26,
+    "end": 37
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Leto17",
+    "line": 6,
+    "start": 23,
+    "end": 29
+   }
+  ]
+ },
+ {
+  "id": "020",
+  "path": "files/020/docs.txt",
+  "file_name": "docs.txt",
+  "language": "en",
+  "class": "C5",
+  "label": 0,
+  "format": "txt",
+  "template": "c5_checksums",
+  "retries": 0,
+  "sha256": "a98cc0dcca335f7448801db04ee19b3ca4269ad35d2ed915d85d38950dea2d22",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "021",
+  "path": "files/021/meeting.txt",
+  "file_name": "meeting.txt",
+  "language": "en",
+  "class": "C2",
+  "label": 1,
+  "format": "txt",
+  "template": "c2_ssh",
+  "retries": 0,
+  "sha256": "0115b8b2c3cb3d4eb75181a6b6d7772da0d986a49bdfb8c996ca35bfda0d5d33",
+  "n_sensitive": 2,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "dan_2004",
+    "line": 2,
+    "start": 12,
+    "end": 20
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "git.office.test",
+    "line": 2,
+    "start": 21,
+    "end": 36
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "DX@Z9sEgkNG",
+    "line": 3,
+    "start": 0,
+    "end": 11
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "203.0.113.209",
+    "line": 5,
+    "start": 9,
+    "end": 22
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "james",
+    "line": 5,
+    "start": 26,
+    "end": 31
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "dE4Gs9Uk7GwGQ5fb",
+    "line": 5,
+    "start": 34,
+    "end": 50
+   }
+  ]
+ },
+ {
+  "id": "022",
+  "path": "files/022/data (3).txt",
+  "file_name": "data (3).txt",
+  "language": "ru",
+  "class": "C3",
+  "label": 1,
+  "format": "txt",
+  "template": "c3_form",
+  "retries": 0,
+  "sha256": "b390fdc2d3522821ba4e51ff55d9d3f12b846e1af49eb5eb5e1aff45e9ea6067",
+  "n_sensitive": 3,
+  "sensitive_kinds": "id_document;personal_code;tax_id",
+  "spans": [
+   {
+    "kind": "id_document",
+    "role": "sensitive",
+    "value": "59 09 395104",
+    "line": 5,
+    "start": 24,
+    "end": 36
+   },
+   {
+    "kind": "personal_code",
+    "role": "sensitive",
+    "value": "647-959-319 68",
+    "line": 6,
+    "start": 7,
+    "end": 21
+   },
+   {
+    "kind": "tax_id",
+    "role": "sensitive",
+    "value": "194156261975",
+    "line": 7,
+    "start": 5,
+    "end": 17
+   }
+  ]
+ },
+ {
+  "id": "023",
+  "path": "files/023/docs.docx",
+  "file_name": "docs.docx",
+  "language": "lt",
+  "class": "C1",
+  "label": 1,
+  "format": "docx",
+  "template": "c1_message",
+  "retries": 0,
+  "sha256": "de8cbba7d9d29577bf73f047c00d65a8f7c8d17d8b9cb91dd3d7a9e1fed03238",
+  "n_sensitive": 1,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Z4Ph4O=hQffSEAB",
+    "line": 3,
+    "start": 40,
+    "end": 55
+   }
+  ]
+ },
+ {
+  "id": "024",
+  "path": "files/024/New Text Document.docx",
+  "file_name": "New Text Document.docx",
+  "language": "lt",
+  "class": "C1",
+  "label": 1,
+  "format": "docx",
+  "template": "c1_accounts_note",
+  "retries": 0,
+  "sha256": "ffa142ccdd4f2b54cd8baa0d4d6b464368e8d26622da17e16507098ee802f2b3",
+  "n_sensitive": 3,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "indre.dev",
+    "line": 3,
+    "start": 27,
+    "end": 36
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "ox_1QNN6BMAM4oZ",
+    "line": 3,
+    "start": 50,
+    "end": 65
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "darius11",
+    "line": 4,
+    "start": 25,
+    "end": 33
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Ruduo1970",
+    "line": 4,
+    "start": 49,
+    "end": 58
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "egle_1997",
+    "line": 5,
+    "start": 33,
+    "end": 42
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Ziema42#",
+    "line": 5,
+    "start": 56,
+    "end": 64
+   }
+  ]
+ },
+ {
+  "id": "025",
+  "path": "files/025/pastabos.md",
+  "file_name": "pastabos.md",
+  "language": "lt",
+  "class": "C2",
+  "label": 1,
+  "format": "md",
+  "template": "c2_server_blocks",
+  "retries": 0,
+  "sha256": "fa3d62e038a223b22d088f0cecfbd53c874ea013ae448789886db458aa4a5804",
+  "n_sensitive": 3,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "203.0.113.104",
+    "line": 2,
+    "start": 0,
+    "end": 13
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "tomas_1991",
+    "line": 3,
+    "start": 0,
+    "end": 10
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "kaunas2014",
+    "line": 4,
+    "start": 0,
+    "end": 10
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "203.0.113.41",
+    "line": 7,
+    "start": 0,
+    "end": 12
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "tomas_1987",
+    "line": 8,
+    "start": 0,
+    "end": 10
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "HVKwM33oYR9+B",
+    "line": 9,
+    "start": 0,
+    "end": 13
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "203.0.113.248",
+    "line": 11,
+    "start": 0,
+    "end": 13
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "ieva_2005",
+    "line": 12,
+    "start": 0,
+    "end": 9
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Kaunas1974",
+    "line": 13,
+    "start": 0,
+    "end": 10
+   }
+  ]
+ },
+ {
+  "id": "026",
+  "path": "files/026/notes.md",
+  "file_name": "notes.md",
+  "language": "en",
+  "class": "C6",
+  "label": 0,
+  "format": "md",
+  "template": "c6_shopping",
+  "retries": 0,
+  "sha256": "74fb058be4114501ba506763944a8bff1e49f4b41c96bd96bba9bd436669a45e",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "027",
+  "path": "files/027/keys.txt",
+  "file_name": "keys.txt",
+  "language": "lt",
+  "class": "C4",
+  "label": 0,
+  "format": "txt",
+  "template": "c4_login_howto",
+  "retries": 0,
+  "sha256": "1619613dd93e8c51076e093056023712bba16a5352a17a36f03b968fafaff727",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "028",
+  "path": "files/028/personal.csv",
+  "file_name": "personal.csv",
+  "language": "en",
+  "class": "C3",
+  "label": 1,
+  "format": "csv",
+  "template": "c3_family_csv",
+  "retries": 0,
+  "sha256": "b0ada515e75dd442fe0256b2caf9a7755bf1b3f8d65e23ee5417c3d44365ce42",
+  "n_sensitive": 2,
+  "sensitive_kinds": "personal_code",
+  "spans": [
+   {
+    "kind": "personal_code",
+    "role": "sensitive",
+    "value": "BW 13 76 70 B",
+    "line": 2,
+    "start": 22,
+    "end": 35
+   },
+   {
+    "kind": "personal_code",
+    "role": "sensitive",
+    "value": "TP 57 94 99 B",
+    "line": 3,
+    "start": 24,
+    "end": 37
+   }
+  ]
+ },
+ {
+  "id": "029",
+  "path": "files/029/заметки.txt",
+  "file_name": "заметки.txt",
+  "language": "ru",
+  "class": "C6",
+  "label": 0,
+  "format": "txt",
+  "template": "c6_shopping",
+  "retries": 0,
+  "sha256": "7478173b0ee0c25982540a9ff00bfaf97b1fd83d490b83e45b3e336b6e326fbd",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "030",
+  "path": "files/030/pasas_old.docx",
+  "file_name": "pasas_old.docx",
+  "language": "lt",
+  "class": "C3",
+  "label": 1,
+  "format": "docx",
+  "template": "c3_travel",
+  "retries": 0,
+  "sha256": "8280e1dbc8841b58377b8c03d85947edec9ab38029e12efaa98373c2cae71128",
+  "n_sensitive": 1,
+  "sensitive_kinds": "id_document",
+  "spans": [
+   {
+    "kind": "id_document",
+    "role": "sensitive",
+    "value": "56260569",
+    "line": 4,
+    "start": 10,
+    "end": 18
+   }
+  ]
+ },
+ {
+  "id": "031",
+  "path": "files/031/passwords.csv",
+  "file_name": "passwords.csv",
+  "language": "ru",
+  "class": "C1",
+  "label": 1,
+  "format": "csv",
+  "template": "c1_csv",
+  "retries": 0,
+  "sha256": "e7f41e38b738d815b89d143084cd1b4095f3cd6399b073fba18aa28bbfc1594a",
+  "n_sensitive": 3,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "elena",
+    "line": 2,
+    "start": 19,
+    "end": 24
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "X4y-xPkhbNKkrME1U",
+    "line": 2,
+    "start": 25,
+    "end": 42
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "elena.admin",
+    "line": 3,
+    "start": 12,
+    "end": 23
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "56qItJIvnw$DvD",
+    "line": 3,
+    "start": 24,
+    "end": 38
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "sergey36",
+    "line": 4,
+    "start": 8,
+    "end": 16
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Solnce86",
+    "line": 4,
+    "start": 17,
+    "end": 25
+   }
+  ]
+ },
+ {
+  "id": "032",
+  "path": "files/032/docs_old.txt",
+  "file_name": "docs_old.txt",
+  "language": "lt",
+  "class": "C4",
+  "label": 0,
+  "format": "txt",
+  "template": "c4_course_notes",
+  "retries": 0,
+  "sha256": "bb20c55a7c359788411eb41258cbea214fb6c2bdb5dee009c51d9fc0eab31256",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "033",
+  "path": "files/033/draft (1).csv",
+  "file_name": "draft (1).csv",
+  "language": "lt",
+  "class": "C3",
+  "label": 1,
+  "format": "csv",
+  "template": "c3_family_csv",
+  "retries": 0,
+  "sha256": "102a3515de107a0857d33d6bfd7a55c08186f182c7b71cf1a80e199dc20b36dc",
+  "n_sensitive": 2,
+  "sensitive_kinds": "personal_code",
+  "spans": [
+   {
+    "kind": "personal_code",
+    "role": "sensitive",
+    "value": "48211087996",
+    "line": 2,
+    "start": 34,
+    "end": 45
+   },
+   {
+    "kind": "personal_code",
+    "role": "sensitive",
+    "value": "45903197038",
+    "line": 3,
+    "start": 25,
+    "end": 36
+   }
+  ]
+ },
+ {
+  "id": "034",
+  "path": "files/034/misc.md",
+  "file_name": "misc.md",
+  "language": "lt",
+  "class": "C4",
+  "label": 0,
+  "format": "md",
+  "template": "c4_helpdesk",
+  "retries": 0,
+  "sha256": "f71220ae9dbb7d135663e20a05d2dee546912817cf1b82b78208ede9ac08390b",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "035",
+  "path": "files/035/important (3).md",
+  "file_name": "important (3).md",
+  "language": "en",
+  "class": "C3",
+  "label": 1,
+  "format": "md",
+  "template": "c3_travel",
+  "retries": 0,
+  "sha256": "691f52748fca88e952e9f2808c5e9bac7ea81065e0c6b26c545bb7b6a9a495b8",
+  "n_sensitive": 1,
+  "sensitive_kinds": "id_document",
+  "spans": [
+   {
+    "kind": "id_document",
+    "role": "sensitive",
+    "value": "367808900",
+    "line": 4,
+    "start": 10,
+    "end": 19
+   }
+  ]
+ },
+ {
+  "id": "036",
+  "path": "files/036/misc (2).csv",
+  "file_name": "misc (2).csv",
+  "language": "en",
+  "class": "C6",
+  "label": 0,
+  "format": "csv",
+  "template": "c6_books_csv",
+  "retries": 0,
+  "sha256": "1643191a6ff6dba34cd54789e8a494f873c11bed3715edbad0efc62f89054175",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "037",
+  "path": "files/037/list.md",
+  "file_name": "list.md",
+  "language": "ru",
+  "class": "C2",
+  "label": 1,
+  "format": "md",
+  "template": "c2_api_list",
+  "retries": 0,
+  "sha256": "04c983d1c7756363b8db13f00939c6cc6b7f7568c2f2e069b36062df9860acc0",
+  "n_sensitive": 4,
+  "sensitive_kinds": "api_token",
+  "spans": [
+   {
+    "kind": "api_token",
+    "role": "sensitive",
+    "value": "4a4d723b9bfedbf1b2fe5d628323bdbc",
+    "line": 3,
+    "start": 11,
+    "end": 43
+   },
+   {
+    "kind": "api_token",
+    "role": "sensitive",
+    "value": "Bny1ReSZQ3Lo2pk6buT0Jsrw5kr",
+    "line": 4,
+    "start": 16,
+    "end": 43
+   },
+   {
+    "kind": "api_token",
+    "role": "sensitive",
+    "value": "uBPj6nQStdyCcwvegMK8Jhm2Z29S6k",
+    "line": 5,
+    "start": 10,
+    "end": 40
+   },
+   {
+    "kind": "api_token",
+    "role": "sensitive",
+    "value": "kPABNS23wBiyTVufUwfgpPsmpxML9svsF60CSspTC",
+    "line": 6,
+    "start": 12,
+    "end": 53
+   }
+  ]
+ },
+ {
+  "id": "038",
+  "path": "files/038/accounts (3).csv",
+  "file_name": "accounts (3).csv",
+  "language": "lt",
+  "class": "C1",
+  "label": 1,
+  "format": "csv",
+  "template": "c1_csv",
+  "retries": 0,
+  "sha256": "3c905053d5587ce0e18faf53557ab139ff493e63e72c1fd881c4e33d0a31316c",
+  "n_sensitive": 4,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "indre",
+    "line": 2,
+    "start": 8,
+    "end": 13
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Meska8385.",
+    "line": 2,
+    "start": 14,
+    "end": 24
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "ieva.dev",
+    "line": 3,
+    "start": 18,
+    "end": 26
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Saulute2014.",
+    "line": 3,
+    "start": 27,
+    "end": 39
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "darius_1984",
+    "line": 4,
+    "start": 12,
+    "end": 23
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Vasara830*",
+    "line": 4,
+    "start": 24,
+    "end": 34
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "jonas_1989",
+    "line": 5,
+    "start": 8,
+    "end": 18
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "8E&jVTC9a81C2L9dAZ",
+    "line": 5,
+    "start": 19,
+    "end": 37
+   }
+  ]
+ },
+ {
+  "id": "039",
+  "path": "files/039/temp.docx",
+  "file_name": "temp.docx",
+  "language": "lt",
+  "class": "C6",
+  "label": 0,
+  "format": "docx",
+  "template": "c6_letter",
+  "retries": 0,
+  "sha256": "c3b25e4de68ea8755f9272ab12be802c9c5ac5fcdab949dc92aeabf1e84b9307",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "040",
+  "path": "files/040/temp.md",
+  "file_name": "temp.md",
+  "language": "ru",
+  "class": "C2",
+  "label": 1,
+  "format": "md",
+  "template": "c2_server_blocks",
+  "retries": 0,
+  "sha256": "5dd9151ba45e2439d3844b4dc8e0986cb36d5d1c87c597a65adb5df955cd057a",
+  "n_sensitive": 3,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "198.51.100.89",
+    "line": 2,
+    "start": 0,
+    "end": 13
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "sergey",
+    "line": 3,
+    "start": 0,
+    "end": 6
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Lyubov6958*",
+    "line": 4,
+    "start": 0,
+    "end": 11
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "192.0.2.23",
+    "line": 7,
+    "start": 0,
+    "end": 10
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "ivan_1998",
+    "line": 8,
+    "start": 0,
+    "end": 9
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "DjLX6PO*QWGi",
+    "line": 9,
+    "start": 0,
+    "end": 12
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "nas.dacha.test",
+    "line": 12,
+    "start": 0,
+    "end": 14
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "dmitry.home",
+    "line": 13,
+    "start": 0,
+    "end": 11
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Medved2015#",
+    "line": 14,
+    "start": 0,
+    "end": 11
+   }
+  ]
+ },
+ {
+  "id": "041",
+  "path": "files/041/darbas (1).csv",
+  "file_name": "darbas (1).csv",
+  "language": "lt",
+  "class": "C5",
+  "label": 0,
+  "format": "csv",
+  "template": "c5_orders",
+  "retries": 0,
+  "sha256": "2db61cca87c826a02710ef26f4b2f1a977687252339a8b2e5fd7ceaae01ee786",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "042",
+  "path": "files/042/notes.yml",
+  "file_name": "notes.yml",
+  "language": "ru",
+  "class": "C5",
+  "label": 0,
+  "format": "yaml",
+  "template": "c5_config",
+  "retries": 0,
+  "sha256": "d7c1980c0d2a7da225453ab2f17af0f22a3154a1197a5e8fe553309361d57c02",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "043",
+  "path": "files/043/настройки.md",
+  "file_name": "настройки.md",
+  "language": "ru",
+  "class": "C2",
+  "label": 1,
+  "format": "md",
+  "template": "c2_ssh",
+  "retries": 0,
+  "sha256": "059c2549f2283d521258c2f9b9e134b8c688438f8bca5dca042ffc20c8b118a7",
+  "n_sensitive": 2,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "sergey_1988",
+    "line": 3,
+    "start": 12,
+    "end": 23
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "srv1.studiya.example.org",
+    "line": 3,
+    "start": 24,
+    "end": 48
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "nL5g9d#OskUiLCR4v",
+    "line": 4,
+    "start": 0,
+    "end": 17
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "203.0.113.98",
+    "line": 6,
+    "start": 9,
+    "end": 21
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "alexey.dev",
+    "line": 6,
+    "start": 25,
+    "end": 35
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "izWCjBfwhem",
+    "line": 6,
+    "start": 38,
+    "end": 49
+   }
+  ]
+ },
+ {
+  "id": "044",
+  "path": "files/044/keys.md",
+  "file_name": "keys.md",
+  "language": "ru",
+  "class": "C1",
+  "label": 1,
+  "format": "md",
+  "template": "c1_accounts_note",
+  "retries": 0,
+  "sha256": "631851ca6d6a13c857c9273844dfd0e3a165aa600220afa4d54be4165f456d5e",
+  "n_sensitive": 4,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "moskva6198!",
+    "line": 1,
+    "start": 29,
+    "end": 40
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "pavel",
+    "line": 2,
+    "start": 19,
+    "end": 24
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Uwzk2pbTx+KdKoU8n",
+    "line": 2,
+    "start": 33,
+    "end": 50
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Lyubov10*",
+    "line": 3,
+    "start": 22,
+    "end": 31
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Os=4JuPkadf5UUVq",
+    "line": 4,
+    "start": 21,
+    "end": 37
+   }
+  ]
+ },
+ {
+  "id": "045",
+  "path": "files/045/server.txt",
+  "file_name": "server.txt",
+  "language": "en",
+  "class": "C6",
+  "label": 0,
+  "format": "txt",
+  "template": "c6_meeting",
+  "retries": 0,
+  "sha256": "fc99ae8db7c701ac3d732b18a12598664bbb72760669520b73c55506352dcbf0",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "046",
+  "path": "files/046/accounts.md",
+  "file_name": "accounts.md",
+  "language": "lt",
+  "class": "C2",
+  "label": 1,
+  "format": "md",
+  "template": "c2_ssh",
+  "retries": 0,
+  "sha256": "c7287744aad995a2d8e49571ce530a73a939d98a6de3c68b583850ab5d284e6d",
+  "n_sensitive": 2,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "mantas",
+    "line": 3,
+    "start": 12,
+    "end": 18
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "vpn.projektai.example.org",
+    "line": 3,
+    "start": 19,
+    "end": 44
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "79vorPK18WN9a3mP@0",
+    "line": 4,
+    "start": 0,
+    "end": 18
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "198.51.100.133",
+    "line": 6,
+    "start": 9,
+    "end": 23
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "ieva_1996",
+    "line": 6,
+    "start": 27,
+    "end": 36
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "31eFA2YVsk8G",
+    "line": 6,
+    "start": 39,
+    "end": 51
+   }
+  ]
+ },
+ {
+  "id": "047",
+  "path": "files/047/keys.json",
+  "file_name": "keys.json",
+  "language": "lt",
+  "class": "C2",
+  "label": 1,
+  "format": "json",
+  "template": "c2_json",
+  "retries": 0,
+  "sha256": "d74724cc5388c69f91fbc66d3d7566e9e153bac7ebd66615938b057ffa6f075b",
+  "n_sensitive": 2,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "db.namai.test",
+    "line": 6,
+    "start": 15,
+    "end": 28
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "paulius",
+    "line": 8,
+    "start": 15,
+    "end": 22
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "*fzj4E4fqrH4ZXIV",
+    "line": 9,
+    "start": 15,
+    "end": 31
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "srv1.atsargine.example.com",
+    "line": 13,
+    "start": 15,
+    "end": 41
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "egle.home",
+    "line": 15,
+    "start": 15,
+    "end": 24
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "sirdele262",
+    "line": 16,
+    "start": 15,
+    "end": 25
+   }
+  ]
+ },
+ {
+  "id": "048",
+  "path": "files/048/important.md",
+  "file_name": "important.md",
+  "language": "lt",
+  "class": "C6",
+  "label": 0,
+  "format": "md",
+  "template": "c6_recipe",
+  "retries": 0,
+  "sha256": "129253f01a30ef1bcedbaccf41f84325b29986db540a77cd37b85809cb99b711",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "049",
+  "path": "files/049/draft (1).conf",
+  "file_name": "draft (1).conf",
+  "language": "ru",
+  "class": "C2",
+  "label": 1,
+  "format": "conf",
+  "template": "c2_config",
+  "retries": 0,
+  "sha256": "1777fcc67b71b674adc85aa420d8158d38a65ef6e6184f44332ffa7599d0a5ee",
+  "n_sensitive": 3,
+  "sensitive_kinds": "api_token;connection_string;password",
+  "spans": [
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "elena_1993",
+    "line": 2,
+    "start": 15,
+    "end": 25
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Kotik1977",
+    "line": 2,
+    "start": 26,
+    "end": 35
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "git.studiya.example.com",
+    "line": 2,
+    "start": 36,
+    "end": 59
+   },
+   {
+    "kind": "connection_string",
+    "role": "sensitive",
+    "value": "mysql://elena_1993:Kotik1977@git.studiya.example.com:3306/site",
+    "line": 2,
+    "start": 7,
+    "end": 69
+   },
+   {
+    "kind": "api_token",
+    "role": "sensitive",
+    "value": "9539f42a2345eed59e12faab9e6d99ea",
+    "line": 4,
+    "start": 6,
+    "end": 38
+   }
+  ]
+ },
+ {
+  "id": "050",
+  "path": "files/050/logins (3).csv",
+  "file_name": "logins (3).csv",
+  "language": "ru",
+  "class": "C6",
+  "label": 0,
+  "format": "csv",
+  "template": "c6_books_csv",
+  "retries": 0,
+  "sha256": "a4c920752af4bf5550e6d23305628efa2f3606ad6310f754a2f87b2432f33d19",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "051",
+  "path": "files/051/id.csv",
+  "file_name": "id.csv",
+  "language": "ru",
+  "class": "C5",
+  "label": 0,
+  "format": "csv",
+  "template": "c5_orders",
+  "retries": 0,
+  "sha256": "8b5225088e73c68893eb98f083927c52e18cc3c022e15ce05af9f43e6d5af6c1",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "052",
+  "path": "files/052/backup.txt",
+  "file_name": "backup.txt",
+  "language": "en",
+  "class": "C1",
+  "label": 1,
+  "format": "txt",
+  "template": "c1_wifi",
+  "retries": 0,
+  "sha256": "c88ddbf522dac5c8036196c73f366c7c631921976ca789208ad52f504c002570",
+  "n_sensitive": 1,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "B47zGo-3f29",
+    "line": 3,
+    "start": 10,
+    "end": 21
+   }
+  ]
+ },
+ {
+  "id": "053",
+  "path": "files/053/accounts.docx",
+  "file_name": "accounts.docx",
+  "language": "ru",
+  "class": "C6",
+  "label": 0,
+  "format": "docx",
+  "template": "c6_meeting",
+  "retries": 0,
+  "sha256": "a8ae44db5ef84c680111ae5231322809a453af4ab09689e2933c36611d546e93",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "054",
+  "path": "files/054/logins_old_2022.md",
+  "file_name": "logins_old_2022.md",
+  "language": "en",
+  "class": "C4",
+  "label": 0,
+  "format": "md",
+  "template": "c4_login_howto",
+  "retries": 0,
+  "sha256": "09974cbfb0ebd0dda1826f8105f7d5d7654d21c58aaeb51af4ece24def528f94",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "055",
+  "path": "files/055/notes.txt",
+  "file_name": "notes.txt",
+  "language": "lt",
+  "class": "C6",
+  "label": 0,
+  "format": "txt",
+  "template": "c6_meeting",
+  "retries": 0,
+  "sha256": "5e8070ae4d6c4fbf7e1ce4224a43d003b32bf77b07c8a1f7ad6032dd17a08880",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "056",
+  "path": "files/056/keys.docx",
+  "file_name": "keys.docx",
+  "language": "en",
+  "class": "C1",
+  "label": 1,
+  "format": "docx",
+  "template": "c1_message",
+  "retries": 0,
+  "sha256": "da70fbf883ea76e0441625d4ab846fe01196530f19962a99ff082374d826e844",
+  "n_sensitive": 1,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "lClYKl%0Rao",
+    "line": 3,
+    "start": 52,
+    "end": 63
+   }
+  ]
+ },
+ {
+  "id": "057",
+  "path": "files/057/family.txt",
+  "file_name": "family.txt",
+  "language": "en",
+  "class": "C1",
+  "label": 1,
+  "format": "txt",
+  "template": "c1_todo",
+  "retries": 0,
+  "sha256": "3be35212933c8d2b2f3de6a2763b6fc313b3ebd260ce028fe726c59eed43f9e7",
+  "n_sensitive": 1,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Sunshine1999",
+    "line": 5,
+    "start": 25,
+    "end": 37
+   }
+  ]
+ },
+ {
+  "id": "058",
+  "path": "files/058/dokumentai_2026.md",
+  "file_name": "dokumentai_2026.md",
+  "language": "lt",
+  "class": "C6",
+  "label": 0,
+  "format": "md",
+  "template": "c6_travel_plan",
+  "retries": 0,
+  "sha256": "fac1c08b8767f778d847bacd7c02b54ebbea32eb39036e452f4a30bc4f7f2979",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ },
+ {
+  "id": "059",
+  "path": "files/059/important.md",
+  "file_name": "important.md",
+  "language": "en",
+  "class": "C2",
+  "label": 1,
+  "format": "md",
+  "template": "c2_server_blocks",
+  "retries": 0,
+  "sha256": "1d18c53458f87150015b9005a39367d7a7989a3721210ee7a6c901c0f925f6d0",
+  "n_sensitive": 3,
+  "sensitive_kinds": "password",
+  "spans": [
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "nas.projects.example.com",
+    "line": 2,
+    "start": 0,
+    "end": 24
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "grace14",
+    "line": 3,
+    "start": 0,
+    "end": 7
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "vvXC0=Iss7",
+    "line": 4,
+    "start": 0,
+    "end": 10
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "203.0.113.197",
+    "line": 6,
+    "start": 0,
+    "end": 13
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "grace4",
+    "line": 7,
+    "start": 0,
+    "end": 6
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "Monkey6885!",
+    "line": 8,
+    "start": 0,
+    "end": 11
+   },
+   {
+    "kind": "host",
+    "role": "context",
+    "value": "192.0.2.97",
+    "line": 10,
+    "start": 0,
+    "end": 10
+   },
+   {
+    "kind": "login",
+    "role": "context",
+    "value": "oliver40",
+    "line": 11,
+    "start": 0,
+    "end": 8
+   },
+   {
+    "kind": "password",
+    "role": "sensitive",
+    "value": "mqs!pCF3im23bR",
+    "line": 12,
+    "start": 0,
+    "end": 14
+   }
+  ]
+ },
+ {
+  "id": "060",
+  "path": "files/060/travel.txt",
+  "file_name": "travel.txt",
+  "language": "en",
+  "class": "C4",
+  "label": 0,
+  "format": "txt",
+  "template": "c4_course_notes",
+  "retries": 0,
+  "sha256": "4c777c3cead725c2559c41aee92a3b80bc755b29129b9e02c5270d6b462c3703",
+  "n_sensitive": 0,
+  "sensitive_kinds": "",
+  "spans": []
+ }
+]

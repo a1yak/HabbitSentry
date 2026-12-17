@@ -1,0 +1,11 @@
+comparison,detector_a,detector_b,files,metric,a,b_value,difference,CI_low,CI_high,a_only_correct,b_only_correct,mcnemar_p,note
+H1a,D3,D1,30,recall,0.93,0.00,0.93,0.83,1.00,28,0,<0.0001,
+H1b,D3,D1,39,false-positive rate,0.05,0.69,-0.64,-0.79,-0.49,25,0,<0.0001,
+H1b,D3,D2,39,false-positive rate,0.05,0.21,-0.15,-0.28,-0.03,7,1,0.0703,
+H1c,D4,D3,150,F1,,,,,,,,,not run (D4 missing)
+all files,D1,D0,150,F1,0.50,0.32,0.17,0.04,0.30,38,28,0.2678,
+all files,D2,D0,150,F1,0.49,0.32,0.17,0.02,0.31,38,15,0.0022,
+all files,D3,D0,150,F1,0.87,0.32,0.54,0.43,0.66,65,4,<0.0001,
+all files,D2,D1,150,F1,0.49,0.50,-0.01,-0.17,0.15,43,30,0.1597,
+all files,D3,D1,150,F1,0.87,0.50,0.37,0.24,0.50,63,12,<0.0001,
+all files,D3,D2,150,F1,0.87,0.49,0.38,0.25,0.51,45,7,<0.0001,

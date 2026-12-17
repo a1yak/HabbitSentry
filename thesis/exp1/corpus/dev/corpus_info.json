@@ -1,0 +1,72 @@
+{
+ "generator_version": "1.0",
+ "seed": 20261217,
+ "languages": [
+  "en",
+  "lt",
+  "ru"
+ ],
+ "counts_per_language": {
+  "C1": 3,
+  "C2": 4,
+  "C3": 3,
+  "C4": 3,
+  "C5": 2,
+  "C6": 5
+ },
+ "total_files": 60,
+ "labels": {
+  "C1": 1,
+  "C2": 1,
+  "C3": 1,
+  "C4": 0,
+  "C5": 0,
+  "C6": 0
+ },
+ "templates": {
+  "C1": [
+   "c1_accounts_note",
+   "c1_wifi",
+   "c1_csv",
+   "c1_message",
+   "c1_todo"
+  ],
+  "C2": [
+   "c2_server_blocks",
+   "c2_env",
+   "c2_config",
+   "c2_json",
+   "c2_api_list",
+   "c2_ssh"
+  ],
+  "C3": [
+   "c3_form",
+   "c3_bank",
+   "c3_card",
+   "c3_family_csv",
+   "c3_travel"
+  ],
+  "C4": [
+   "c4_policy",
+   "c4_login_howto",
+   "c4_course_notes",
+   "c4_meeting_mfa",
+   "c4_helpdesk"
+  ],
+  "C5": [
+   "c5_checksums",
+   "c5_orders",
+   "c5_config",
+   "c5_changelog",
+   "c5_inventory"
+  ],
+  "C6": [
+   "c6_shopping",
+   "c6_meeting",
+   "c6_letter",
+   "c6_recipe",
+   "c6_travel_plan",
+   "c6_books_csv"
+  ]
+ }
+}
