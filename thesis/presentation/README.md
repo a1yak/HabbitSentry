@@ -1,6 +1,7 @@
 # MRW3 defence slides (task T19, GOAL D4)
 
 - `MRW3_defence_slides.pptx`: 12 slides, 16:9, fonts Cambria (titles) and Calibri (text), native charts.
+- `speech_script.md`: the speech script, one section per slide (also the speaker notes).
 - `build_slides.js`: builds the deck; all numbers are taken from the working copy of the report
   (`thesis/MRW3_AntonAliaksandrau.docx`) and `thesis/exp1/outputs/pilot/results/`.
 - PDF render for review: `thesis/build/MRW3_slides_latest.pdf` (LibreOffice render; PowerPoint may differ slightly).
@@ -20,7 +21,7 @@
 | 11 | Experiment 3 design | 2.5, Table 1 |
 | 12 | Where the work stands and what comes next | Conclusions, 2.9 / Table 3 |
 
-Speaker notes are left empty; the speech script is task T20.
+Speaker notes: `speech_script.md` (task T20, about 1 minute per slide, ~1,400 words, ~11 minutes) is copied into the notes of each slide when the deck is built; edit the script, then rebuild.
 
 ## Rebuild
 

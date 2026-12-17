@@ -2,6 +2,7 @@
 // Every number on the slides comes from the working copy of the report
 // (thesis/MRW3_AntonAliaksandrau.docx) and from thesis/exp1/outputs/pilot/results/.
 //
+// Speaker notes are read from speech_script.md (T20).
 // Run (see README.md):  NODE_PATH=<dir>/node_modules node build_slides.js [out.pptx]
 // Needs the npm packages pptxgenjs, react-icons, react, react-dom, sharp.
 // Optional: APPLY_THEME=<path to apply_theme.js of the pptx skill> writes the theme colours.
@@ -66,6 +67,19 @@ async function main() {
   pres.title = "MRW3 defence: HabbitSentry as a research instrument";
   pres.subject = "Master's thesis, VILNIUS TECH";
   pres.theme = { headFontFace: HF, bodyFontFace: BF };
+
+  // speaker notes come from speech_script.md (task T20), one "## Slide N" section per slide
+  const fs = require("fs");
+  const notes = {};
+  const scriptPath = path.join(__dirname, "speech_script.md");
+  if (fs.existsSync(scriptPath)) {
+    fs.readFileSync(scriptPath, "utf8").split(/^## Slide (\d+)\s*$/m).forEach((part, i, arr) => {
+      if (i % 2 === 1) notes[Number(part)] = arr[i + 1].trim();
+    });
+  }
+  const slides = [];
+  const addSlide = pres.addSlide.bind(pres);
+  pres.addSlide = (o) => { const sl = addSlide(o); slides.push(sl); return sl; };
 
   const footer = { text: "HabbitSentry · MRW3", options: { x: 0.6, y: 7.0, w: 6, h: 0.3, fontFace: BF, fontSize: 10, color: K.muted } };
 
@@ -458,6 +472,7 @@ async function main() {
     });
   }
 
+  slides.forEach((sl, i) => { if (notes[i + 1]) sl.addNotes(notes[i + 1]); });
   await pres.writeFile({ fileName: OUT });
   if (process.env.APPLY_THEME) {
     const { applyTheme } = require(process.env.APPLY_THEME);
