@@ -53,7 +53,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | T19 | Presentation slides | D4 | TODO | agent | T14 | |
 | T20 | Speech script | D4 | TODO | agent | T19 | |
 | T21 | 15 defence questions with answers | D5 | TODO | agent | T18 | |
-| T22 | Learning catalogue (GOAL D3): one entry per competency gap of the rule catalogue (title, provider, URL, level, format, language, length), every link checked to resolve, as a CSV/XLSX for later expert labelling; no invented resources | D3 | TODO | agent | T02 DONE | Added by agent 2026-12-16: GOAL D3 had no task in the backlog. |
+| T22 | Learning catalogue (GOAL D3): one entry per competency gap of the rule catalogue (title, provider, URL, level, format, language, length), every link checked to resolve, as a CSV/XLSX for later expert labelling; no invented resources | D3 | DOING | agent | T02 DONE | Added by agent 2026-12-16: GOAL D3 had no task in the backlog. 2026-12-17: started (scheduled run). |
 | H01 | Accept the T02 outline (or comment on it) | D1 | TODO | Anton | T02 | |
 | H02 | Re-run the 4 posture environments with v3 and add the results | D1 | TODO | Anton | — | |
 | H03 | Recruit experts; decide on the supervisor email | — | TODO | Anton | — | |
