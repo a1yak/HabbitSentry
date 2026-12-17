@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-17 13:25 UTC by agent (scheduled run)
+Last updated: 2026-12-17 18:40 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -106,8 +106,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 ## Run log (keep the last 10; older runs are compressed into one line)
 | Run (UTC) | Tasks touched | Result | Next suggested task |
 |---|---|---|---|
-| 2026-12-15 – 2026-12-16 18:31 (compressed) | H00 (Anton), T01 → DONE, T02 → DONE (gate, Anton), T03–T13 → REVIEW; T12b BLOCKED | Working copy, outline (PR #3); Introduction, Chapter 1 new sections, Methodology, Instrument chapter, Results skeleton, Conclusions (PR #4, merged); Exp 1 corpus generator, pilot corpus, detectors D0–D3, evaluation (PR #5); GLiNER/D4 blocked (huggingface.co). | T14 |
-| 2026-12-17 00:31 | T14 → REVIEW | Section 4.1 results and Tables 9–11 filled from the pilot CSVs; 4.4 discussion with error analysis and full-corpus size (new `exp1/power.py`: 450 files); Conclusions 3 and 6; 2.8 +1 sentence. 55 pp. Q7 (corpus size). PR #5. | T15 (reference verification), then T22 (learning catalogue) |
+| 2026-12-15 – 2026-12-17 00:31 (compressed) | H00 (Anton), T01 → DONE, T02 → DONE (gate, Anton), T03–T14 → REVIEW; T12b BLOCKED | Working copy, outline (PR #3); Introduction, Chapter 1 new sections, Methodology, Instrument chapter, Results skeleton, Conclusions (PR #4, merged); Exp 1 corpus generator, pilot corpus, detectors D0–D3, evaluation, Section 4.1 results and Tables 9–11, Q7 (PR #5); GLiNER/D4 blocked (huggingface.co). | T15 |
 | 2026-12-17 00:31 (same run) | T15 → REVIEW | 26 new references verified (`notes/reference_check.md`); fixed PAPILLON author (Li), AssetHarvester DOI, Presidio author/URL, two page ranges. Q8 (4 details not checkable online). PR #5. | T16 (citation/bibliography consistency), then T22 |
 | 2026-12-17 00:31 (same run) | T16, T16b → REVIEW | Citation cross-check script (55/55); 9 MRW2 entries fixed to APA 7 after verification; 4 in-text citations updated. Q9: bibliography is a Mendeley control, do not refresh. PR #5. | T22 (learning catalogue), or T17 ([TBD] review) |
 | 2026-12-17 06:31 | T17 → REVIEW; T17b added | 39 [TBD] markers inventoried (`notes/tbd_inventory.md`): 31 already "planned for semester 4"; 8 that wait for H02/H04 relabelled as pending. Q10. huggingface.co still refused (T12b stays BLOCKED). PR #5. | T22 (learning catalogue), then T18 |
@@ -117,3 +116,4 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | 2026-12-17 06:31 (same run) | T18c → REVIEW; T18d added | Length measured: 50 pp. before the Bibliography vs 35; options A–G in `notes/length_plan.md`; Q12 asks which to apply. PR #5. | T19 (slides) while Q12 is open; T18d after Anton answers |
 | 2026-12-17 12:31 | T19 → REVIEW | 12-slide defence deck (`thesis/presentation/`), PDF render, slide-to-section map. huggingface.co still refused (T12b BLOCKED). PR #6 (PR #5 merged by Anton). | T20 (speech script) |
 | 2026-12-17 12:31 (same run) | T20 → REVIEW | Speech script (`thesis/presentation/speech_script.md`, ~11 min) and speaker notes in the deck. PR #6. | Waiting: T21 needs T18 (T18d after Q12); T17b needs H02/H04 or POLISH; T12b blocked (Q13) |
+| 2026-12-17 18:31 | none (no agent task available) | No answers yet to Q6–Q13 and no comments on PR #6. Waiting for: Q12 (unblocks T18d, then T21), or Anton changing T21's dependency (Q13); H02/H04 or POLISH from 2027-01-07 (T17b). T12b still BLOCKED: huggingface.co refused again (HTTP 403). PR #6. | T18d after Q12, else T17b/T18d defaults when POLISH starts (2027-01-07) |
