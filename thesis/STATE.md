@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-17 06:50 UTC by agent (scheduled run)
+Last updated: 2026-12-17 07:30 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -53,7 +53,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | T19 | Presentation slides | D4 | TODO | agent | T14 | |
 | T20 | Speech script | D4 | TODO | agent | T19 | |
 | T21 | 15 defence questions with answers | D5 | TODO | agent | T18 | |
-| T22 | Learning catalogue (GOAL D3): one entry per competency gap of the rule catalogue (title, provider, URL, level, format, language, length), every link checked to resolve, as a CSV/XLSX for later expert labelling; no invented resources | D3 | DOING | agent | T02 DONE | Added by agent 2026-12-16: GOAL D3 had no task in the backlog. 2026-12-17: started (scheduled run). |
+| T22 | Learning catalogue (GOAL D3): one entry per competency gap of the rule catalogue (title, provider, URL, level, format, language, length), every link checked to resolve, as a CSV/XLSX for later expert labelling; no invented resources | D3 | REVIEW | agent | T02 DONE | Added by agent 2026-12-16: GOAL D3 had no task in the backlog. 2026-12-17: `thesis/learning_catalogue/` (`catalogue.xlsx` with sheets catalogue/coverage/excluded, `catalogue.csv`, `build_catalogue.py`, `README.md`): 21 resources for all 12 competency gaps of the 15 v3 rules (1–4 per gap), from Microsoft, Google, Mozilla, GNOME, Ubuntu, Bitwarden, UK NCSC, NIST, NKSC (LT), EFF and OpenLearn; every URL and every LT/RU version opened on 2026-12-17 via the web fetch tool (curl is refused); 12 entries have a verified LT and/or RU version. Empty expert_* columns for panel B. 3 candidates excluded (sheet excluded). Weak spots listed in the README: WARN_PASS_STALE advice conflicts with NIST SP 800-63B (Q11), no Microsoft article on the Windows inactivity timeout, only Storage Sense for data lifecycle, few LT/RU originals. Report not changed. |
 | H01 | Accept the T02 outline (or comment on it) | D1 | TODO | Anton | T02 | |
 | H02 | Re-run the 4 posture environments with v3 and add the results | D1 | TODO | Anton | — | |
 | H03 | Recruit experts; decide on the supervisor email | — | TODO | Anton | — | |
@@ -85,6 +85,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 - 2026-12-17 (T15) Q8: four reference details could not be checked online (publisher pages refuse automated fetches): GDPR "OJ L 119, 1–88", Saaty (2008) end page 98, Wilcoxon (1945) end page 83, and the wording of the Wash et al. (2017) finding in Section 1.14. Please check them in the library or tell the agent to drop the end pages. Also note: the Presidio reference now names "Presidio" (not Microsoft) as author because the project moved to github.com/data-privacy-stack/presidio; say if you prefer to keep Microsoft.
 - 2026-12-17 (T16b) **Q9 (important):** the MRW2 in-text citations and the whole Bibliography are Mendeley Cite content controls. All MRW3 references and the APA fixes are plain text inside them, so pressing Refresh in Mendeley Cite (Word) would rebuild the bibliography from your Mendeley library and drop the 26 new entries and revert the fixes. Please do not refresh Mendeley. Recommended: let the agent convert the citations to static text (remove the 39 content controls; no visible change), or tell the agent you will add the new references to Mendeley yourself.
 - 2026-12-17 (T17) Q10: 8 [TBD] markers in the report wait only for you: H02 (Windows posture re-run, Table 7 and Conclusion 2) and H04 (label check of 30 files in `thesis/exp1/corpus/pilot/label_check/sample.csv`; 4.1, 4.4, Conclusion 3). If you can do them by 2027-01-06, the agent fills the text (T17b); otherwise from 2027-01-07 it rewrites them as "planned for semester 4". See `thesis/notes/tbd_inventory.md`.
+- 2026-12-17 (T22) Q11: the v3 remediation of WARN_PASS_STALE ("rotate long-unchanged passwords") contradicts NIST SP 800-63B, which says verifiers shall not require periodic password changes (catalogue entry LC19; the Lithuanian NKSC bulletin LC20 still recommends regular changes). Keep the rule as it is and let the experts decide in semester 4, or reword its advice to "change passwords that are known to be exposed or reused"? Changing it touches v3 code and Section 3.3, so the agent has not changed anything.
 - 2026-12-15 (T01) Note: the Word table of contents is a field that the PDF renderer does not refresh; after headings change it must be updated in Word (planned in T18).
 
 ## Decisions log
@@ -111,3 +112,4 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | 2026-12-17 00:31 (same run) | T15 → REVIEW | 26 new references verified (`notes/reference_check.md`); fixed PAPILLON author (Li), AssetHarvester DOI, Presidio author/URL, two page ranges. Q8 (4 details not checkable online). PR #5. | T16 (citation/bibliography consistency), then T22 |
 | 2026-12-17 00:31 (same run) | T16, T16b → REVIEW | Citation cross-check script (55/55); 9 MRW2 entries fixed to APA 7 after verification; 4 in-text citations updated. Q9: bibliography is a Mendeley control, do not refresh. PR #5. | T22 (learning catalogue), or T17 ([TBD] review) |
 | 2026-12-17 06:31 | T17 → REVIEW; T17b added | 39 [TBD] markers inventoried (`notes/tbd_inventory.md`): 31 already "planned for semester 4"; 8 that wait for H02/H04 relabelled as pending. Q10. huggingface.co still refused (T12b stays BLOCKED). PR #5. | T22 (learning catalogue), then T18 |
+| 2026-12-17 06:31 (same run) | T22 → REVIEW | Learning catalogue (`thesis/learning_catalogue/`): 21 verified resources for all 12 competency gaps, CSV + XLSX with empty expert columns; Q11 (WARN_PASS_STALE vs NIST). PR #5. | T18 (style, formatting and length pass) |
