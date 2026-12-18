@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-18 06:35 UTC by agent (scheduled run)
+Last updated: 2026-12-18 12:35 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -106,8 +106,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 ## Run log (keep the last 10; older runs are compressed into one line)
 | Run (UTC) | Tasks touched | Result | Next suggested task |
 |---|---|---|---|
-| 2026-12-15 – 2026-12-17 00:31 (compressed) | H00 (Anton), T01 → DONE, T02 → DONE (gate, Anton), T03–T16b → REVIEW; T12b BLOCKED | Working copy, outline (PR #3); Introduction, Chapter 1 new sections, Methodology, Instrument chapter, Results skeleton, Conclusions (PR #4, merged); Exp 1 corpus generator, pilot corpus, detectors D0–D3, evaluation, Section 4.1 results and Tables 9–11, Q7; 26 new references verified, Q8 (PR #5); GLiNER/D4 blocked (huggingface.co). | T16 |
-| 2026-12-17 06:31 | T17 → REVIEW; T17b added | 39 [TBD] markers inventoried (`notes/tbd_inventory.md`): 31 already "planned for semester 4"; 8 that wait for H02/H04 relabelled as pending. Q10. huggingface.co still refused (T12b stays BLOCKED). PR #5. | T22 (learning catalogue), then T18 |
+| 2026-12-15 – 2026-12-17 06:31 T17 (compressed) | H00 (Anton), T01 → DONE, T02 → DONE (gate, Anton), T03–T17 → REVIEW; T17b added; T12b BLOCKED | Working copy, outline (PR #3); Introduction, Chapter 1 new sections, Methodology, Instrument chapter, Results skeleton, Conclusions (PR #4, merged); Exp 1 corpus generator, pilot corpus, detectors D0–D3, evaluation, Section 4.1 results and Tables 9–11, Q7; 26 new references verified, Q8; 39 [TBD] markers inventoried, Q10 (PR #5); GLiNER/D4 blocked (huggingface.co). | T22 |
 | 2026-12-17 06:31 (same run) | T22 → REVIEW | Learning catalogue (`thesis/learning_catalogue/`): 21 verified resources for all 12 competency gaps, CSV + XLSX with empty expert columns; Q11 (WARN_PASS_STALE vs NIST). PR #5. | T18 (style, formatting and length pass) |
 | 2026-12-17 06:31 (same run) | T18 split into T18a–c; T18a → REVIEW | Chapter headings break pages with page-break-before (blank page gone, 54 pp.); 1.1 numbered; Chapter 1 title capitals; first person removed from 1.11–1.12. PR #5. | T18b (lists of figures/tables, TOC), then T18c (length proposal) |
 | 2026-12-17 06:31 (same run) | T18b → REVIEW | TOC rebuilt (57 headings, levels 1–3), Table of Figures fixed, new List of Tables; `tools/rebuild_front_lists.py`; SharePoint link removed. 56 pp. PR #5. | T18c (length proposal for Anton) |
@@ -117,3 +116,4 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | 2026-12-17 18:31 | none (no agent task available) | No answers yet to Q6–Q13 and no comments on PR #6. Waiting for: Q12 (unblocks T18d, then T21), or Anton changing T21's dependency (Q13); H02/H04 or POLISH from 2027-01-07 (T17b). T12b still BLOCKED: huggingface.co refused again (HTTP 403). PR #6. | T18d after Q12, else T17b/T18d defaults when POLISH starts (2027-01-07) |
 | 2026-12-18 00:31 | none (no agent task available) | Still no answers to Q6–Q13 in STATE.md and no comments or reviews on PR #6; main unchanged since PR #5. Waiting for: Q12 (unblocks T18d, then T21) or a change of T21's dependency (Q13); H02/H04, or POLISH from 2027-01-07 (T17b). T12b still BLOCKED (huggingface.co refused, HTTP 403). PR #6. | T18d after Q12, else T17b/T18d defaults when POLISH starts (2027-01-07) |
 | 2026-12-18 06:31 | none (no agent task available) | Third idle run: still no answers to Q6–Q13 in STATE.md, no comments or reviews on PR #6, main unchanged since PR #5. Waiting for: Q12 (unblocks T18d, then T21) or a change of T21's dependency (Q13); H02/H04, or POLISH from 2027-01-07 (T17b). T12b still BLOCKED (huggingface.co refused, HTTP 403). Suggest pausing the schedule until Anton answers. PR #6. | T18d after Q12, else T17b/T18d defaults when POLISH starts (2027-01-07) |
+| 2026-12-18 12:31 | none (no agent task available) | Fourth idle run: still no answers to Q6–Q13 in STATE.md, no comments or reviews on PR #6, main unchanged since PR #5. Waiting for: Q12 (unblocks T18d, then T21) or a change of T21's dependency (Q13); H02/H04, or POLISH from 2027-01-07 (T17b). T12b still BLOCKED (huggingface.co refused, HTTP 403). Suggest pausing the schedule until Anton answers. PR #6. | T18d after Q12, else T17b/T18d defaults when POLISH starts (2027-01-07) |
