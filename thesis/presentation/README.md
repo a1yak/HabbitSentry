@@ -26,16 +26,16 @@ Since T19b the slides and the script use plain names instead of the report's cod
 | 2 | The tool worked, but the research was missing | Introduction (problem statement), supervisor feedback |
 | 3 | Aim and research questions | Introduction (aim, research questions) |
 | 4 | One instrument, three experiments | 2.1, Fig. 2 |
-| 5 | HabbitSentry v3 as the measuring instrument | 3.2, 3.5.6, Table 7 |
+| 5 | HabbitSentry v3 as the measuring instrument | 3.2, 3.5.6, Table 6 |
 | 6 | Experiment 1: a labelled corpus in three languages | 2.3, Table 3 |
-| 7 | Pilot result: reading the context beats keywords | 4.1, Table 9 |
-| 8 | What the pilot says about the hypotheses | 4.1, Tables 10–11 |
+| 7 | Pilot result: reading the context beats keywords | 4.1, Table 8 |
+| 8 | What the pilot says about the hypotheses | 4.1, Tables 9–10 |
 | 9 | Limits of the pilot and the full corpus size | 4.4, `exp1/outputs/pilot/results/power.md` |
 | 10 | Experiment 2: is the competency profile valid? | 2.4, Table 2 |
 | 11 | Experiment 3: what can a model infer from a scan? | 2.5, Table 2 |
 | 12 | Where the work stands and what comes next | Conclusions, Future Work |
 
-Table numbers are those of the report after T18d (2026-12-19); T23 (removal of the schedule table) will shift them again.
+Table numbers are those of the report after T23 (2026-12-19).
 
 ## Rebuild
 
