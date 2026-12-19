@@ -1,0 +1,101 @@
+# MRW3 defence: 15 likely committee questions with short answers (task T21, GOAL D5)
+
+Every answer is grounded in the working copy of the report (`thesis/MRW3_AntonAliaksandrau.docx`, state after T18d,
+2026-12-19); section and table numbers refer to it. Numbers are copied from the report, not recomputed.
+Answers marked *(update)* depend on open items (Windows re-run H02, label check H04, blocked model downloads T12b).
+Plain names are used as on the slides; the report's codes are given in brackets for follow-up questions.
+
+---
+
+**1. What is the research contribution, if HabbitSentry already existed after MRW2?**
+The tool is now the measuring instrument, not the result. The thesis tests three assumptions the prototype made:
+that keyword rules find sensitive files, that fixed weights on one scan reflect competency, and that sending scan
+results to GenAI is harmless. Each is turned into a research question with its own experiment and an independent
+reference (Introduction; Section 2.1; Table 2).
+
+**2. Why a synthetic corpus instead of real files?**
+No labelled corpus of personal documents in Lithuanian, Russian and English was found, and real files with
+credentials cannot be collected or shared without exposing their owners (Section 2.3, Section 1.13). Synthetic files
+give labels known by construction. The cost is lower realism, which is listed as a threat to validity (Section 2.8).
+
+**3. You wrote both the corpus templates and the context detector. Is the comparison not biased?**
+It can favour the context detector (D3), and the report says so (Sections 2.8 and 4.4). Three measures reduce the
+risk: the templates were written before the detectors were tuned, D3's thresholds were set on a separate development
+set with a different seed, and the pilot files were used only for evaluation. A stratified 20% label check (30 files)
+controls template errors *(update after H04)*. On real files the F1 is expected to be lower.
+
+**4. Part of the keyword-free result is built into the corpus. Why is H1a still meaningful?**
+The class "password without any keyword" (C2) is defined by the absence of the instrument's keywords, so keyword
+search finding 0 of 30 is by design. The test therefore measures the size of this blind spot, which exists in real
+notes (host, login and password on separate lines), and shows that a context detector closes it: 28 of 30 found,
+difference 0.93 with a lower bound of 0.83 against a threshold of 0.25 fixed in advance (Section 4.4; Table 11).
+
+**5. What exactly does the context detector do?**
+It finds high-recall candidates with patterns and token entropy (host names, e-mail addresses, identifier-like and
+high-entropy tokens) and flags a file when a host or service, an identifier and a secret-like token occur within a
+few lines of each other, or when a structured identifier with valid check digits is found (Section 2.3). The idea
+follows the secret–asset pairing of AssetHarvester (Basak et al., 2025).
+
+**6. Why were GLiNER and the local language model not run?**
+Their model files come from huggingface.co and download.pytorch.org, which the build environment refused. GOAL and
+Section 2.3 state in advance that such detectors are reported only if they can be installed; no results are given for
+them, and the hypothesis on the language model (H1c) is reported as not tested (Section 4.1) *(update if T12b is
+unblocked)*.
+
+**7. With 150 files, how much can the pilot show?**
+Only large differences. With 5–12 files per class and language, one recall value has a 95% interval of about
+±0.25, so per-class and per-language results are estimates, not tests (Sections 2.3 and 4.4). The pilot's role is to
+give effect sizes: a simulation from its discordant pairs gives power 0.45 at 150 files, 0.85 at 300 and 0.97 at 450
+for the hardest comparison, so the full corpus has 450 files (Section 4.4).
+
+**8. Why McNemar's test and bootstrap intervals?**
+All comparisons are paired: the detectors run on the same files. McNemar's test uses only the files on which two
+methods disagree, and the percentile bootstrap (10,000 resamples of files) keeps the pairing when estimating
+intervals of F1 and of differences (Section 2.6). A non-significant result is read as inconclusive, not as equality.
+
+**9. Why is the result against Presidio "inconclusive" if the interval excludes zero?**
+On the tricky files the false-alarm rate was 0.05 for the context detector and 0.21 for Presidio; the bootstrap
+interval of the difference excludes zero, but McNemar's test on 7 against 1 discordant files gives p = 0.07. Because
+the hypotheses were tested with McNemar's test as fixed in advance, the honest reading is inconclusive (Section 4.1).
+
+**10. Why not use self-assessment as the reference for the competency profile?**
+Self-reports of security behaviour agree poorly with observed behaviour, and less knowledgeable users may rate
+themselves highly (Section 1.14). Self-assessment is therefore only a comparison condition (hypothesis H2c); the
+reference is the blind median rating of an independent practitioner panel (Sections 2.1 and 2.4).
+
+**11. Why two expert panels, and are three raters enough?**
+Separating the panel that sets the weights and fuzzy rules (panel A, at least 10) from the panel that rates profiles
+(panel B, at least 3 practitioners) avoids judging a model by its own authors. 30–40 profiles and at least three raters
+follow the guideline of Koo and Li (2016) for reliability studies; the panel's own agreement (ICC) is reported because
+no model can agree with the experts better than they agree with each other (Section 2.4).
+
+**12. Why AHP for domains but BWM for features, and how is consistency handled?**
+Four domains need only six AHP comparisons; within domains BWM needs fewer comparisons than AHP (Rezaei, 2015).
+Judgements with a consistency ratio above 0.10 are returned or excluded (Saaty, 2008), the share excluded is
+reported, and the rest are aggregated with the geometric mean (Section 2.4).
+
+**13. How is privacy protected for volunteers and for the GenAI experiment?**
+Only Experiment 2 uses real data. Volunteers accept a consent screen; the scan runs locally and offline and stores
+only counts and findings, with no file contents, names, passwords, web addresses or user names; the participant sees
+the full data file before sharing and can withdraw by a random ID (Section 2.7; Section 3.6). Experiment 3 sends
+only synthetic personas to cloud models.
+
+**14. How is the privacy–utility trade-off of Experiment 3 measured?**
+An attacker model guesses persona attributes from what each set-up sends (full report, minimised, anonymised on the
+device, split sessions, mixed users); privacy is top-1 and top-3 accuracy against the majority-class baseline. Utility
+is rated by panel B (actionability, efficacy, comprehensibility; incorrect advice flagged) and measured as nDCG@5. The
+set-ups are compared with paired tests, Cochran's Q and McNemar with Holm correction (Sections 2.5 and 2.6).
+
+**15. What happened to the learning-to-rank recommender planned in MRW2?**
+It moved to future work: too few labelled profiles exist to train it. Its design is kept (gradient-boosted trees with
+a ranking objective, evaluated by nDCG@k against expert labels), and a learning catalogue for the competency gaps has
+been compiled for expert labelling as its future candidate resources (Future Work; `thesis/learning_catalogue/`).
+
+---
+
+### Facts to have ready
+- Instrument re-validation: 26/0/0 (found / false alarms / missed) in 16 environments; 48/48 file names
+  (Section 3.5.6, Table 7). Windows posture re-run pending *(update after H02)*.
+- Pilot F1: context detector 0.87 [0.80, 0.92]; keyword search 0.50; Presidio 0.49; file-name rules 0.32 (Table 9).
+  Precision 0.97, recall 0.79; F1 0.86 / 0.87 / 0.87 in EN / LT / RU.
+- Severity weights 30 / 18 / 10 / 5; screen-lock threshold 900 s (Sections 2.8 and 3.4).
