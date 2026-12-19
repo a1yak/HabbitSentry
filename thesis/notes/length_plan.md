@@ -35,3 +35,17 @@ is within "about 35 + 1–3" only if the appendix does not count. If appendices 
 (about 6.5 pages, about 43–44 pages).
 
 Recommendation: A, B, C, D and F now (no substance lost, about 9 pages); E afterwards if still needed.
+
+## Applied in T18d (2026-12-19, after Anton's answer to Q12: appendix allowed, move and condense)
+| Option | Done in | Result |
+|---|---|---|
+| A + B | T18d1 | Algorithms 1–8 and the environments table (now Table A1) moved to "Appendix A" after the Bibliography; Chapter 3 11 → 9 pp. |
+| C | T18d2 | 1.11–1.12: 1,203 words → 392 words + new Table 1 (product comparison); Chapter 1 13 → 11 pp. |
+| D | T18d3 | Tables 12–13 (all [TBD]) replaced by one sentence each in 4.2 and 4.3, keeping a [TBD] marker; tables renumbered (`tools/renumber_tables.py`). |
+| F | T18d3 | Novelty and Structure of the thesis shortened (about 90 words less). |
+
+Measured after T18d3 (LibreOffice render, 55 pp.): front matter 1–5, Introduction 6–8, Chapter 1 9–19, Chapter 2 20–30,
+Chapter 3 31–39, Chapter 4 40–44 (p. 44 nearly empty), Conclusions 45–46, Bibliography 47–52, Appendix A 53–55.
+**46 pp. before the Bibliography (was 50)**, still about 8 pp. over "35 + 1–3". The estimates of A and B were too high
+(the pseudocode filled about 2.5 pp., not 4). Remaining options: E (Methodology repetitions, about 2 pp.; T18e),
+removal of the schedule in 2.9 (T23, about 0.7 p.), G (List of Tables, about 1 p.).
