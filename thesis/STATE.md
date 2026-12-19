@@ -1,6 +1,6 @@
 # STATE — MRW3 progress ledger (the agent keeps this updated)
 
-Last updated: 2026-12-18 18:35 UTC by agent (scheduled run)
+Last updated: 2026-12-19 00:35 UTC by agent (scheduled run)
 Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then POLISH, then DONE -->
 
 ## Task board
@@ -113,4 +113,4 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 | 2026-12-17 06:31 (same run) | T18c → REVIEW; T18d added | Length measured: 50 pp. before the Bibliography vs 35; options A–G in `notes/length_plan.md`; Q12 asks which to apply. PR #5. | T19 (slides) while Q12 is open; T18d after Anton answers |
 | 2026-12-17 12:31 | T19 → REVIEW | 12-slide defence deck (`thesis/presentation/`), PDF render, slide-to-section map. huggingface.co still refused (T12b BLOCKED). PR #6 (PR #5 merged by Anton). | T20 (speech script) |
 | 2026-12-17 12:31 (same run) | T20 → REVIEW | Speech script (`thesis/presentation/speech_script.md`, ~11 min) and speaker notes in the deck. PR #6. | Waiting: T21 needs T18 (T18d after Q12); T17b needs H02/H04 or POLISH; T12b blocked (Q13) |
-| 2026-12-17 18:31 – 2026-12-18 18:31 (5 idle runs, merged) | none (no agent task available) | Fifth idle run in a row: still no answers to Q6–Q13 in STATE.md, no comments or reviews on PR #6, main unchanged since PR #5. T12b still BLOCKED (huggingface.co refused again on 2026-12-18 18:31, HTTP 403). Waiting for: Q12 (unblocks T18d, then T21) or a change of T21's dependency (Q13); H02/H04, or POLISH from 2027-01-07 (T17b). Suggest pausing the schedule until Anton answers. PR #6. | T18d after Q12; T17b at POLISH (2027-01-07) |
+| 2026-12-17 18:31 – 2026-12-19 00:31 (6 idle runs, merged) | none (no agent task available) | Sixth idle run in a row: still no answers to Q6–Q13 in STATE.md, no comments or reviews on PR #6, main unchanged since PR #5 (2026-12-17 09:08). T12b still BLOCKED (huggingface.co refused again on 2026-12-19 00:31, HTTP 403). Waiting for: Q12 (unblocks T18d, then T21) or a change of T21's dependency (Q13); H02/H04, or POLISH from 2027-01-07 (T17b). Suggest pausing the schedule until Anton answers. PR #6. | T18d after Q12; T17b at POLISH (2027-01-07) |
