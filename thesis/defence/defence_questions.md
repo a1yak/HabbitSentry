@@ -1,6 +1,6 @@
 # MRW3 defence: 15 likely committee questions with short answers (task T21, GOAL D5)
 
-Every answer is grounded in the working copy of the report (`thesis/MRW3_AntonAliaksandrau.docx`, state after T23,
+Every answer is grounded in the working copy of the report (`thesis/MRW3_AntonAliaksandrau.docx`, state after T18e,
 2026-12-19); section and table numbers refer to it. Numbers are copied from the report, not recomputed.
 Answers marked *(update)* depend on open items (Windows re-run H02, label check H04, blocked model downloads T12b).
 Plain names are used as on the slides; the report's codes are given in brackets for follow-up questions.
@@ -28,7 +28,7 @@ controls template errors *(update after H04)*. On real files the F1 is expected 
 The class "password without any keyword" (C2) is defined by the absence of the instrument's keywords, so keyword
 search finding 0 of 30 is by design. The test therefore measures the size of this blind spot, which exists in real
 notes (host, login and password on separate lines), and shows that a context detector closes it: 28 of 30 found,
-difference 0.93 with a lower bound of 0.83 against a threshold of 0.25 fixed in advance (Section 4.4; Table 10).
+difference 0.93 with a lower bound of 0.83 against a threshold of 0.25 fixed in advance (Section 4.4; Table 9).
 
 **5. What exactly does the context detector do?**
 It finds high-recall candidates with patterns and token entropy (host names, e-mail addresses, identifier-like and
@@ -95,7 +95,7 @@ been compiled for expert labelling as its future candidate resources (Future Wor
 
 ### Facts to have ready
 - Instrument re-validation: 26/0/0 (found / false alarms / missed) in 16 environments; 48/48 file names
-  (Section 3.5.6, Table 6). Windows posture re-run pending *(update after H02)*.
-- Pilot F1: context detector 0.87 [0.80, 0.92]; keyword search 0.50; Presidio 0.49; file-name rules 0.32 (Table 8).
+  (Section 3.5.6, Table 5). Windows posture re-run pending *(update after H02)*.
+- Pilot F1: context detector 0.87 [0.80, 0.92]; keyword search 0.50; Presidio 0.49; file-name rules 0.32 (Table 7).
   Precision 0.97, recall 0.79; F1 0.86 / 0.87 / 0.87 in EN / LT / RU.
 - Severity weights 30 / 18 / 10 / 5; screen-lock threshold 900 s (Sections 2.8 and 3.4).
