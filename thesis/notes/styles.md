@@ -62,3 +62,11 @@ footers and section settings are unchanged.
 5. Chapter 2 body paragraphs use direct formatting instead of `ThesisBody` (same appearance).
 6. The last bibliography paragraph is an empty pasted paragraph with `divId` and hanging indent 480.
 7. Some body text uses first person (`I can …` in Chapter 2); GOAL D1 asks for plain impersonal wording.
+
+## Appendix and table numbering (T18d, 2026-12-19)
+- "Appendix A. …" is a `Heading1` with `pageBreakBefore` placed after the Mendeley Bibliography content control
+  (between `</w:sdt>` and the final `w:sectPr`); its sections A.1, A.2 are `Heading2`. Appendix tables are numbered
+  "Table A1." and are listed after the body tables in the List of Tables.
+- After moving, adding or deleting a body table, run `thesis/tools/renumber_tables.py UNPACKED/word/document.xml`
+  (captions and in-text "Table N" references in one pass; a new table can be given a temporary caption number
+  such as 99), then `rebuild_front_lists.py` twice.

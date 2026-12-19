@@ -32,3 +32,8 @@ T17b rewrites each into "planned for semester 4" wording instead (GOAL D1: every
 - 2.9 / Table 3: months of semester 4 are called provisional until Q6 is answered.
 - 3.4: severity weights and thresholds are called provisional on purpose (limitation of S0).
 - 2.3: D2 is designed as Presidio + GLiNER; 4.1 states that only Presidio was run (T12b blocked).
+
+
+## Update 2026-12-19 (T18d3, T23)
+- T18d3 deleted the old Tables 12–13 (the 31 cells marked "[TBD — planned for semester 4]"); 4.2 and 4.3 now each name the planned measures in one sentence with one [TBD] marker.
+- T23 (Anton's answer to Q6: no organisational or semester information) reworded those two markers to "[TBD — planned for the full study]" (wording to be confirmed in Q14) and removed every "semester" from the body. The 8 pre-submission markers of part B ("[TBD — pending]", "[TBD — Windows re-run pending]", "[TBD — label check pending]") are unchanged; T17b converts them in POLISH to "[TBD — planned for the full study]" unless H02/H04 are done.
