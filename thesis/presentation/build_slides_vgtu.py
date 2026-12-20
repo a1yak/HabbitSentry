@@ -364,8 +364,8 @@ text(s, 9.15, 2.65, 3.3, 0.85, "expected findings in 16 test environments; no fa
      size=12)
 text(s, 9.15, 3.6, 3.3, 0.8, "48 / 48", size=40, bold=True, color=GREEN)
 text(s, 9.15, 4.4, 3.3, 0.7, "file names in three languages classified correctly", size=12)
-card(s, 9.15, 5.4, 3.2, 1.05, fill=AMBER_T, line=None, shade=False)
-text(s, 9.3, 5.45, 2.9, 0.95, "Re-run of the device-posture checks on Windows: pending", size=12, color=AMBER,
+card(s, 9.15, 5.4, 3.2, 1.05, fill=GRAY_T, line=None, shade=False)
+text(s, 9.3, 5.45, 2.9, 0.95, "Run on Linux; covers the file, browser and password areas", size=12, color=BODY,
      anchor="m")
 
 # ---------------------------------------------------------------- 6. corpus
@@ -444,16 +444,17 @@ for i, (h, st, f, c, v, m, d) in enumerate(hyps):
 s = content_slide("Limits of the pilot and the full corpus size", 9)
 lims = [("Same author", "The templates and the context detector were written by the same author, so the corpus may "
          "favour it; on real files its F1 is likely lower."),
-        ("Label check pending", "A stratified 20% sample (30 files) still waits for a manual check against the labels."),
+        ("Labels checked by script", "Every file meets the rules of its kind, but its wording is less varied than in "
+         "real files."),
         ("Small groups", "5–12 files per kind and language: a recall of 0.70 has a 95% interval of about ±0.25.")]
 for i, (h, d) in enumerate(lims):
     yy = 1.15 + i * 1.5
-    card(s, 0.7, yy, 5.6, 1.35, fill=[AMBER_T, AMBER_T, GRAY_T][i], line=None, shade=False)
+    card(s, 0.7, yy, 5.6, 1.35, fill=[AMBER_T, GRAY_T, GRAY_T][i], line=None, shade=False)
     text(s, 0.95, yy + 0.1, 5.1, 0.35, h, size=15, bold=True, color=INK)
     text(s, 0.95, yy + 0.48, 5.1, 0.85, d, size=12)
 card(s, 0.7, 5.7, 5.6, 1.0, fill=BLUE_T, line=BLUE_L, shade=False)
-text(s, 0.9, 5.75, 5.2, 0.9, "Full corpus: 450 files (150 per language), generated anew, because the pilot files have "
-     "been inspected.", size=13, color=INK, anchor="m")
+text(s, 0.9, 5.75, 5.2, 0.9, "A conclusive test of all detection hypotheses needs 450 files (150 per language).",
+     size=13, color=INK, anchor="m")
 card(s, 6.6, 1.15, 6.0, 5.55)
 bar_chart(s, 6.75, 1.3, 5.7, 4.4, ["150 files", "300 files", "450 files"], [0.45, 0.85, 0.97],
           "Chance to detect the hardest difference (simulation)", colors=["9CA3AF", "9CA3AF", BLUE])
@@ -512,34 +513,31 @@ for i, (h, m) in enumerate(h3):
     text(s, 0.95, yy, 7.6, 0.95, h, size=14, color=INK, anchor="m")
     text(s, 8.7, yy, 3.7, 0.95, m, size=12, color=MUTED, anchor="m")
 
-# ---------------------------------------------------------------- 12. status and next steps
-s = content_slide("Where the work stands and what comes next", 12)
-card(s, 0.7, 1.15, 5.8, 5.55)
-heading(s, 0.95, 1.3, 5.3, "Done")
-done = ["HabbitSentry v3 is a validated research instrument: consent, self-assessment, anonymous export; 26 of 26 "
-        "findings in 16 test environments",
-        "Experiment 1 pilot: the context detector reaches F1 0.87 against 0.50 for keyword search; two hypotheses "
-        "supported against keywords",
-        "Experiments 2 and 3 designed, with hypotheses, tests and thresholds fixed before data collection"]
-for i, d in enumerate(done):
-    yy = 1.9 + i * 1.55
-    card(s, 0.95, yy + 0.05, 0.45, 0.45, fill=GREEN_T, line=None, shade=False, radius=0.5)
-    text(s, 0.95, yy + 0.05, 0.45, 0.45, "✓", size=15, bold=True, color=GREEN, anchor="m", align="c")
-    text(s, 1.55, yy, 4.75, 1.45, d, size=13)
-card(s, 6.8, 1.15, 5.8, 5.55)
-heading(s, 7.05, 1.3, 5.3, "Next steps")
-nxt = ["Expert questionnaire, rating forms and personas",
-       "Recruit the two expert panels and the volunteers",
-       "Full corpus of 450 files; rerun Experiment 1",
-       "Expert weights and fuzzy rules; repeated scans of volunteers",
-       "Persona environments and the five privacy set-ups",
-       "Rating panel judges profiles and advice in one session",
-       "Analysis and the final thesis"]
-for i, d in enumerate(nxt):
-    yy = 1.85 + i * 0.66
-    card(s, 7.05, yy + 0.05, 0.42, 0.42, fill=BLUE_T, line=None, shade=False, radius=0.5)
-    text(s, 7.05, yy + 0.05, 0.42, 0.42, str(i + 1), size=12, bold=True, color=BLUE, anchor="m", align="c")
-    text(s, 7.6, yy, 4.8, 0.55, d, size=13, anchor="m")
+# ---------------------------------------------------------------- 12. conclusions
+s = content_slide("Conclusions", 12)
+concl = [("Instrument", "HabbitSentry v3 adds consent, self-assessment and an anonymous data file; it gave the "
+          "expected findings in all 16 test environments, with no false alarms"),
+         ("Detection", "The context detector reached F1 0.87 against 0.50 for keyword search; passwords without "
+          "keywords found, fewer false alarms on tricky files"),
+         ("Complementary errors", "All 8 files with a password after a keyword that it missed were found by keyword "
+          "search, and 5 of its 6 missed identifier files by the PII detector"),
+         ("Profile validity", "Designed: fixed weights, expert weights and fuzzy rules judged against an independent "
+          "rating panel"),
+         ("GenAI privacy", "Designed: five privacy set-ups compared by what an attacker model infers and by the "
+          "usefulness of the advice"),
+         ("Corpus size", "The pilot's effect sizes show that a conclusive test of the detectors needs 450 files")]
+for col in range(2):
+    card(s, 0.7 + col * 6.1, 1.15, 5.8, 5.55)
+    for row in range(3):
+        i = col * 3 + row
+        h, d = concl[i]
+        xx, yy = 0.95 + col * 6.1, 1.4 + row * 1.75
+        done_ = i < 3
+        card(s, xx, yy + 0.05, 0.45, 0.45, fill=GREEN_T if done_ else BLUE_T, line=None, shade=False, radius=0.5)
+        text(s, xx, yy + 0.05, 0.45, 0.45, str(i + 1), size=14, bold=True, color=GREEN if done_ else BLUE,
+             anchor="m", align="c")
+        text(s, xx + 0.6, yy, 4.7, 0.4, h, size=15, bold=True, color=INK)
+        text(s, xx + 0.6, yy + 0.45, 4.7, 1.2, d, size=13)
 
 prs.save(OUT)
 print("saved", OUT, "slides:", len(prs.slides))

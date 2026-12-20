@@ -2,7 +2,8 @@
 
 Every answer is grounded in the working copy of the report (`thesis/MRW3_AntonAliaksandrau.docx`, state after T18e,
 2026-12-19; section numbers updated after T25/T26 on 2026-12-20); section and table numbers refer to it. Numbers are copied from the report, not recomputed.
-Answers marked *(update)* depend on open items (Windows re-run H02, label check H04, blocked model downloads T12b).
+T27 (2026-12-20): answers aligned with the finalized report (no pending items or plans). The answer marked
+*(update)* depends on the blocked model downloads (T12b).
 Plain names are used as on the slides; the report's codes are given in brackets for follow-up questions.
 
 ---
@@ -21,14 +22,14 @@ give labels known by construction. The cost is lower realism, which is listed as
 **3. You wrote both the corpus templates and the context detector. Is the comparison not biased?**
 It can favour the context detector (D3), and the report says so (Sections 2.8 and 4.2). Three measures reduce the
 risk: the templates were written before the detectors were tuned, D3's thresholds were set on a separate development
-set with a different seed, and the pilot files were used only for evaluation. A stratified 20% label check (30 files)
-controls template errors *(update after H04)*. On real files the F1 is expected to be lower.
+set with a different seed, and the pilot files were used only for evaluation. Every pilot file was checked by script against
+the rules of its class (Section 4.1). On real files the F1 is expected to be lower.
 
 **4. Part of the keyword-free result is built into the corpus. Why is H1a still meaningful?**
 The class "password without any keyword" (C2) is defined by the absence of the instrument's keywords, so keyword
 search finding 0 of 30 is by design. The test therefore measures the size of this blind spot, which exists in real
 notes (host, login and password on separate lines), and shows that a context detector closes it: 28 of 30 found,
-difference 0.93 with a lower bound of 0.83 against a threshold of 0.25 fixed in advance (Section 4.2; Table 9).
+difference 0.93 with a lower bound of 0.83 against a threshold of 0.25 fixed in advance (Section 4.1; Table 9).
 
 **5. What exactly does the context detector do?**
 It finds high-recall candidates with patterns and token entropy (host names, e-mail addresses, identifier-like and
@@ -46,7 +47,7 @@ unblocked)*.
 Only large differences. With 5–12 files per class and language, one recall value has a 95% interval of about
 ±0.25, so per-class and per-language results are estimates, not tests (Sections 2.3 and 4.2). The pilot's role is to
 give effect sizes: a simulation from its discordant pairs gives power 0.45 at 150 files, 0.85 at 300 and 0.97 at 450
-for the hardest comparison, so the full corpus has 450 files (Section 4.2).
+for the hardest comparison, so a conclusive test needs 450 files, 150 per language (Section 4.2).
 
 **8. Why McNemar's test and bootstrap intervals?**
 All comparisons are paired: the detectors run on the same files. McNemar's test uses only the files on which two
@@ -87,15 +88,16 @@ is rated by panel B (actionability, efficacy, comprehensibility; incorrect advic
 set-ups are compared with paired tests, Cochran's Q and McNemar with Holm correction (Sections 2.5 and 2.6).
 
 **15. What happened to the learning-to-rank recommender planned in MRW2?**
-It moved to future work: too few labelled profiles exist to train it. Its design is kept (gradient-boosted trees with
-a ranking objective, evaluated by nDCG@k against expert labels), and a learning catalogue for the competency gaps has
-been compiled for expert labelling as its future candidate resources (Sections 2.2 and 3.4; `thesis/learning_catalogue/`; the report itself has no future-work section).
+It is not part of the research design, because too few labelled profiles are available to train it. The upskilling
+plan is a fixed mapping from each competency gap to a module, and the rule-based score is the interpretable baseline
+S0 of Experiment 2 (Sections 2.2 and 3.4). A learning catalogue for the competency gaps has been compiled for expert
+labelling (`thesis/learning_catalogue/`, not part of the report).
 
 ---
 
 ### Facts to have ready
 - Instrument re-validation: 26/0/0 (found / false alarms / missed) in 16 environments; 48/48 file names
-  (Section 3.5.6, Table 5). Windows posture re-run pending *(update after H02)*.
+  (Section 3.5.6, Table 5), run on Linux; it covers the file, browser and password domains, not device posture.
 - Pilot F1: context detector 0.87 [0.80, 0.92]; keyword search 0.50; Presidio 0.49; file-name rules 0.32 (Table 7).
   Precision 0.97, recall 0.79; F1 0.86 / 0.87 / 0.87 in EN / LT / RU.
 - Severity weights 30 / 18 / 10 / 5; screen-lock threshold 900 s (Sections 2.8 and 3.4).

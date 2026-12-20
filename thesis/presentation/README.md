@@ -1,4 +1,4 @@
-# MRW3 defence slides (tasks T19, T19b; GOAL D4)
+# MRW3 defence slides (tasks T19, T19b, T27; GOAL D4)
 
 - `MRW3_defence_slides.pptx`: 12 slides in the approved VILNIUS TECH (VGTU) style, native charts, speaker notes.
 - `build_slides_vgtu.py`: builds the deck (python-pptx) on the masters and layouts of the MRW2 deck
@@ -30,12 +30,15 @@ Since T19b the slides and the script use plain names instead of the report's cod
 | 6 | Experiment 1: a labelled corpus in three languages | 2.3, Table 3 |
 | 7 | Pilot result: reading the context beats keywords | 4.1, Table 7 |
 | 8 | What the pilot says about the hypotheses | 4.1, Tables 8–9 |
-| 9 | Limits of the pilot and the full corpus size | 4.4, `exp1/outputs/pilot/results/power.md` |
+| 9 | Limits of the pilot and the full corpus size | 4.2, `exp1/outputs/pilot/results/power.md` |
 | 10 | Experiment 2: is the competency profile valid? | 2.4, Table 2 |
 | 11 | Experiment 3: what can a model infer from a scan? | 2.5, Table 2 |
-| 12 | Where the work stands and what comes next | Conclusions, Future Work |
+| 12 | Conclusions | Conclusions 1–6, 4.2 |
 
-Table numbers are those of the report after T18e (2026-12-19).
+Section and table numbers are those of the report after T25/T26 (2026-12-20). Since T27 the deck and the script
+contain no pending items, plans or next steps, like the report (Q14): slide 5 states that the re-validation ran on
+Linux, slide 9 describes the script check of the labels (4.1) and gives 450 files as the size a conclusive test needs,
+and slide 12 gives the six conclusions instead of a "Next steps" list.
 
 ## Rebuild
 
@@ -44,7 +47,8 @@ python3 thesis/presentation/build_slides_vgtu.py   # needs python-pptx and lxml
 ```
 
 ## Things to update before the defence
-- Slides 5 and 12: the Windows posture re-run (H02) is shown as pending.
-- Slides 8 and 9: the label check (H04) is shown as pending; if it finds template errors, the pilot numbers change.
-- Slides 6 and 8: the PII detector is Presidio only and the local language model was not run (T12b blocked).
+- Slides 6 and 8: the PII detector is Presidio only and the local language model was not run (T12b blocked); update
+  if the model downloads are unblocked and the report changes.
+- Slides 5, 9 and 12: if Anton adds the Windows posture re-run (H02) or the manual label check (H04) to the report
+  (T17b), add the result here too.
 - Slide 1: the date says "January 2027"; set the defence date.
