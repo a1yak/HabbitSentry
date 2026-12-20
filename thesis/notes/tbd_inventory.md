@@ -37,3 +37,10 @@ T17b rewrites each into "planned for semester 4" wording instead (GOAL D1: every
 ## Update 2026-12-19 (T18d3, T23)
 - T18d3 deleted the old Tables 12–13 (the 31 cells marked "[TBD — planned for semester 4]"); 4.2 and 4.3 now each name the planned measures in one sentence with one [TBD] marker.
 - T23 (Anton's answer to Q6: no organisational or semester information) reworded those two markers to "[TBD — planned for the full study]" (wording to be confirmed in Q14) and removed every "semester" from the body. The 8 pre-submission markers of part B ("[TBD — pending]", "[TBD — Windows re-run pending]", "[TBD — label check pending]") are unchanged; T17b converts them in POLISH to "[TBD — planned for the full study]" unless H02/H04 are done.
+
+## Update 2026-12-20 (T25, Anton's answer to Q14)
+The report must contain no [TBD] markers, placeholders, plans, dates or future-work wording at all. T25 removed every
+remaining marker: the Windows row of Table 5 and its 3 cells, the clauses in 3.5.6, 4.1, the Discussion (now 4.2) and
+Conclusions 2–3, and the two markers of the old 4.2 and 4.3, which were deleted with their sections. A search of the
+document text for "TBD", "planned", "future", "semester", "pending" and "will be" finds nothing (2026-12-20).
+When Anton finishes H02 or H04, T17b adds the results as normal text (no markers in between).

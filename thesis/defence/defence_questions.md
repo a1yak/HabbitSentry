@@ -1,7 +1,7 @@
 # MRW3 defence: 15 likely committee questions with short answers (task T21, GOAL D5)
 
 Every answer is grounded in the working copy of the report (`thesis/MRW3_AntonAliaksandrau.docx`, state after T18e,
-2026-12-19); section and table numbers refer to it. Numbers are copied from the report, not recomputed.
+2026-12-19; section numbers updated after T25/T26 on 2026-12-20); section and table numbers refer to it. Numbers are copied from the report, not recomputed.
 Answers marked *(update)* depend on open items (Windows re-run H02, label check H04, blocked model downloads T12b).
 Plain names are used as on the slides; the report's codes are given in brackets for follow-up questions.
 
@@ -15,11 +15,11 @@ reference (Introduction; Section 2.1; Table 2).
 
 **2. Why a synthetic corpus instead of real files?**
 No labelled corpus of personal documents in Lithuanian, Russian and English was found, and real files with
-credentials cannot be collected or shared without exposing their owners (Section 2.3, Section 1.13). Synthetic files
+credentials cannot be collected or shared without exposing their owners (Section 2.3, Section 1.8). Synthetic files
 give labels known by construction. The cost is lower realism, which is listed as a threat to validity (Section 2.8).
 
 **3. You wrote both the corpus templates and the context detector. Is the comparison not biased?**
-It can favour the context detector (D3), and the report says so (Sections 2.8 and 4.4). Three measures reduce the
+It can favour the context detector (D3), and the report says so (Sections 2.8 and 4.2). Three measures reduce the
 risk: the templates were written before the detectors were tuned, D3's thresholds were set on a separate development
 set with a different seed, and the pilot files were used only for evaluation. A stratified 20% label check (30 files)
 controls template errors *(update after H04)*. On real files the F1 is expected to be lower.
@@ -28,7 +28,7 @@ controls template errors *(update after H04)*. On real files the F1 is expected 
 The class "password without any keyword" (C2) is defined by the absence of the instrument's keywords, so keyword
 search finding 0 of 30 is by design. The test therefore measures the size of this blind spot, which exists in real
 notes (host, login and password on separate lines), and shows that a context detector closes it: 28 of 30 found,
-difference 0.93 with a lower bound of 0.83 against a threshold of 0.25 fixed in advance (Section 4.4; Table 9).
+difference 0.93 with a lower bound of 0.83 against a threshold of 0.25 fixed in advance (Section 4.2; Table 9).
 
 **5. What exactly does the context detector do?**
 It finds high-recall candidates with patterns and token entropy (host names, e-mail addresses, identifier-like and
@@ -44,9 +44,9 @@ unblocked)*.
 
 **7. With 150 files, how much can the pilot show?**
 Only large differences. With 5–12 files per class and language, one recall value has a 95% interval of about
-±0.25, so per-class and per-language results are estimates, not tests (Sections 2.3 and 4.4). The pilot's role is to
+±0.25, so per-class and per-language results are estimates, not tests (Sections 2.3 and 4.2). The pilot's role is to
 give effect sizes: a simulation from its discordant pairs gives power 0.45 at 150 files, 0.85 at 300 and 0.97 at 450
-for the hardest comparison, so the full corpus has 450 files (Section 4.4).
+for the hardest comparison, so the full corpus has 450 files (Section 4.2).
 
 **8. Why McNemar's test and bootstrap intervals?**
 All comparisons are paired: the detectors run on the same files. McNemar's test uses only the files on which two
@@ -60,7 +60,7 @@ the hypotheses were tested with McNemar's test as fixed in advance, the honest r
 
 **10. Why not use self-assessment as the reference for the competency profile?**
 Self-reports of security behaviour agree poorly with observed behaviour, and less knowledgeable users may rate
-themselves highly (Section 1.14). Self-assessment is therefore only a comparison condition (hypothesis H2c); the
+themselves highly (Section 1.9). Self-assessment is therefore only a comparison condition (hypothesis H2c); the
 reference is the blind median rating of an independent practitioner panel (Sections 2.1 and 2.4).
 
 **11. Why two expert panels, and are three raters enough?**
@@ -89,7 +89,7 @@ set-ups are compared with paired tests, Cochran's Q and McNemar with Holm correc
 **15. What happened to the learning-to-rank recommender planned in MRW2?**
 It moved to future work: too few labelled profiles exist to train it. Its design is kept (gradient-boosted trees with
 a ranking objective, evaluated by nDCG@k against expert labels), and a learning catalogue for the competency gaps has
-been compiled for expert labelling as its future candidate resources (Future Work; `thesis/learning_catalogue/`).
+been compiled for expert labelling as its future candidate resources (Sections 2.2 and 3.4; `thesis/learning_catalogue/`; the report itself has no future-work section).
 
 ---
 
