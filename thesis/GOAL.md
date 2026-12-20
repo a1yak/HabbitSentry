@@ -33,16 +33,16 @@ MRW3 is done when every item below is checked and Anton has accepted it in STATE
 - [ ] Structure:
   - Introduction: relevance, problem, object, aim, objectives, RQs, novelty, practical value, structure.
   - Related work: the MRW2 Chapter 1, kept, plus new sections for RQ1–RQ3.
-  - Methodology: research design, hypotheses, three experiments, statistics, ethics, threats to validity, schedule.
+  - Methodology: research design, hypotheses, three experiments, statistics, ethics, threats to validity.
   - Technical part: the MRW2 Chapter 2, reworked into "research instrument" and updated to v3.
   - Research results.
   - Conclusions.
   - Bibliography.
-- [ ] Chapter "Research results" contains real pilot results of Experiment 1 (see D2). Experiments 2–3 are shown as designed and scheduled, with clearly marked `[TBD]` placeholders.
-- [ ] Every remaining `[TBD]` is deliberate and marked "planned for semester 4".
+- [ ] Chapter "Research results" contains real pilot results of Experiment 1 (see D2). Experiments 2–3 appear only as designs in the Methodology chapter; chapters and sections that have no results yet are left out (intermediate defence).
+- [ ] The report contains no `[TBD]` markers, placeholders, plans, dates, schedules or future-work wording. It reads as a finalized thesis whose chapters are ready to defend and connect smoothly to each other. (Anton's answer to Q14, 2026-12-20; replaces "every remaining [TBD] is marked planned for semester 4".)
 - [ ] Every in-text citation has a bibliography entry, and every bibliography entry is cited.
 - [ ] Every new reference has been checked to exist: the DOI or URL resolves, and the authors and year are correct.
-- [ ] Length: at most about 35 pages before the bibliography. Expand only with substance, never filler.
+- [ ] Length: at most about 35 pages before the bibliography. Expand only with substance, never filler. Further cuts only by condensing the Chapter 1 literature review (Q15, 2026-12-20).
 - [ ] Formatting is the original document's: its styles, fonts, heading numbering, "Table N." captions above tables, "Fig. N." captions below figures, APA 7, plain impersonal wording. New paragraphs copy the formatting of existing paragraphs of the same kind.
 - [ ] The working copy opens without errors, and the rendered PDF was visually checked page by page.
  
@@ -59,7 +59,7 @@ MRW3 is done when every item below is checked and Anton has accepted it in STATE
 **D5. Defence preparation:** 15 likely committee questions, each with a short answer grounded in the report.
  
 ## 5. Hard rules (never break)
-1. **Never invent data, results, participants, experts or citations.** If something cannot be done honestly, leave a `[TBD]` and add a BLOCKER.
+1. **Never invent data, results, participants, experts or citations.** If something cannot be done honestly, leave it out of the report and add a BLOCKER to STATE.md (no `[TBD]` in the report, Q14).
 2. Never modify anything in `thesis/inputs/`. Edit only the working copy.
 3. Keep the existing MRW1/MRW2 wording unless a task requires changing it. When it must change, edit the sentence; do not rewrite whole sections.
 4. Do not send anything to anyone. Do not contact the supervisor or experts, and do not post anywhere.

@@ -61,3 +61,9 @@ removal of the schedule in 2.9 (T23, about 0.7 p.), G (List of Tables, about 1 p
   Conclusions 42–43, Bibliography 44–49, Appendix A 50–52. **43 pp. before the Bibliography** (was 50 before T18d).
   Still about 5 pp. over "35 + 1–3". Further cuts would have to condense the MRW2 text of 1.1–1.10 or the
   Methodology designs of 2.3–2.5, or drop the List of Tables (option G); see Q15.
+
+## Update 2026-12-20 (T25, T26)
+Anton's answer to Q15: only the Chapter 1 literature review may be condensed; 2.4–2.5 and the List of Tables stay.
+T26 merged 1.1–1.10 (1,321 words, 10 sections) into 1.1–1.5 (946 words) and joined two Summary paragraphs; T25
+removed old 3.7, 4.2–4.3 and Future Work (Q14). Measured on the LibreOffice render: 43 → 40 pp. before the
+Bibliography (front matter 5, Introduction 3, Ch. 1 10, Ch. 2 9, Ch. 3 8, Ch. 4 4, Conclusions 1); 49 pp. in total.
