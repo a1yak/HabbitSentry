@@ -35,3 +35,29 @@ is within "about 35 + 1–3" only if the appendix does not count. If appendices 
 (about 6.5 pages, about 43–44 pages).
 
 Recommendation: A, B, C, D and F now (no substance lost, about 9 pages); E afterwards if still needed.
+
+## Applied in T18d (2026-12-19, after Anton's answer to Q12: appendix allowed, move and condense)
+| Option | Done in | Result |
+|---|---|---|
+| A + B | T18d1 | Algorithms 1–8 and the environments table (now Table A1) moved to "Appendix A" after the Bibliography; Chapter 3 11 → 9 pp. |
+| C | T18d2 | 1.11–1.12: 1,203 words → 392 words + new Table 1 (product comparison); Chapter 1 13 → 11 pp. |
+| D | T18d3 | Tables 12–13 (all [TBD]) replaced by one sentence each in 4.2 and 4.3, keeping a [TBD] marker; tables renumbered (`tools/renumber_tables.py`). |
+| F | T18d3 | Novelty and Structure of the thesis shortened (about 90 words less). |
+
+Measured after T18d3 (LibreOffice render, 55 pp.): front matter 1–5, Introduction 6–8, Chapter 1 9–19, Chapter 2 20–30,
+Chapter 3 31–39, Chapter 4 40–44 (p. 44 nearly empty), Conclusions 45–46, Bibliography 47–52, Appendix A 53–55.
+**46 pp. before the Bibliography (was 50)**, still about 8 pp. over "35 + 1–3". The estimates of A and B were too high
+(the pseudocode filled about 2.5 pp., not 4). Remaining options: E (Methodology repetitions, about 2 pp.; T18e),
+removal of the schedule in 2.9 (T23, about 0.7 p.), G (List of Tables, about 1 p.).
+
+## T23 and T18e (2026-12-19)
+- T23 removed Section 2.9 and its schedule table (Anton's Q6 answer).
+- T18e (option E, condensing only): 3.1 two paragraphs merged into one; 2.8 scoring paragraph shortened; 3.5.1 two
+  paragraphs merged; 3.5.5 shortened; Chapter 4 intro shortened; 7 sentences that repeated other sections removed
+  (2.1 fixed-in-advance, 2.4 recruitment, 2.5 "if time is short", 2.7 cloud-model repetition, 2.8 extraction vs
+  validity, 4.4 keyword failure and Presidio repetitions); old Table 5 (v2.0 per-domain accuracy) moved to Appendix A
+  as Table A2.
+- Result: 52 pp.; front 1–5, Introduction 6–8, Chapter 1 9–19, Chapter 2 20–28, Chapter 3 29–37, Chapter 4 38–41,
+  Conclusions 42–43, Bibliography 44–49, Appendix A 50–52. **43 pp. before the Bibliography** (was 50 before T18d).
+  Still about 5 pp. over "35 + 1–3". Further cuts would have to condense the MRW2 text of 1.1–1.10 or the
+  Methodology designs of 2.3–2.5, or drop the List of Tables (option G); see Q15.

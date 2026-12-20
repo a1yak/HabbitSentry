@@ -1,0 +1,379 @@
+TY  - CPAPER
+ID  - Basak2023
+AU  - Basak, S. K.
+AU  - Cox, J.
+AU  - Reaves, B.
+AU  - Williams, L.
+PY  - 2023
+TI  - A comparative study of software secrets reporting by secret detection tools
+T2  - 2023 ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM)
+SP  - 1
+EP  - 12
+PB  - IEEE
+DO  - 10.1109/ESEM56168.2023.10304853
+UR  - https://doi.org/10.1109/ESEM56168.2023.10304853
+ER  - 
+
+TY  - CPAPER
+ID  - Basak2025
+AU  - Basak, S. K.
+AU  - English, K. V.
+AU  - Ogura, K.
+AU  - Kambara, V.
+AU  - Reaves, B.
+AU  - Williams, L.
+PY  - 2025
+TI  - AssetHarvester: A static analysis tool for detecting secret-asset pairs in software artifacts
+T2  - 2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE)
+SP  - 1
+EP  - 13
+PB  - IEEE
+DO  - 10.1109/ICSE55347.2025.00067
+UR  - https://doi.org/10.1109/ICSE55347.2025.00067
+ER  - 
+
+TY  - CPAPER
+ID  - Canali2014
+AU  - Canali, D.
+AU  - Bilge, L.
+AU  - Balzarotti, D.
+PY  - 2014
+TI  - On the effectiveness of risk prediction based on users browsing behavior
+T2  - Proceedings of the 9th ACM Symposium on Information, Computer and Communications Security (ASIA CCS '14)
+SP  - 171
+EP  - 182
+PB  - ACM
+DO  - 10.1145/2590296.2590347
+UR  - https://doi.org/10.1145/2590296.2590347
+ER  - 
+
+TY  - CPAPER
+ID  - Chen2023
+AU  - Chen, Y.
+AU  - Arunasalam, A.
+AU  - Celik, Z. B.
+PY  - 2023
+TI  - Can large language models provide security & privacy advice? Measuring the ability of LLMs to refute misconceptions
+T2  - Proceedings of the 39th Annual Computer Security Applications Conference (ACSAC '23)
+SP  - 366
+EP  - 378
+DO  - 10.1145/3627106.3627196
+UR  - https://doi.org/10.1145/3627106.3627196
+ER  - 
+
+TY  - JOUR
+ID  - Cohen1968
+AU  - Cohen, J.
+PY  - 1968
+TI  - Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit
+T2  - Psychological Bulletin
+VL  - 70
+IS  - 4
+SP  - 213
+EP  - 220
+DO  - 10.1037/h0026256
+UR  - https://doi.org/10.1037/h0026256
+ER  - 
+
+TY  - CPAPER
+ID  - Conneau2020
+AU  - Conneau, A.
+AU  - Khandelwal, K.
+AU  - Goyal, N.
+AU  - Chaudhary, V.
+AU  - Wenzek, G.
+AU  - Guzmán, F.
+AU  - Grave, E.
+AU  - Ott, M.
+AU  - Zettlemoyer, L.
+AU  - Stoyanov, V.
+PY  - 2020
+TI  - Unsupervised cross-lingual representation learning at scale
+T2  - Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics
+SP  - 8440
+EP  - 8451
+DO  - 10.18653/v1/2020.acl-main.747
+UR  - https://doi.org/10.18653/v1/2020.acl-main.747
+ER  - 
+
+TY  - BOOK
+ID  - Efron1994
+AU  - Efron, B.
+AU  - Tibshirani, R. J.
+PY  - 1994
+TI  - An introduction to the bootstrap
+PB  - Chapman and Hall/CRC
+DO  - 10.1201/9780429246593
+UR  - https://doi.org/10.1201/9780429246593
+ER  - 
+
+TY  - CPAPER
+ID  - Egelman2015
+AU  - Egelman, S.
+AU  - Peer, E.
+PY  - 2015
+TI  - Scaling the security wall: Developing a Security Behavior Intentions Scale (SeBIS)
+T2  - Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems (CHI '15)
+SP  - 2873
+EP  - 2882
+DO  - 10.1145/2702123.2702249
+UR  - https://doi.org/10.1145/2702123.2702249
+ER  - 
+
+TY  - STAT
+ID  - GDPR2016
+AU  - European Parliament
+AU  - Council of the European Union
+PY  - 2016
+DA  - 2016/04/27
+TI  - Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation)
+T2  - Official Journal of the European Union
+VL  - L 119
+SP  - 1
+EP  - 88
+ER  - 
+
+TY  - CPAPER
+ID  - Forget2016
+AU  - Forget, A.
+AU  - Pearman, S.
+AU  - Thomas, J.
+AU  - Acquisti, A.
+AU  - Christin, N.
+AU  - Cranor, L. F.
+AU  - Egelman, S.
+AU  - Harbach, M.
+AU  - Telang, R.
+PY  - 2016
+TI  - Do or do not, there is no try: User engagement may not improve security outcomes
+T2  - Twelfth Symposium on Usable Privacy and Security (SOUPS 2016)
+SP  - 97
+EP  - 111
+PB  - USENIX Association
+UR  - https://www.usenix.org/conference/soups2016/technical-sessions/presentation/forget
+ER  - 
+
+TY  - JOUR
+ID  - Koo2016
+AU  - Koo, T. K.
+AU  - Li, M. Y.
+PY  - 2016
+TI  - A guideline of selecting and reporting intraclass correlation coefficients for reliability research
+T2  - Journal of Chiropractic Medicine
+VL  - 15
+IS  - 2
+SP  - 155
+EP  - 163
+DO  - 10.1016/j.jcm.2016.02.012
+UR  - https://doi.org/10.1016/j.jcm.2016.02.012
+ER  - 
+
+TY  - CPAPER
+ID  - Li2025
+AU  - Li, S.
+AU  - Raghuram, V. C.
+AU  - Khattab, O.
+AU  - Hirschberg, J.
+AU  - Yu, Z.
+PY  - 2025
+TI  - PAPILLON: Privacy preservation from Internet-based and local language model ensembles
+T2  - Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)
+SP  - 3371
+EP  - 3390
+DO  - 10.18653/v1/2025.naacl-long.173
+UR  - https://doi.org/10.18653/v1/2025.naacl-long.173
+ER  - 
+
+TY  - GEN
+ID  - Litvinaitis2026
+AU  - Litvinaitis, F.
+AU  - Ramanauskaitė, S.
+PY  - 2026
+DA  - 2026/11
+TI  - Structuring cybersecurity hygiene indicators: Automated assessment complexity, data privacy and indicator prioritisation
+T2  - 17th Conference on Data Analysis Methods for Software Systems (DAMSS 2026)
+M3  - Poster presentation
+CY  - Druskininkai, Lithuania
+UR  - https://www.mii.lt/damss/files/posters_2026/id_4-08.pdf
+ER  - 
+
+TY  - JOUR
+ID  - Mamdani1975
+AU  - Mamdani, E. H.
+AU  - Assilian, S.
+PY  - 1975
+TI  - An experiment in linguistic synthesis with a fuzzy logic controller
+T2  - International Journal of Man-Machine Studies
+VL  - 7
+IS  - 1
+SP  - 1
+EP  - 13
+DO  - 10.1016/S0020-7373(75)80002-2
+UR  - https://doi.org/10.1016/S0020-7373(75)80002-2
+ER  - 
+
+TY  - JOUR
+ID  - McNemar1947
+AU  - McNemar, Q.
+PY  - 1947
+TI  - Note on the sampling error of the difference between correlated proportions or percentages
+T2  - Psychometrika
+VL  - 12
+IS  - 2
+SP  - 153
+EP  - 157
+DO  - 10.1007/BF02295996
+UR  - https://doi.org/10.1007/BF02295996
+ER  - 
+
+TY  - CPAPER
+ID  - Meli2019
+AU  - Meli, M.
+AU  - McNiece, M. R.
+AU  - Reaves, B.
+PY  - 2019
+TI  - How bad can it git? Characterizing secret leakage in public GitHub repositories
+T2  - Proceedings of the Network and Distributed System Security Symposium (NDSS 2019)
+PB  - Internet Society
+DO  - 10.14722/ndss.2019.23418
+UR  - https://doi.org/10.14722/ndss.2019.23418
+ER  - 
+
+TY  - COMP
+ID  - Presidio
+AU  - Presidio
+TI  - Presidio: Data protection and de-identification SDK
+ET  - Version 2.2.366
+PB  - GitHub
+UR  - https://github.com/data-privacy-stack/presidio
+ER  - 
+
+TY  - CPAPER
+ID  - Redmiles2020
+AU  - Redmiles, E. M.
+AU  - Warford, N.
+AU  - Jayanti, A.
+AU  - Koneru, A.
+AU  - Kross, S.
+AU  - Morales, M.
+AU  - Stevens, R.
+AU  - Mazurek, M. L.
+PY  - 2020
+TI  - A comprehensive quality evaluation of security and privacy advice on the web
+T2  - 29th USENIX Security Symposium (USENIX Security 20)
+SP  - 89
+EP  - 108
+PB  - USENIX Association
+UR  - https://www.usenix.org/conference/usenixsecurity20/presentation/redmiles
+ER  - 
+
+TY  - JOUR
+ID  - Rezaei2015
+AU  - Rezaei, J.
+PY  - 2015
+TI  - Best-worst multi-criteria decision-making method
+T2  - Omega
+VL  - 53
+SP  - 49
+EP  - 57
+DO  - 10.1016/j.omega.2014.11.009
+UR  - https://doi.org/10.1016/j.omega.2014.11.009
+ER  - 
+
+TY  - JOUR
+ID  - Saaty2008
+AU  - Saaty, T. L.
+PY  - 2008
+TI  - Decision making with the analytic hierarchy process
+T2  - International Journal of Services Sciences
+VL  - 1
+IS  - 1
+SP  - 83
+EP  - 98
+DO  - 10.1504/IJSSCI.2008.017590
+UR  - https://doi.org/10.1504/IJSSCI.2008.017590
+ER  - 
+
+TY  - CPAPER
+ID  - Sawaya2017
+AU  - Sawaya, Y.
+AU  - Sharif, M.
+AU  - Christin, N.
+AU  - Kubota, A.
+AU  - Nakarai, A.
+AU  - Yamada, A.
+PY  - 2017
+TI  - Self-confidence trumps knowledge: A cross-cultural study of security behavior
+T2  - Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems
+SP  - 2202
+EP  - 2214
+DO  - 10.1145/3025453.3025926
+UR  - https://doi.org/10.1145/3025453.3025926
+ER  - 
+
+TY  - CPAPER
+ID  - Staab2024
+AU  - Staab, R.
+AU  - Vero, M.
+AU  - Balunović, M.
+AU  - Vechev, M.
+PY  - 2024
+TI  - Beyond memorization: Violating privacy via inference with large language models
+T2  - The Twelfth International Conference on Learning Representations (ICLR 2024)
+UR  - https://proceedings.iclr.cc/paper_files/paper/2024/file/9028b8a3ca98f58e373f0c1497a17448-Paper-Conference.pdf
+ER  - 
+
+TY  - CPAPER
+ID  - Wash2017
+AU  - Wash, R.
+AU  - Rader, E.
+AU  - Fennell, C.
+PY  - 2017
+TI  - Can people self-report security accurately? Agreement between self-report and behavioral measures
+T2  - Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems
+SP  - 2228
+EP  - 2232
+DO  - 10.1145/3025453.3025911
+UR  - https://doi.org/10.1145/3025453.3025911
+ER  - 
+
+TY  - JOUR
+ID  - Wilcoxon1945
+AU  - Wilcoxon, F.
+PY  - 1945
+TI  - Individual comparisons by ranking methods
+T2  - Biometrics Bulletin
+VL  - 1
+IS  - 6
+SP  - 80
+EP  - 83
+DO  - 10.2307/3001968
+UR  - https://doi.org/10.2307/3001968
+ER  - 
+
+TY  - CPAPER
+ID  - Yukhymenko2024
+AU  - Yukhymenko, H.
+AU  - Staab, R.
+AU  - Vero, M.
+AU  - Vechev, M.
+PY  - 2024
+TI  - A synthetic dataset for personal attribute inference
+T2  - Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track
+UR  - https://proceedings.neurips.cc/paper_files/paper/2024/file/daa1816b84ca2d5051c87fb4d37dd540-Paper-Datasets_and_Benchmarks_Track.pdf
+ER  - 
+
+TY  - CPAPER
+ID  - Zaratiana2024
+AU  - Zaratiana, U.
+AU  - Tomeh, N.
+AU  - Holat, P.
+AU  - Charnois, T.
+PY  - 2024
+TI  - GLiNER: Generalist model for named entity recognition using bidirectional transformer
+T2  - Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)
+SP  - 5364
+EP  - 5376
+DO  - 10.18653/v1/2024.naacl-long.300
+UR  - https://doi.org/10.18653/v1/2024.naacl-long.300
+ER  - 

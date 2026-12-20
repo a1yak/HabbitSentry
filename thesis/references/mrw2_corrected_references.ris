@@ -1,0 +1,114 @@
+TY  - RPRT
+ID  - Verizon2024
+AU  - Verizon Business
+PY  - 2024
+TI  - 2024 data breach investigations report
+PB  - Verizon
+ER  - 
+
+TY  - RPRT
+ID  - IBM2025
+AU  - IBM
+PY  - 2025
+TI  - Cost of a data breach report 2025
+UR  - https://www.ibm.com/reports/data-breach
+Y2  - 2025/12/03
+ER  - 
+
+TY  - RPRT
+ID  - ENISA2019
+AU  - ENISA
+PY  - 2019
+TI  - Cybersecurity culture guidelines: Behavioural aspects of cybersecurity
+PB  - European Union Agency for Cybersecurity
+UR  - https://www.enisa.europa.eu/publications/cybersecurity-culture-guidelines-behavioural-aspects-of-cybersecurity
+ER  - 
+
+TY  - CPAPER
+ID  - Herley2009
+AU  - Herley, C.
+PY  - 2009
+TI  - So long, and no thanks for the externalities: The rational rejection of security advice by users
+T2  - Proceedings of the 2009 Workshop on New Security Paradigms (NSPW '09)
+SP  - 133
+EP  - 144
+PB  - ACM
+DO  - 10.1145/1719030.1719050
+UR  - https://doi.org/10.1145/1719030.1719050
+ER  - 
+
+TY  - CPAPER
+ID  - Kirlappos2014
+AU  - Kirlappos, I.
+AU  - Parkin, S.
+AU  - Sasse, M. A.
+PY  - 2014
+TI  - Learning from “shadow security”: Why understanding non-compliant behaviors provides the basis for effective security
+T2  - Proceedings 2014 Workshop on Usable Security (USEC 2014)
+PB  - Internet Society
+DO  - 10.14722/USEC.2014.23007
+UR  - https://doi.org/10.14722/USEC.2014.23007
+ER  - 
+
+TY  - CPAPER
+ID  - Krombholz2017
+AU  - Krombholz, K.
+AU  - Mayer, W.
+AU  - Schmiedecker, M.
+AU  - Weippl, E.
+PY  - 2017
+TI  - “I have no idea what I’m doing” – On the usability of deploying HTTPS
+T2  - 26th USENIX Security Symposium (USENIX Security 17)
+SP  - 1339
+EP  - 1356
+PB  - USENIX Association
+UR  - https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/krombholz
+ER  - 
+
+TY  - JOUR
+ID  - Chawande2024
+AU  - Chawande, S.
+PY  - 2024
+TI  - The role of artificial intelligence in cybersecurity
+T2  - World Journal of Advanced Engineering Technology and Sciences
+VL  - 11
+IS  - 2
+SP  - 683
+EP  - 696
+DO  - 10.30574/wjaets.2024.11.2.0014
+UR  - https://doi.org/10.30574/wjaets.2024.11.2.0014
+ER  - 
+
+TY  - JOUR
+ID  - Ofusori2025
+AU  - Ofusori, L.
+AU  - Bokaba, T.
+AU  - Mhlongo, S.
+PY  - 2025
+TI  - Explainability and interpretability of artificial intelligence use in cybersecurity
+T2  - Discover Computing
+VL  - 28
+IS  - 1
+SP  - 241
+M1  - Article 241
+DO  - 10.1007/s10791-025-09760-6
+UR  - https://doi.org/10.1007/s10791-025-09760-6
+ER  - 
+
+TY  - JOUR
+ID  - Zeijlemaker2025
+AU  - Zeijlemaker, S.
+AU  - Lemiesa, Y. K.
+AU  - Schröer, S. L.
+AU  - Abhishta, A.
+AU  - Siegel, M.
+PY  - 2025
+TI  - How does AI transform cyber risk management?
+T2  - Systems
+VL  - 13
+IS  - 10
+SP  - 835
+M1  - Article 835
+DO  - 10.3390/systems13100835
+UR  - https://doi.org/10.3390/systems13100835
+ER  - 

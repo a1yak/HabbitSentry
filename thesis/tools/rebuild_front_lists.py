@@ -101,20 +101,26 @@ x = x[:toc_start] + head_p + "".join(entries) + end_p + x[toc_end:]
 # ---- 3. lists of figures and tables
 caps = {}
 for i in range(start, n_pages + 1):
-    for m in re.finditer(r"^\s*((Table|Fig\.) (\d+))\.", raw_pages[i], flags=re.M):
+    for m in re.finditer(r"^\s*((Table|Fig\.) ([A-Z]?\d+))\.", raw_pages[i], flags=re.M):
         caps.setdefault(m.group(1), i)
 cap_texts = []
 body_start = x.find('w:name="_Toc232371141"')  # INTRODUCTION heading: captions are searched only in the body
 assert body_start > 0
 for m in re.finditer(r"<w:p [^>]*>.*?</w:p>|<w:p>.*?</w:p>", x[body_start:], flags=re.S):
     t = T(m.group(0)).strip()
-    cm = re.match(r"^((Table|Fig\.) (\d+))\.", t)
+    cm = re.match(r"^((Table|Fig\.) ([A-Z]?\d+))\.", t)
     if cm and len(t) < 300 and "ThesisReference" not in m.group(0):
-        cap_texts.append((cm.group(2), int(cm.group(3)), cm.group(1), t))
+        cap_texts.append((cm.group(2), cm.group(3), cm.group(1), t))  # appendix captions: "Table A1."
 figs = [c for c in cap_texts if c[0] == "Fig."]
 tabs = [c for c in cap_texts if c[0] == "Table"]
-assert [c[1] for c in figs] == list(range(1, len(figs) + 1)), figs
-assert [c[1] for c in tabs] == list(range(1, len(tabs) + 1)), [c[1] for c in tabs]
+def _check(cs):
+    num = [int(c[1]) for c in cs if c[1].isdigit()]
+    assert num == list(range(1, len(num) + 1)), [c[1] for c in cs]
+    assert all(c[1].isdigit() for c in cs[:len(num)]), [c[1] for c in cs]  # appendix captions come last
+
+
+_check(figs)
+_check(tabs)
 
 
 def entry(text, page):
