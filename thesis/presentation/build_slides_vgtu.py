@@ -359,13 +359,13 @@ for i, st in enumerate(steps):
 text(s, 5.35, 5.85, 3.2, 0.75, "Only counts and findings are kept; no network access.", size=12, color=MUTED)
 card(s, 8.9, 1.15, 3.7, 5.55)
 heading(s, 9.15, 1.3, 3.3, "Re-validation of v3")
-text(s, 9.15, 1.85, 3.3, 0.8, "26 / 26", size=40, bold=True, color=GREEN)
-text(s, 9.15, 2.65, 3.3, 0.85, "expected findings in 16 test environments; no false alarms, nothing missed",
+text(s, 9.15, 1.85, 3.3, 0.8, "33 / 33", size=40, bold=True, color=GREEN)
+text(s, 9.15, 2.65, 3.3, 0.85, "expected findings in 20 test environments; no false alarms, nothing missed",
      size=12)
 text(s, 9.15, 3.6, 3.3, 0.8, "48 / 48", size=40, bold=True, color=GREEN)
 text(s, 9.15, 4.4, 3.3, 0.7, "file names in three languages classified correctly", size=12)
 card(s, 9.15, 5.4, 3.2, 1.05, fill=GRAY_T, line=None, shade=False)
-text(s, 9.3, 5.45, 2.9, 0.95, "Run on Linux; covers the file, browser and password areas", size=12, color=BODY,
+text(s, 9.3, 5.45, 2.9, 0.95, "16 environments run on Linux; the 4 device-posture ones on Windows 11", size=12, color=BODY,
      anchor="m")
 
 # ---------------------------------------------------------------- 6. corpus
@@ -516,7 +516,7 @@ for i, (h, m) in enumerate(h3):
 # ---------------------------------------------------------------- 12. conclusions
 s = content_slide("Conclusions", 12)
 concl = [("Instrument", "HabbitSentry v3 adds consent, self-assessment and an anonymous data file; it gave the "
-          "expected findings in all 16 test environments, with no false alarms"),
+          "expected findings in all 20 test environments, with no false alarms"),
          ("Detection", "The context detector reached F1 0.87 against 0.50 for keyword search; passwords without "
           "keywords found, fewer false alarms on tricky files"),
          ("Complementary errors", "All 8 files with a password after a keyword that it missed were found by keyword "
