@@ -107,6 +107,7 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 - 2026-12-15 (T01) [Answered by Anton 2026-12-19: the .docx is the deliverable] Note: the Word table of contents is a field that the PDF renderer does not refresh; after headings change it must be updated in Word (planned in T18). - report must be in Word .docx format, forget about PDFs.
 - 2026-12-19 (T23) [Answered by Anton 2026-12-20: no [TBD], plans, dates or future work at all; T25, GOAL D1 updated] Q14: GOAL D1 asks that every remaining [TBD] be marked "planned for semester 4", but your answer to Q6 asks to remove semester and deadline information. Unless you say otherwise, T23 (and T17b in POLISH) will mark them "[TBD — planned for the full study]" and describe future work without dates. Please confirm, or update GOAL D1.
 - 2026-12-19 (T18e) Q15 (length): after the cuts allowed by Q12 the report has 43 pp. before the Bibliography (35 + 1–3 allowed). The remaining options change more of your MRW2 text: condense 1.1–1.10 of Chapter 1 (MRW2 literature review, 11 pp. with the new 1.13–1.18) by about 2–3 pp., shorten the experiment designs in 2.4–2.5 (about 1 p.), drop the List of Tables (about 1 p.). Which may the agent apply? Until you answer, no further cuts are made. [Answered by Anton 2026-12-20: only the literature review may be condensed, nothing else; T26]
+- 2026-12-29 (T17b1) Q16: Section 3.5.2 (MRW2 wording) says the four device-posture environments run on Windows 11 and Ubuntu, but Table A2 gives "not run" for device posture on Ubuntu. Which is right? The agent has not changed either.
 
 ## Decisions log
 <!-- Short, dated. Anything decided that a later run must respect. -->
@@ -119,7 +120,6 @@ Current phase: BUILD   <!-- BUILD until 3 days before the paper deadline, then P
 - 2026-12-15 Anton chose to keep the thesis files in the public HabbitSentry repo.
 - 2026-12-15 Start from the MRW2 report. Edit a working copy of the original .docx so the university formatting is preserved.
 - 2026-12-14 The LightGBM ranker moves to future work (too few labelled profiles). Self-assessment is a comparison condition only.
-- 2026-12-29 (T17b1) Q16: Section 3.5.2 (MRW2 wording) says the four device-posture environments run on Windows 11 and Ubuntu, but Table A2 gives "not run" for device posture on Ubuntu. Which is right? The agent has not changed either.
 
 ## Run log (keep the last 10; older runs are compressed into one line)
 | Run (UTC) | Tasks touched | Result | Next suggested task |
