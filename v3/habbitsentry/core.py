@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import NamedTuple
 from urllib.parse import urlsplit
 
-from . import config, contents
+from . import config, contents, gliner_detector
 from .detectors import CREDENTIAL, DETECTORS, PERSONAL
 from .levels import infer_levels
 from .plan import SEVERITY_IMPACT, build_plan
@@ -295,6 +295,13 @@ class ContentMatch(NamedTuple):
     kinds: frozenset
 
 
+def _size(path):
+    try:
+        return os.path.getsize(path)
+    except OSError:
+        return 0
+
+
 def content_counts(matches, answers=None):
     """Counts of the content check. answers: {match: True (confirmed by the user), False
     (rejected) or None (not sure)}; without answers nobody has looked at the files and all
@@ -322,14 +329,14 @@ def content_counts(matches, answers=None):
 
 
 class Scanner:
-    def __init__(self, home_override=None, progress=None, check_contents=False):
+    def __init__(self, home_override=None, progress=None, check_contents=None):
         self.os_type = platform.system()  # 'Windows', 'Linux', 'Darwin'
         self.test_mode = home_override is not None
         self.home = Path(home_override) if home_override else Path.home()
         self.progress = progress or (lambda step, total, label: None)
         self.uncollected = []
         self.diagnostics = {}
-        self.check_contents = check_contents      # only with the user's separate agreement
+        self.check_contents = check_contents      # name of a detector, only with the user's separate agreement
         self.content_matches = []                 # ContentMatch items: for the screen, never saved
 
     # ---------------- user folders ----------------
@@ -719,18 +726,26 @@ class Scanner:
                           if contents.file_format(e.name) and e.is_file()]
             except OSError:
                 continue
-        detect = DETECTORS[config.CONTENT_DETECTOR]
-        deadline = time.monotonic() + config.CONTENT_TIME_LIMIT_SECONDS
+        detect = DETECTORS[self.check_contents]
+        deadline = time.monotonic() + config.CONTENT_TIME_LIMIT_SECONDS[self.check_contents]
+        if self.check_contents == config.THOROUGH_DETECTOR:
+            # It can take seconds for a file: the small ones first, so that the time is enough for most files.
+            files.sort(key=lambda f: _size(f[2]))
+
+            def detect(text):
+                return gliner_detector.detect(text, stop=lambda: time.monotonic() > deadline)
         for i, (label, name, path) in enumerate(files):
             tick(i, len(files))
             text = contents.read_text(path) if time.monotonic() < deadline else None
-            if text is None:
+            kinds = None if text is None else detect(text)
+            if kinds is None:
                 not_checked += 1
                 continue
             checked += 1
-            kinds = detect(text)
             if kinds:
                 self.content_matches.append(ContentMatch(label, name, path, frozenset(kinds)))
+        gliner_detector.unload()
+        self.content_matches.sort(key=lambda m: (m.folder, m.name))
         return {"content_files_checked_count": checked, "content_files_not_checked_count": not_checked}
 
     # ---------------- 4. Passwords & credential store ----------------
@@ -909,7 +924,8 @@ class Scanner:
         features = dict(self.features)
         if "content_files_checked_count" in features:
             features.update(content_counts(self.content_matches, answers))
-        return build_report(features, self.os_type, sorted(set(self.uncollected)), self.diagnostics)
+        return build_report(features, self.os_type, sorted(set(self.uncollected)), self.diagnostics,
+                            self.check_contents)
 
 
 # --------------------------------------------------------------------------
@@ -1027,7 +1043,7 @@ def experience_proxies(f, overall):
     }
 
 
-def build_report(features, os_type, uncollected, diagnostics):
+def build_report(features, os_type, uncollected, diagnostics, content_detector=None):
     findings = evaluate_rules(features)
     domain_scores, overall = score(findings)
     levels = infer_levels(features)
@@ -1047,7 +1063,7 @@ def build_report(features, os_type, uncollected, diagnostics):
                                 "memory; no text was stored." if content_done else "")),
             "uncollected_checks": uncollected,
             "content_check": {"done": content_done,
-                              "detector": config.CONTENT_DETECTOR if content_done else None,
+                              "detector": content_detector if content_done else None,
                               "reviewed_by_user": features.get("content_confirmed_files_count") is not None},
         },
         "discovered_environments": features.get("browsers_detected", []),

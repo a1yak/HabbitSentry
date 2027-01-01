@@ -1,0 +1,6 @@
+# What the built program contains besides the standard library. Only the thorough content check uses the
+# last three; the rest of the app also runs without them.
+pyinstaller
+numpy==2.6.0
+onnxruntime==1.32.0
+tokenizers==0.22.2

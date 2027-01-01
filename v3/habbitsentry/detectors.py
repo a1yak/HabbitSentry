@@ -2,12 +2,15 @@
 Detectors for the optional content check: does a text hold login details or personal numbers?
 
 A detector is a function detect(text) -> set of kinds: CREDENTIAL, PERSONAL, both or
-neither. To replace the detector, write such a function, add it to DETECTORS and name
-it in config.CONTENT_DETECTOR. Measurements: thesis/notes/content_check_method.md.
+neither. To replace a detector, write such a function, add it to DETECTORS and name
+it in config.py. Measurements: thesis/notes/content_check_method.md.
 
-"d5c-trained-v1" is used by the app: the model D5c trained in Experiment 1. It finds more
-real secrets than the rules below, and raises more false alarms, so the user confirms
-each file before it counts (gui.py).
+"d5c-trained-v1" is the quick check of the app: the model D5c trained in Experiment 1. It is
+part of the program.
+
+"gliner-q8w-v1" is the thorough check: the ready-made language model GLiNER, D2b of Experiment 1
+(gliner_detector.py). It finds more real secrets with fewer false alarms, but it is a large
+download and much slower. With both, the user confirms each file before it counts (gui.py).
 
 "d3-filtered-v1" is D3 of Experiment 1 with filters for tokens that are common in real
 documents but are not secrets (web addresses, paths, dates, versions, code). Without them
@@ -22,10 +25,8 @@ import datetime
 import math
 import re
 
-from . import trained_detector
-
-CREDENTIAL = "credential"
-PERSONAL = "personal"
+from . import gliner_detector, trained_detector
+from .gliner_detector import CREDENTIAL, PERSONAL
 
 PARAMS = {"min_len": 10, "min_classes": 3, "entropy": 4.0, "window": 2, "label_value": True}
 
@@ -259,4 +260,5 @@ def d5c_trained(text):
             if trained_detector.probability(_model, shape, context) >= _model["threshold"]}
 
 
-DETECTORS = {"d3-cooccurrence-v1": d3_cooccurrence, "d3-filtered-v1": d3_filtered, "d5c-trained-v1": d5c_trained}
+DETECTORS = {"d3-cooccurrence-v1": d3_cooccurrence, "d3-filtered-v1": d3_filtered, "d5c-trained-v1": d5c_trained,
+             "gliner-q8w-v1": gliner_detector.detect}

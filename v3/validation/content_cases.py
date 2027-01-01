@@ -8,22 +8,28 @@ published test values.
 """
 
 import csv
+import hashlib
+import http.server
 import json
+import os
 import sys
 import tempfile
+import threading
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from habbitsentry import config, contents  # noqa: E402
+from habbitsentry import config, contents, gliner_detector  # noqa: E402
 from habbitsentry.core import CONTENT_RULES, Scanner, build_export  # noqa: E402
 from habbitsentry.detectors import CREDENTIAL, DETECTORS, PARAMS, PERSONAL, d3_cooccurrence  # noqa: E402
 
 EXP1 = ROOT.parent / "thesis" / "exp1"
 CRED, PERS = {CREDENTIAL}, {PERSONAL}
 SECRET = "Gk7#pQz2!mWx"
+QUICK = config.CONTENT_DETECTOR
 CARD = "4111 1111 1111 1111"
 
 # (text, kinds that the rules "d3-filtered-v1" should find)
@@ -166,7 +172,7 @@ def _check_scan(errors):
         home = Path(tmp)
         _seed(home)
         off = Scanner(home_override=home).scan()
-        scanner = Scanner(home_override=home, check_contents=True)
+        scanner = Scanner(home_override=home, check_contents=QUICK)
         on = scanner.scan()
 
     if scanner.diagnostics.get("extract_content_indicators_error"):
@@ -233,10 +239,88 @@ def _check_level(errors):
 
     note = "Gmail: %s\n" % SECRET
     by_name = level("passwords.txt", note, False)
-    if level("notes.txt", note, True) != by_name or level("passwords.txt", note, True) != by_name:
+    if level("notes.txt", note, QUICK) != by_name or level("passwords.txt", note, QUICK) != by_name:
         errors.append("a file found by its contents and one found by its name give different levels")
-    if level("notes.txt", "milk\n", True) != level("notes.txt", note, False):
+    if level("notes.txt", "milk\n", QUICK) != level("notes.txt", note, False):
         errors.append("a clean content check changes the level")
+
+
+# The two examples of the thesis supervisor first: a login without any keyword, and a text about passwords.
+THOROUGH_CASES = [
+    ("karambola.serveriai.lt\nsimona_web\nkskgs98d7&^%asfdlsdkjf\n", {CREDENTIAL}),
+    ("How to log in to mano.vilniustech.lt\n\nOpen the page and enter your university user name and password. Do not use "
+     "weak passwords: a password should have at least 12 characters. Never share your password.\n", set()),
+    ("Kaip prisijungti prie mano.vilniustech.lt\n\nĮveskite naudotojo vardą ir slaptažodį. Nenaudokite silpnų "
+     "slaptažodžių ir niekam nesakykite savo slaptažodžio.\n", set()),
+    ("Banko prisijungimas\nvartotojas: jonas.k\nslaptažodis: Ruduo-2026-Kaunas\n", {CREDENTIAL}),
+    ("Доступ к почте\nлогин: ivan.p\nпароль: Zima2026!kot\n", {CREDENTIAL}),
+    ("The new password is garden, please change it after the first login.\n", {CREDENTIAL}),
+    ("Shopping: milk, bread, 2 kg of apples\n", set()),
+]
+# (text, passage, kind, whether the passage counts as a value)
+VALUE_CASES = [
+    ("password: garden", "garden", CREDENTIAL, True), ("your password is garden", "garden", CREDENTIAL, True),
+    ("a garden password", "garden", CREDENTIAL, False), ("Change your password", "password", CREDENTIAL, False),
+    ("login: password", "password", CREDENTIAL, False), ("Naujas slaptažodis", "slaptažodis", CREDENTIAL, False),
+    ("x qW7rTz x", "qW7rTz", CREDENTIAL, True), ("at least 12 characters", "12", CREDENTIAL, False),
+    ("passport number", "passport number", PERSONAL, False), ("code 39001010077", "39001010077", PERSONAL, True),
+]
+
+
+def _check_thorough(errors):
+    for text, passage, kind, expected in VALUE_CASES:
+        if gliner_detector._is_value(text, text.index(passage), passage, kind) != expected:
+            errors.append("thorough check, %r in %r: expected %s" % (passage, text, expected))
+    if not (gliner_detector.available() and gliner_detector.downloaded()):
+        return "model not on this computer"
+    for text, expected in THOROUGH_CASES:
+        got = gliner_detector.detect(text)
+        if got != expected:
+            errors.append("thorough check, %r: expected %s, got %s" % (text, sorted(expected), sorted(got)))
+    gliner_detector.unload()
+    return "%d texts" % len(THOROUGH_CASES)
+
+
+def _check_download(errors):
+    """A damaged file is refused, an interrupted download continues, and both end with the right files."""
+    good = b"model" * 1000
+    asked = []
+
+    class Site(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            asked.append(self.headers.get("Range"))
+            data = b"x" * len(good) if self.path == "/damaged/m.bin" else good
+            start = int(asked[-1][6:-1]) if asked[-1] else 0
+            self.send_response(206 if start else 200)
+            self.end_headers()
+            self.wfile.write(data[start:])
+
+        def log_message(self, *args):
+            pass
+
+    server = http.server.HTTPServer(("127.0.0.1", 0), Site)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = "http://127.0.0.1:%d/" % server.server_port
+    g = gliner_detector
+    with tempfile.TemporaryDirectory() as tmp, \
+            mock.patch.object(g, "FILES", {"m.bin": (len(good), hashlib.sha256(good).hexdigest())}), \
+            mock.patch.object(g, "model_dir", lambda: Path(tmp) / "model"), \
+            mock.patch.dict(os.environ, {"no_proxy": "127.0.0.1"}):
+        try:
+            g.download(source=url + "damaged/")
+            errors.append("a damaged model file is accepted")
+        except OSError:
+            pass
+        if g.downloaded():
+            errors.append("a damaged model file is kept")
+        (Path(tmp) / "model" / "m.bin.part").write_bytes(good[:700])
+        g.download(source=url)
+        if asked[-1] != "bytes=700-" or not g.downloaded() or (Path(tmp) / "model" / "m.bin").read_bytes() != good:
+            errors.append("an interrupted download does not continue")
+        if not g.delete() or g.downloaded():
+            errors.append("the model is not deleted")
+    server.shutdown()
+    server.server_close()
 
 
 def run(verbose=True):
@@ -246,17 +330,19 @@ def run(verbose=True):
             got = DETECTORS[detector](text)
             if got != expected:
                 errors.append("%s, %r: expected %s, got %s" % (detector, text, sorted(expected), sorted(got)))
-    if config.CONTENT_DETECTOR not in DETECTORS:
-        errors.append("config.CONTENT_DETECTOR names no detector")
+    if {config.CONTENT_DETECTOR, config.THOROUGH_DETECTOR} - set(DETECTORS):
+        errors.append("config.py names an unknown detector")
     _check_model_copy(errors)
     if contents.file_format(".env") != ".env" or contents.file_format("scan.pdf") is not None:
         errors.append("file formats are not recognised")
     experiment = _check_experiment_detector(errors)
     _check_scan(errors)
     _check_level(errors)
+    _check_download(errors)
+    thorough = _check_thorough(errors)
     if verbose:
-        print("Content-check cases: %s (%d texts; D3: %s)"
-              % ("all passed" if not errors else "%d FAILED" % len(errors), len(TEXT_CASES) + len(MODEL_CASES), experiment))
+        print("Content-check cases: %s (%d texts; D3: %s; thorough check: %s)"
+              % ("all passed" if not errors else "%d FAILED" % len(errors), len(TEXT_CASES) + len(MODEL_CASES), experiment, thorough))
         for e in errors:
             print("  WRONG", e)
     return errors

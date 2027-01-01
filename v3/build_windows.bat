@@ -1,8 +1,8 @@
 @echo off
 REM Build HabbitSentry for Windows. Run from this folder in a normal Command Prompt.
-REM Requires Python 3.10+ from python.org (tick "tcl/tk" during install; it is on by default).
+REM Requires Python 3.12+ from python.org (tick "tcl/tk" during install; it is on by default).
 
-py -3 -m pip install --upgrade pyinstaller || goto :error
+py -3 -m pip install -r requirements-build.txt || goto :error
 
 echo.
 echo === Running validation scenarios ===
