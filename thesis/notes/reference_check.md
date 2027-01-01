@@ -66,3 +66,8 @@ Security, 2018, Stethoscope; KnowBe4; Microsoft, 2026; 1Password, 2026), each op
 tool, and Yang et al. (2025), the Qwen3 technical report (arXiv 2505.09388), for detector D4. The ZenGuide
 cell of Table 1 was reworded to what the Proofpoint page says. Pages without a date are cited as "n.d.".
 The Bibliography now has 63 entries (`tools/check_citations.py`: 63 of 63 cited).
+
+Later on 2027-01-01, two entries for the trained detector and the real e-mails: Ke et al. (2017), LightGBM, checked
+against the NeurIPS proceedings metadata (authors, title, pages 3146–3154), and Klimt and Yang (2004), the Enron corpus,
+checked against the SpringerLink page (book, editors, volume, DOI) and mlanthology.org (pages 217–226). Bibliography: 65
+entries, 65 of 65 cited.

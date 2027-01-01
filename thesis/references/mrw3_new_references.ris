@@ -153,6 +153,38 @@ PB  - USENIX Association
 UR  - https://www.usenix.org/conference/soups2016/technical-sessions/presentation/forget
 ER  - 
 
+TY  - CPAPER
+ID  - Ke2017
+AU  - Ke, G.
+AU  - Meng, Q.
+AU  - Finley, T.
+AU  - Wang, T.
+AU  - Chen, W.
+AU  - Ma, W.
+AU  - Ye, Q.
+AU  - Liu, T.-Y.
+PY  - 2017
+TI  - LightGBM: A highly efficient gradient boosting decision tree
+T2  - Advances in Neural Information Processing Systems 30 (NIPS 2017)
+SP  - 3146
+EP  - 3154
+UR  - https://proceedings.neurips.cc/paper/2017/file/6449f44a102fde848669bdd9eb6b76fa-Paper.pdf
+ER  - 
+
+TY  - CPAPER
+ID  - Klimt2004
+AU  - Klimt, B.
+AU  - Yang, Y.
+PY  - 2004
+TI  - The Enron corpus: A new dataset for email classification research
+T2  - Machine Learning: ECML 2004
+SP  - 217
+EP  - 226
+PB  - Springer
+DO  - 10.1007/978-3-540-30115-8_22
+UR  - https://doi.org/10.1007/978-3-540-30115-8_22
+ER  - 
+
 TY  - JOUR
 ID  - Koo2016
 AU  - Koo, T. K.

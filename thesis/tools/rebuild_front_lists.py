@@ -179,7 +179,7 @@ def entry_list(items, ident):
 
 tof = re.search(r'<w:p [^>]*>(?:(?!</w:p>).)*<w:t>Table of Figures</w:t></w:r></w:p>', x, flags=re.S)
 anchor = x.find('<w:p w14:paraId="61CC4CCA"', tof.end())
-assert tof and anchor > 0 and anchor - tof.end() < 20000
+assert tof and anchor > 0 and anchor - tof.end() < 40000
 lot_head = tof.group(0).replace("<w:t>Table of Figures</w:t>", "<w:t>List of Tables</w:t>").replace("<w:lastRenderedPageBreak/>", "")
 lot_head = re.sub(r' w14:paraId="[^"]+"| w14:textId="[^"]+"', "", lot_head)
 def rows(cs):

@@ -2,7 +2,7 @@
 """T24: export the MRW3 references for import into Mendeley Reference Manager.
 
 Writes, next to this script:
-  mrw3_new_references.ris / .bib      the 34 references added in MRW3 (26 checked in T15, 8 on 2027-01-01)
+  mrw3_new_references.ris / .bib      the 36 references added in MRW3 (26 checked in T15, 10 on 2027-01-01)
   mrw2_corrected_references.ris / .bib the 9 MRW2 references whose details were corrected in T16b
   citation_map.md                     where each of them is cited in the working copy, and whether the
                                       citation is plain text or a Mendeley Cite content control
@@ -85,6 +85,16 @@ NEW = [
          publisher="USENIX Association",
          url="https://www.usenix.org/conference/soups2016/technical-sessions/presentation/forget",
          cite=[r"Forget et al\.(?:,| \()\s?2016"]),
+    dict(key="Ke2017", kind="paper",
+         authors=["Ke, G.", "Meng, Q.", "Finley, T.", "Wang, T.", "Chen, W.", "Ma, W.", "Ye, Q.", "Liu, T.-Y."], year="2017",
+         title="LightGBM: A highly efficient gradient boosting decision tree",
+         container="Advances in Neural Information Processing Systems 30 (NIPS 2017)", pages="3146-3154",
+         url="https://proceedings.neurips.cc/paper/2017/file/6449f44a102fde848669bdd9eb6b76fa-Paper.pdf",
+         cite=[r"Ke et al\.(?:,| \()\s?2017"]),
+    dict(key="Klimt2004", kind="paper", authors=["Klimt, B.", "Yang, Y."], year="2004",
+         title="The Enron corpus: A new dataset for email classification research",
+         container="Machine Learning: ECML 2004", pages="217-226", publisher="Springer",
+         doi="10.1007/978-3-540-30115-8_22", cite=[r"Klimt (?:&|and) Yang(?:,| \()\s?2004"]),
     dict(key="Koo2016", kind="article", authors=["Koo, T. K.", "Li, M. Y."], year="2016",
          title="A guideline of selecting and reporting intraclass correlation coefficients for reliability research",
          container="Journal of Chiropractic Medicine", volume="15", issue="2", pages="155-163",
