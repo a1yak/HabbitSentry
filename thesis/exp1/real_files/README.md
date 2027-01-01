@@ -1,5 +1,7 @@
 # Test on your own files
 
+Optional: no result of the experiment depends on this test.
+
 This program shows how well the detectors of Experiment 1 work on real files. You label up to 100 of
 your files; the program compares your answers with the detectors.
 

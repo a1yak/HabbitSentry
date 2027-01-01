@@ -27,9 +27,9 @@ Protocol, fixed before any detector was run on the e-mails:
 D0 is not used, because e-mails have no file names.
 
 Second sample, added after the 300 labels and before any detector result was looked at: only 2 of the 300
-messages held a secret, too few to measure how many secrets a detector finds. So 150 more messages are drawn
+messages held a secret, too few to measure how many secrets a detector finds. So up to 150 more messages are drawn
 from those outside the 20,000 that match a search for secrets (SEARCH below): 90 that look like a password or
-login with a value, 60 that hold a number shaped like a social security or payment card number. Messages about
+login with a value, 60 (or all, if fewer) that hold a number shaped like a social security or payment card number. Messages about
 telephone conferences are left out, and of messages that differ only in digits one is kept. They are labelled
 in the same way (step "second", sheets second_*.txt, labels second_labels.csv). They give recall only: the
 search needs a keyword or a number shape, so secrets without either are missing, which favours the rules.
@@ -39,6 +39,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import multiprocessing
 import os
 import random
@@ -129,7 +130,8 @@ def second(work):
                 hits.append((i, t))
         found[kind] = len(hits)
         taken = {x["i"] for x in drawn}
-        drawn += [dict(i=i, text=t, kind=kind) for i, t in r.sample([h for h in hits if h[0] not in taken], size)]
+        hits = [h for h in hits if h[0] not in taken]
+        drawn += [dict(i=i, text=t, kind=kind) for i, t in r.sample(hits, min(size, len(hits)))]
     r.shuffle(drawn)
     for n, x in enumerate(drawn):
         x["n"] = n + 1
@@ -156,6 +158,64 @@ def models(work, name="sample", suffix=""):
 
 def models2(work):
     models(work, "second", "_second")
+
+
+def wilson(k, n, z=1.96):
+    p, m = k / n, 1 + z * z / n
+    h = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5
+    return (p + z * z / (2 * n) - h) / m, (p + z * z / (2 * n) + h) / m
+
+
+def second_result(work):
+    data = json.load(open(os.path.join(work, "second.json"), encoding="utf-8"))
+    lab = {int(x["n"]): x["label"] for x in csv.DictReader(open(os.path.join(work, "second_labels.csv"), encoding="utf-8"))}
+    assert set(lab) == {x["n"] for x in data["sample"]} and set(lab.values()) <= {"credential", "personal", "meeting", "no"}
+    dets = list(FAST)
+    for d in ("D2b", "D4"):
+        p = os.path.join(work, "%s_second.json" % d)
+        if os.path.exists(p):
+            extra = json.load(open(p))
+            dets.append(d)
+            for x in data["sample"]:
+                x["flags"][d] = extra[str(x["n"])]
+    use = [x for x in data["sample"] if lab[x["n"]] != "meeting"]
+    sets = {"secret": [x for x in use if lab[x["n"]] != "no"]}
+    for k in ("credential", "personal", "no"):
+        sets[k] = [x for x in use if lab[x["n"]] == k]
+    res = {"found_by_search": data["found"], "drawn": len(data["sample"]), "size": {k: len(v) for k, v in sets.items()},
+           "flagged": {d: {k: sum(x["flags"][d] for x in v) for k, v in sets.items()} for d in dets}}
+    res["mcnemar_on_secrets"] = {}
+    for a, b in (("D5b", "D3"), ("D5b", "D3f"), ("D5b", "D5"), ("D5b", "D2b"), ("D5b", "D4"), ("D4", "D3f")):
+        if a in dets and b in dets:
+            x = sum(e["flags"][a] > e["flags"][b] for e in sets["secret"])
+            y = sum(e["flags"][a] < e["flags"][b] for e in sets["secret"])
+            p = min(1.0, 2 * sum(math.comb(x + y, i) for i in range(min(x, y) + 1)) / 2 ** (x + y))
+            res["mcnemar_on_secrets"]["%s vs %s" % (a, b)] = {"only_first": x, "only_second": y, "p": round(p, 5)}
+    n = res["size"]
+    md = ["## Second sample: real secrets found", "", "%d e-mails found by the search outside the first sample (%s), %d drawn and labelled." % (
+        sum(data["found"].values()), ", ".join("%s %d" % kv for kv in data["found"].items()), res["drawn"]), "",
+        "| Detector | All secrets found (of %d) | 95%% interval | Credentials (of %d) | Personal numbers (of %d) | Harmless flagged (of %d) |" % (
+            n["secret"], n["credential"], n["personal"], n["no"]), "|---|---|---|---|---|---|"]
+    for d in dets:
+        f = res["flagged"][d]
+        md.append("| %s | %d (%.2f) | [%.2f, %.2f] | %d | %d | %d |" % ((d, f["secret"], f["secret"] / n["secret"]) + wilson(f["secret"], n["secret"]) + (f["credential"], f["personal"], f["no"])))
+    md += ["", "Exact McNemar tests on the secrets: " + "; ".join("%s %d:%d, p = %.4f" % (k, v["only_first"], v["only_second"], v["p"]) for k, v in res["mcnemar_on_secrets"].items()) + ".", ""]
+    return res, md
+
+
+def threshold_curve(work, data, lab):
+    import trained_detector
+    model = trained_detector.load(os.path.join(HERE, "..", "d5b_model.json"))
+    size = {}
+    for x in data["sample"]:
+        size[x["group"]] = size.get(x["group"], 0) + 1
+    harmless = [(trained_detector.score(x["text"], model)[0], data["groups"][x["group"]] / size[x["group"]]) for x in data["sample"] if lab[x["n"]] == "no"]
+    second = json.load(open(os.path.join(work, "second.json"), encoding="utf-8"))["sample"]
+    lab2 = {int(x["n"]): x["label"] for x in csv.DictReader(open(os.path.join(work, "second_labels.csv"), encoding="utf-8"))}
+    secrets = [trained_detector.score(x["text"], model)[0] for x in second if lab2[x["n"]] in ("credential", "personal")]
+    total = sum(w for _, w in harmless)
+    return [{"threshold": th, "harmless_flagged": round(sum(w for s, w in harmless if s >= th) / total, 4),
+             "secrets_found": round(sum(s >= th for s in secrets) / len(secrets), 4)} for th in (0.05, 0.1, 0.16, 0.2, 0.3, 0.4, 0.5)]
 
 
 def evaluate(work):
@@ -197,11 +257,20 @@ def evaluate(work):
                 "%.2f [%.2f, %.2f]" % ((x[k],) + x["ci"][i]) for i, k in enumerate(("precision", "recall", "F1")))
                 + " | %.3f [%.3f, %.3f]" % ((x["false_alarms"],) + x["ci"][3])))
         md.append("")
+    res["second"], extra = second_result(work)
+    md += extra
+    curve = threshold_curve(work, data, lab)
+    res["second"]["d5b_thresholds"] = curve
+    md += ["## D5b at other thresholds", "", "Read off the test data, so this describes the trade-off and does not choose a threshold. D3f for comparison: "
+           "harmless flagged %.3f, secrets found %.2f." % (core.summary(res["main"], 200)["D3f"]["false_alarms"],
+                                                          res["second"]["flagged"]["D3f"]["secret"] / res["second"]["size"]["secret"]), "",
+           "| Threshold | Harmless e-mails flagged (first sample, weighted) | Secrets found (second sample) |", "|---|---|---|"]
+    md += ["| %.2f%s | %.3f | %.2f |" % (c["threshold"], " (used)" if c["threshold"] == 0.16 else "", c["harmless_flagged"], c["secrets_found"]) for c in curve] + [""]
     counts = {}
     for x in data["sample"]:
         counts.setdefault(x["group"], {}).setdefault(lab[x["n"]], 0)
         counts[x["group"]][lab[x["n"]]] += 1
-    md += ["## Labels per sampling group", "", "| Group | e-mails | labelled | credential | personal | meeting | no |", "|---|---|---|---|---|---|---|"]
+    md += ["## First sample: labels per sampling group", "", "| Group | e-mails | labelled | credential | personal | meeting | no |", "|---|---|---|---|---|---|---|"]
     for g, n in data["groups"].items():
         c = counts.get(g, {})
         md.append("| %s | %d | %d | %s |" % (g, n, sum(c.values()), " | ".join(str(c.get(k, 0)) for k in ("credential", "personal", "meeting", "no"))))

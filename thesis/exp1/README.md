@@ -6,7 +6,7 @@ standard library; the generator also imports the HabbitSentry v3 keyword lists f
 repository.
 
 Added 2027-01-01 after the report's Section 4.1 was written: the trained detector D5/D5b, the corpus of unseen
-file kinds, a test on public documents and a program for testing on real files (see "D5: trained detector").
+file kinds, and tests on public documents and on real e-mails (see "D5: trained detector" and "Real e-mails").
 
 Status: the corpus generator, the pilot corpus, the development set, the 20% label check, the detectors
 D0, D1, D2a (Presidio), D2b (GLiNER), D3 and D4 (local language model), and the evaluation with the
@@ -295,10 +295,13 @@ tree models. Without the public documents the share of flagged public documents 
 
 How to read this:
 
-- The results are for synthetic files. D5b beats the other detectors on the unseen kinds, but with 150 files the
-  paired tests against D3 and D3f are not significant (McNemar p = 0.19 for both).
-- All detectors except D1 lose on the new kinds. D3 falls from 0.87 to 0.72: its rules were written while looking at
-  files of the old kinds.
+- The results are for synthetic files; for real text see "Real e-mails" below, where the rules and the
+  trained model do much worse.
+- On the unseen kinds the language model D4 is best (0.89: recall 1.00, precision 0.80) and D5b second (0.84). D4 needs
+  about 2 s per file, D5b about 0.5 ms. With 150 files D5b does not differ significantly from D4 (McNemar p = 0.39) nor
+  from D3 and D3f (p = 0.19 for both); D4 beats D3 (p = 0.040).
+- D0, D2a, D2b, D3, D3f, D5 and D5b lose on the new kinds, D1 and D4 do not. D3 falls from 0.87 to 0.72: its rules were
+  written while looking at files of the old kinds.
 - D5 flags every letter with a phone number, because no harmless training kind had one. More kinds of files help more than
   more files of the same kinds: D5b has the same settings as D5 and only more kinds and more public documents.
 - **Order of events.** D5 was fixed before it met `corpus/unseen`. D5b was made after these results were known and
@@ -323,10 +326,61 @@ have seen these kinds. `train_d5.py` writes those decisions from the fold models
 Using the detector needs only the standard library: `trained_detector.detect(text, trained_detector.load(path))`. A model
 file has 18 KB; a small file takes about 0.5 ms.
 
-### Real files
+### Real e-mails
 
-`real_files/` holds a program for Windows with which a person labels up to 100 of their own files; only counts are
-saved. See its README.
+The main test on text that real people wrote. Data: the public Enron corpus (`corbt/enron-emails` on Hugging Face),
+517,401 work e-mails of about 150 employees from 1999-2002, released by a US authority and prepared for research. There
+is no formal licence; its publishers ask users to respect the privacy of the people in it. No e-mail, no secret and no
+list of labelled e-mails is stored here, only counts (`outputs/emails/`) and the script (`real_emails/emails.py`).
+
+Two samples, both labelled by Claude (an AI assistant) before it looked at any decision of a detector on them:
+
+1. **300 of 20,000 random e-mails**, to measure false alarms. Only 2 held a secret, so this sample cannot tell how many
+   secrets a detector finds. Another 19 held the access code of a telephone conference; they are left out here and counted
+   as sensitive in a second table of `summary.md`.
+2. **121 e-mails found by a search** for a password or login with a value, or for a number shaped like a social security or
+   card number, to measure how many secrets are found. 85 held one. This sample was added when the first turned out to
+   hold too few secrets, and its plan was fixed before any result was seen.
+
+| | D1 | D3 | D3f | D5 | D5b |
+|---|---|---|---|---|---|
+| Harmless e-mails flagged (sample 1, estimate for 20,000) | 21.1% | 16.3% | 1.9% | 11.4% | 5.7% |
+| Secrets found, of 85 (sample 2) | 64 (75%) | 25 (29%) | 11 (13%) | 50 (59%) | 48 (56%) |
+| of these: passwords and keys, of 63 | 61 | 19 | 5 | 44 | 41 |
+| of these: personal numbers, of 22 | 3 | 6 | 6 | 6 | 7 |
+
+How to read this:
+
+- **The synthetic results do not carry over.** Detectors with an F1 of 0.7-0.95 on synthetic files find 13-59% of the
+  real secrets.
+- **The trained model carries over better than the rules.** D5b finds 48 of 85 secrets, the app's rules (D3f) 11
+  (McNemar p < 0.0001), D3 25 (p = 0.0002). D5b also flags more harmless e-mails than D3f, 5.7% against 1.9%. At a
+  threshold of 0.30 it would flag about as many as D3f (2.1%) and still find 41% against 13%. That threshold is read off the
+  test data, so it describes the trade-off and is not a tuned setting.
+- **Why secrets are missed.** The rules ask for a secret of 10 or more characters; most passwords of 1999-2002 have 5 to 8.
+  D5b finds 24 of 28 short passwords that mix letters with digits, symbols or capitals, but 8 of 21 that are plain words. 18
+  of the 22 personal numbers are US social security numbers, a type that is in no rule of D3 and in no training file; D5b
+  finds 3 of them.
+- Secrets are rare in ordinary mail (about 1 e-mail in 400 by this small sample), so for every detector nearly all flagged e-mails are
+  false alarms.
+- **Limits.** English work e-mails of one company, more than 20 years old; no attachments, no Lithuanian or Russian, and
+  passwords shorter than today's. Labels by one AI annotator, not checked by a person. The search needs a keyword or a number shape, which favours D1 (it
+  looks for the same words, and flags a fifth of all harmless e-mails), and secrets without either are missing. Some e-mails in the second sample are alike (nine
+  come from two standard notices with new passwords), so the intervals are somewhat too narrow.
+
+```bash
+W=/tmp/emails; export HF_HUB_DISABLE_XET=1
+.venv-train/bin/python thesis/exp1/real_emails/emails.py sample --work $W      # needs huggingface_hub
+.venv-train/bin/python thesis/exp1/real_emails/emails.py second --work $W
+.venv-models/bin/python thesis/exp1/real_emails/emails.py models --work $W     # D2b and D4, slow; the same with models2
+python3 thesis/exp1/real_emails/emails.py evaluate --work $W                   # needs labels.csv and second_labels.csv in $W
+```
+
+### Own files (optional)
+
+`real_files/` holds a program for Windows with which a person can label up to 100 of their own files; only counts are
+saved. No result depends on it. It would add what the e-mails lack: documents and tables, Lithuanian and Russian, and
+today's passwords. See its README.
 
 ## Evaluation
 
