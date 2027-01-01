@@ -1,17 +1,11 @@
-"""D2: off-the-shelf PII detection (thesis Section 2.3).
-
-Planned: Presidio (Microsoft) and a GLiNER model with their default entity types; a file is flagged
-when a credential or personal-identifier entity is found. In this environment only Presidio could be
-installed (GLiNER models and the local language model of D4 are downloaded from huggingface.co, which
-the network policy of the build environment blocks; see STATE.md, task T12). D2 is therefore
-"Presidio only" until GLiNER can be installed.
+"""D2a: off-the-shelf PII detection with Presidio (thesis Section 2.3). GLiNER (D2b) is in detectors_models.py.
 
 Presidio is used exactly with its defaults: AnalyzerEngine() with the default spaCy model
 (en_core_web_lg), the default recognizers, language "en" (the only language for which the default
 recognizers are registered) and the default score threshold. A file is flagged when Presidio finds
 at least one entity of the identifier or credential types below. Contact data, names, places,
-dates, URLs, IP/MAC addresses and UUIDs do not count, because Table 2 of the thesis does not treat
-them as sensitive on their own. The set was fixed before D2 was run on any corpus.
+dates, URLs, IP/MAC addresses and UUIDs do not count, because Section 2.3 of the thesis does not treat
+them as sensitive on their own. The set was fixed before D2a was run on any corpus.
 
 Needs the packages in requirements-d2.txt (run with a Python that has them installed).
 """

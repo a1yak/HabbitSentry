@@ -10,7 +10,7 @@ outputs/<corpus name>/results/:
                           F1 per language (EN, LT, RU) with CI, median and mean seconds per file
   table10_per_class.csv   per detector and class: files, flagged, recall (C1-C3) or false-positive
                           rate (C4-C6) with 95% bootstrap CI
-  table11_paired.csv      paired comparisons: H1a (D3 vs D1, recall on C2), H1b (D3 vs D1 and D3 vs D2,
+  table11_paired.csv      paired comparisons: H1a (D3 vs D1, recall on C2), H1b (D3 vs D1, D2a and D2b,
                           false-positive rate on C4-C5), H1c (D4 vs D3, F1) and every other pair of
                           detectors on F1 over all files; files where the two detectors are correct or
                           wrong differently (b, c), exact two-sided McNemar p-value, difference with
@@ -186,7 +186,8 @@ def main():
     c45 = [i for i in all_idx if cls[i] in ("C4", "C5")]
     t11 = [paired("H1a", "D3", "D1", c2, "recall"),
            paired("H1b", "D3", "D1", c45, "false-positive rate"),
-           paired("H1b", "D3", "D2", c45, "false-positive rate"),
+           paired("H1b", "D3", "D2a", c45, "false-positive rate"),
+           paired("H1b", "D3", "D2b", c45, "false-positive rate"),
            paired("H1c", "D4", "D3", all_idx, "F1")]
     for i, d1 in enumerate(dets):
         for d2 in dets[i + 1:]:

@@ -277,10 +277,16 @@ def d3_cooccurrence(path, name, text, params=None):
 DETECTORS["D3"] = ("candidates and co-occurrence", d3_cooccurrence, True)
 
 
-# D2 needs Presidio (requirements-d2.txt); it is registered only when Presidio can be imported.
+# D2a needs Presidio (requirements-d2.txt); it is registered only when Presidio can be imported.
 try:
     import detectors_d2  # noqa: E402
 
-    DETECTORS["D2"] = ("off-the-shelf PII detection (Presidio only)", detectors_d2.d2_presidio, True)
+    DETECTORS["D2a"] = ("off-the-shelf PII detection (Presidio)", detectors_d2.d2_presidio, True)
 except ImportError:
     pass
+
+# D2b (GLiNER) and D4 (local language model) import their libraries on first use (requirements-models.txt).
+import detectors_models  # noqa: E402
+
+DETECTORS["D2b"] = ("off-the-shelf PII detection (GLiNER)", detectors_models.d2b_gliner, True)
+DETECTORS["D4"] = ("local language model", detectors_models.d4_llm, True)

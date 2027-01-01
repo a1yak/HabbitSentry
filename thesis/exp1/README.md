@@ -5,17 +5,16 @@ thesis (`thesis/MRW3_AntonAliaksandrau.docx`). Everything runs locally with Pyth
 standard library; the generator also imports the HabbitSentry v3 keyword lists from `v3/` in this
 repository.
 
-Status: the corpus generator (T08), the pilot corpus, the development set and the 20% label-check
-sample (T09), detectors D0, D1 (T10), D3 (T11) and D2 with Presidio only (T12a), and the evaluation
-script with the pilot results (T13) are ready. GLiNER and the local language model D4 are blocked
-(T12b, see below).
+Status: the corpus generator, the pilot corpus, the development set, the 20% label check, the detectors
+D0, D1, D2a (Presidio), D2b (GLiNER), D3 and D4 (local language model), and the evaluation with the
+pilot results are ready. Presidio was called D2 until 2027-01-01.
 
 ## Data
 
 | Folder | Seed | Files | Use |
 |---|---|---|---|
 | `corpus/pilot/` | 20261216 | 150 (50 per language; Table 2 counts) | evaluation only |
-| `corpus/dev/` | 20261217 | 60 (`--scale 0.4`: 20 per language) | D3 thresholds and the D4 prompt; never used for reported results |
+| `corpus/dev/` | 20261217 | 60 (`--scale 0.4`: 20 per language) | D3 thresholds, the D2b model and the D4 prompt; never used for reported results |
 | `corpus/pilot/label_check/` | 20261218 | 30 (stratified 20% of the pilot) | manual label check by Anton (task H04) |
 
 To rebuild them exactly (the files are byte-identical for the same seed):
@@ -33,6 +32,11 @@ language: C1 2, C2 2, C3 1, C4 2, C5 1, C6 2, by largest remainder). `label_chec
 each sampled file with its class, label and marked values; `label_check/sample.csv` has empty
 columns `reviewer_label`, `class_ok`, `values_ok` and `comment` for the reviewer. The share of files
 where the reviewer disagrees with the generator is reported in Section 4.1 of the thesis.
+
+Result (2027-01-01): Anton read the sample and agreed with the labels (0 of 30 disagreements). The answer
+was given for the sample as a whole, so the reviewer columns of `sample.csv` were filled from it; the
+one item asked about was file 059, judged label 1 as assigned. The assigned labels were visible, so the
+check confirms them but is not an independent annotation.
 
 ## Corpus generator
 
@@ -134,9 +138,10 @@ The same seed always produces byte-identical files (the .docx writer uses fixed 
 |---|---|---|---|
 | D0 | File-name rules of HabbitSentry v3: flagged when v3 `classify_filename()` marks the name as a sensitive document or a plaintext credential file | no | `detectors.d0_filename` |
 | D1 | The same v3 keyword lists (sensitive and credential) applied to the text, tokenized line by line with the v3 tokenizer | yes | `detectors.d1_content_keywords` |
-| D2 | Off-the-shelf PII detection: Presidio with all defaults; flagged when an identifier or credential entity is found (GLiNER planned, not installable here) | yes | `detectors_d2.d2_presidio` |
+| D2a | Off-the-shelf PII detection: Presidio with all defaults; flagged when an identifier or credential entity is found | yes | `detectors_d2.d2_presidio` |
+| D2b | Off-the-shelf PII detection: GLiNER with a fixed list of eleven credential and identifier types | yes | `detectors_models.d2b_gliner` |
 | D3 | Candidates and co-occurrence (no keyword lists): flagged by any of R1–R4 below | yes | `detectors.d3_cooccurrence` |
-| D4 | Local language-model classifier | — | not run: blocked (T12b) |
+| D4 | Local language-model classifier (Qwen3-4B, 4-bit, CPU) | yes | `detectors_models.d4_llm` |
 
 D0 and D1 call the v3 code in `v3/habbitsentry/core.py` directly, so they use its keyword lists and
 matching rules unchanged; nothing is tuned on the pilot. Text extraction (`detectors.extract_text`)
@@ -195,33 +200,61 @@ developed while looking at development-set files from the same generator (never 
 D3 may therefore fit the templates better than it would fit real files; the thesis states this
 when D3's results are discussed.
 
-### D2: Presidio (and why GLiNER and D4 are missing)
+### D2a: Presidio
 
-D2 runs Presidio Analyzer with its defaults: `AnalyzerEngine()`, the default spaCy model
+D2a runs Presidio Analyzer with its defaults: `AnalyzerEngine()`, the default spaCy model
 `en_core_web_lg`, the default recognizers, language `en` (the default recognizers are registered
 for English only, so Lithuanian and Russian files are analysed with the English configuration) and
 the default score threshold. A file is flagged when Presidio returns at least one entity of the
 types `CREDIT_CARD`, `CRYPTO`, `IBAN_CODE`, `MEDICAL_LICENSE`, `UK_NHS`, `US_BANK_NUMBER`,
 `US_DRIVER_LICENSE`, `US_ITIN`, `US_PASSPORT` or `US_SSN`; names, places, dates, contact data, URLs,
-IP/MAC addresses and UUIDs do not count. This set was fixed before D2 was run on any corpus. Presidio
-has no password or API-key recognizer, so D2 is expected to find mainly class C3.
+IP/MAC addresses and UUIDs do not count. This set was fixed before D2a was run on any corpus. Presidio
+has no password or API-key recognizer, so D2a is expected to find mainly class C3.
 
 ```bash
 python3 -m venv .venv-d2 && .venv-d2/bin/pip install presidio_analyzer==2.2.366
 .venv-d2/bin/python -m spacy download en_core_web_lg
-.venv-d2/bin/python thesis/exp1/run_detectors.py --corpus thesis/exp1/corpus/pilot --detectors D2
+.venv-d2/bin/python thesis/exp1/run_detectors.py --corpus thesis/exp1/corpus/pilot --detectors D2a
 ```
 
 (`requirements-d2.txt` lists the versions used.) During the run Presidio's `tldextract` dependency
 tried to download the public-suffix list from publicsuffix.org, which the build environment blocks;
-it fell back to its bundled copy. This only affects the e-mail and URL recognizers, which D2 does
-not count.
+it fell back to its bundled copy. This only affects the e-mail and URL recognizers, which D2a
+does not count.
 
-GLiNER and D4 could not be installed in the build environment on 2026-12-16: both need model files
-from huggingface.co, and the environment's network policy refuses that host (HTTP 403 from the
-proxy); the CPU build of PyTorch from download.pytorch.org is refused as well. Following the thesis
-(Section 2.3), no results are reported for them and this is stated as a limitation, unless the
-host is allowed and they are run in a later task (T12b).
+### D2b: GLiNER and D4: local language model
+
+Both run on the processor only; no file content leaves the computer. Their code, model revisions and
+checksums are in `detectors_models.py`, the package versions in `requirements-models.txt`.
+
+- **D2b** runs the GLiNER model `urchade/gliner_multi_pii-v1` with a fixed list of eleven credential and
+  identifier types at the library's default threshold (0.5). A file is flagged when at least one such
+  entity is found. Person names and contact details are not in the list, following the definition of
+  "sensitive" in Section 2.3.
+- **D4** runs `Qwen3-4B` in the 4-bit file `Qwen3-4B-Q4_K_M.gguf` through llama.cpp. It reads the whole
+  file and answers "sensitive" or "safe" with a fixed prompt.
+
+The GLiNER model (one of two) and the D4 prompt (one of two) were chosen on the development set only:
+
+| Detector | Candidate | F1 on the development set |
+|---|---|---|
+| D2b | `gliner_multi_pii-v1` (chosen) / `gliner_multi-v2.1` | 0.74 / 0.50 |
+| D4 | short prompt (chosen) / detailed prompt | 0.88 / 0.87 |
+
+```bash
+python3 -m venv .venv-models && .venv-models/bin/pip install -r thesis/exp1/requirements-models.txt
+# download Qwen/Qwen3-4B-GGUF file Qwen3-4B-Q4_K_M.gguf from huggingface.co first
+export EXP1_LLM_PATH=/path/to/Qwen3-4B-Q4_K_M.gguf
+.venv-models/bin/python thesis/exp1/select_models.py gliner
+.venv-models/bin/python thesis/exp1/select_models.py llm
+.venv-models/bin/python thesis/exp1/run_detectors.py --corpus thesis/exp1/corpus/pilot --detectors D2b,D4
+```
+
+`outputs/dev/model_selection.csv` holds the development-set results and `models_params.json` the choice.
+If huggingface.co's Xet storage host is blocked, set `HF_HUB_DISABLE_XET=1`.
+
+Limits: one small language model and one prompt were tested, and the published language list of the GLiNER
+model does not include Lithuanian and Russian.
 
 ## Evaluation
 
@@ -232,8 +265,8 @@ python3 thesis/exp1/evaluate.py --corpus thesis/exp1/corpus/pilot
 reads the manifest and every `outputs/pilot/D*.csv` and writes `outputs/pilot/results/`:
 `table9_overall.csv` (TP/FP/FN/TN, precision, recall, F1 with 95% CI, F1 per language with CI,
 median and mean seconds per file), `table10_per_class.csv` (recall on C1–C3 and false-positive rate
-on C4–C6 with CI), `table11_paired.csv` (H1a: D3 vs D1 recall on C2; H1b: D3 vs D1 and D3 vs D2
-false-positive rate on C4–C5; H1c: D4 vs D3 F1, empty while D4 is not run; and F1 of every other
+on C4–C6 with CI), `table11_paired.csv` (H1a: D3 vs D1 recall on C2; H1b: D3 vs D1, D2a and D2b
+false-positive rate on C4–C5; H1c: D4 vs D3 F1; and F1 of every other
 pair on all files) and `summary.md` (the same tables in Markdown, the source for Section 4.1).
 Confidence intervals are percentile bootstrap intervals with 10,000 resamples of files (seed
 20261219); both detectors of a pair are evaluated on the same resampled files. McNemar's test is
@@ -248,9 +281,10 @@ python3 thesis/exp1/power.py
 
 reads `outputs/pilot/results/table11_paired.csv` and writes `outputs/pilot/results/power.md`: the
 power of the exact McNemar test (alpha 0.05, 4,000 simulated corpora per size, seed 20261220) for
-the H1a and H1b comparisons at 150–900 files, using the discordant-pair proportions of the pilot
+the H1a, H1b and H1c comparisons at 150–900 files, using the discordant-pair proportions of the pilot
 and the class proportions of Table 2, and the half-width of a 95% Wilson interval for a recall of
-0.70 per class and language. The pilot gives a power of 0.45 for D3 vs D2 on C4–C5 at 150 files,
-0.85 at 300 and 0.97 at 450, so Section 4.4 plans the full corpus with 450 files (150 per
-language). H1c is not planned from the pilot, because D4 was not run. The pilot discordant counts
+0.70 per class and language. The pilot gives a power of 0.45 for D3 vs D2a on C4–C5 at 150 files,
+0.85 at 300 and 0.97 at 450, so Section 4.2 names 450 files as the size a conclusive test needs (150 per
+language). H1c has a power of only 0.36 even at 900 files, because D3 and D4 have
+almost the same F1; it is judged by its confidence interval. The pilot discordant counts
 are small (7 / 1), so this is a rough guide, not a formal sample-size calculation.

@@ -58,3 +58,11 @@ are APA-tolerable; left for T18 if Anton wants full sentence case).
 controls (`MENDELEY_CITATION_v3`, `MENDELEY_BIBLIOGRAPHY`). The 26 new entries and all edits above are
 plain text inside them. A Mendeley "Refresh" in Word would regenerate the bibliography from Mendeley's
 library and drop or revert them. See Q9 in STATE.md.
+
+## Added on 2027-01-01
+
+Eight entries: seven product pages for Table 1 (Bitwarden; Google; Harrington, 2025, Proofpoint; Help Net
+Security, 2018, Stethoscope; KnowBe4; Microsoft, 2026; 1Password, 2026), each opened through the web fetch
+tool, and Yang et al. (2025), the Qwen3 technical report (arXiv 2505.09388), for detector D4. The ZenGuide
+cell of Table 1 was reworded to what the Proofpoint page says. Pages without a date are cited as "n.d.".
+The Bibliography now has 63 entries (`tools/check_citations.py`: 63 of 63 cited).
