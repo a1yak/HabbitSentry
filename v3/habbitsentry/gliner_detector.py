@@ -48,6 +48,7 @@ THRESHOLD = 0.5
 CHUNK_WORDS = 150        # longer texts are divided at line ends
 MAX_WORDS = 384          # the model's own limits: words in one part, and words in one passage
 MAX_WIDTH = 12
+MAX_PIECES = 1024        # word pieces in one part: only data dumps have more, and the time grows with the square
 MAX_CHUNKS = 40          # of a long text only the first parts are read: about 6,000 words
 _WORD = re.compile(r"\w+(?:[-_]\w+)*|\S")
 _PROMPT = [word for label in LABELS for word in ("<<ENT>>", label)] + ["<<SEP>>"]
@@ -182,17 +183,29 @@ _ASSIGNED = re.compile(r"(?:[:=]|\b(?:is|are|to|yra))\s*[\"'“(]?$", re.I)
 _NAMES_A_SECRET = re.compile(r"pass|pwd|slapta|парол|token|secret|credential|log ?-?in|user|\b(?:keys?|pin|id|kod\w*|rakt\w*|код\w*|ключ\w*)\b", re.I)
 
 
+# GLiNER takes many names in technical texts for keys: 'v8-compile-cache-lib', 'EventEmitter2', '[eslint]'. Each part of
+# such a name is a word, a number, or both with one group of digits. Real keys are seldom like that.
+_PARTS = re.compile(r"[\s.,:/_@()\[\]-]+")
+_PLAIN_PART = re.compile(r"[A-Za-z]*\d*[A-Za-z]*")
+_KEY_LABELS = ("API key", "access token")
+
+
 def _may_hold_value(chunk):
     return any(c.isdigit() for c in chunk) or bool(_SYMBOL.search(chunk)) or \
         bool(re.search(r"[:=]|\b(?:is|are|to|yra)\b", chunk, re.I))
 
 
-def _is_value(text, start, passage, kind):
+def _is_value(text, start, passage, label):
     """Whether the passage is a value and not just a word such as 'password' or 'slaptažodis'.
-    A secret has a digit or a symbol, or it is a word that the text assigns."""
+    A password has a digit or a symbol, or it is a word that the text assigns. A key has a digit
+    and is not a chain of plain words and numbers."""
     digits = sum(c.isdigit() for c in passage)
-    if kind == PERSONAL:
+    if LABELS[label] == PERSONAL:
         return digits >= 4
+    if label in _KEY_LABELS:
+        return len(passage) >= 4 and digits > 0 and not all(_PLAIN_PART.fullmatch(p) for p in _PARTS.split(passage))
+    if passage.lower().startswith("1password"):          # the password manager
+        return False
     return len(passage) >= 4 and (digits > 0 or bool(_SYMBOL.search(passage)) or
                                   (not _NAMES_A_SECRET.search(passage) and
                                    bool(_ASSIGNED.search(text[max(0, start - 12):start]))))
@@ -205,7 +218,10 @@ def find(text):
     words = list(_WORD.finditer(text))[:MAX_WORDS]
     if not words:
         return []
-    encoded = tokenizer.encode(_PROMPT + [w.group() for w in words], is_pretokenized=True)
+    encoded = tokenizer.encode(_PROMPT + [w.group()[:200] for w in words], is_pretokenized=True)
+    if len(encoded.ids) > MAX_PIECES:
+        words = words[:encoded.word_ids[MAX_PIECES - 1] - len(_PROMPT)]
+        encoded = tokenizer.encode(_PROMPT + [w.group()[:200] for w in words], is_pretokenized=True)
     # For the first piece of each word of the text its number, counted from 1; 0 for all other pieces.
     first, previous = [], None
     for w in encoded.word_ids:
@@ -243,7 +259,7 @@ def detect(text, stop=lambda: False):
             return kinds or None
         read += 1
         kinds |= {LABELS[label] for _, label, start, passage in find(chunk)
-                  if _is_value(chunk, start, passage, LABELS[label])}
+                  if _is_value(chunk, start, passage, label)}
         if len(kinds) == 2 or read == MAX_CHUNKS:
             break
     return kinds

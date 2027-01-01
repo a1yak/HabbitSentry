@@ -258,19 +258,22 @@ THOROUGH_CASES = [
     ("Shopping: milk, bread, 2 kg of apples\n", set()),
     ("Gmail: %s\n" % SECRET, {CREDENTIAL}),                      # found by D5c only
 ]
-# (text, passage, kind, whether the passage counts as a value)
+# (text, passage, label, whether the passage counts as a value)
 VALUE_CASES = [
-    ("password: garden", "garden", CREDENTIAL, True), ("your password is garden", "garden", CREDENTIAL, True),
-    ("a garden password", "garden", CREDENTIAL, False), ("Change your password", "password", CREDENTIAL, False),
-    ("login: password", "password", CREDENTIAL, False), ("Naujas slaptažodis", "slaptažodis", CREDENTIAL, False),
-    ("x qW7rTz x", "qW7rTz", CREDENTIAL, True), ("at least 12 characters", "12", CREDENTIAL, False),
-    ("passport number", "passport number", PERSONAL, False), ("code 39001010077", "39001010077", PERSONAL, True),
+    ("password: garden", "garden", "password", True), ("your password is garden", "garden", "password", True),
+    ("a garden password", "garden", "password", False), ("Change your password", "password", "password", False),
+    ("login: password", "password", "password", False), ("Naujas slaptažodis", "slaptažodis", "password", False),
+    ("x qW7rTz x", "qW7rTz", "password", True), ("at least 12 characters", "12", "password", False),
+    ("use 1Password", "1Password", "password", False), ("key: sk_4f9Qz71LmX20", "sk_4f9Qz71LmX20", "API key", True),
+    ("install v8-compile-cache-lib", "v8-compile-cache-lib", "API key", False), ("see [eslint]", "[eslint]", "API key", False),
+    ("passport number", "passport number", "passport number", False),
+    ("code 39001010077", "39001010077", "personal identification number", True),
 ]
 
 
 def _check_thorough(errors):
-    for text, passage, kind, expected in VALUE_CASES:
-        if gliner_detector._is_value(text, text.index(passage), passage, kind) != expected:
+    for text, passage, label, expected in VALUE_CASES:
+        if gliner_detector._is_value(text, text.index(passage), passage, label) != expected:
             errors.append("thorough check, %r in %r: expected %s" % (passage, text, expected))
     if not (gliner_detector.available() and gliner_detector.downloaded()):
         return "model not on this computer"
