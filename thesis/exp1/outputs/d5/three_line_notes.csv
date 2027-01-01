@@ -1,0 +1,11 @@
+detector,password_style,notes,flagged,share
+D5,"random: lower case, capitals, digits and symbols",500,499,0.998
+D5,"random: lower case, capitals and digits",500,500,1.000
+D5,"random: lower case, digits and symbols, no capital",500,210,0.420
+D5,"word with a capital, digits and a symbol",500,499,0.998
+D5,word and digits,500,494,0.988
+D5b,"random: lower case, capitals, digits and symbols",500,471,0.942
+D5b,"random: lower case, capitals and digits",500,494,0.988
+D5b,"random: lower case, digits and symbols, no capital",500,134,0.268
+D5b,"word with a capital, digits and a symbol",500,488,0.976
+D5b,word and digits,500,494,0.988

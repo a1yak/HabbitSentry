@@ -125,7 +125,9 @@ detector (F1 0.89 against 0.72, p = 0.04), so H1c does not hold there (Section 4
   keyword search 0.50; Presidio 0.49; file-name rules 0.32 (Table 8). Context detector: precision 0.97, recall 0.79; F1 0.86 / 0.87 / 0.87 in EN / LT / RU.
 - Trained detector: D5 0.95 on the main and 0.75 on the second corpus; D5b 0.92 and 0.84 (Table 11). Real e-mails, secrets found / harmless
   flagged: D4 100% / 9.4%, GLiNER 85% / 3.1%, keywords 75% / 21.1%, D5b 56% / 5.7%, D3 29% / 16.3%, filtered D3 13% / 1.9% (Table 12).
-- D5b narrowly misses a note with only host, login and password (0.14, threshold 0.16); D5, D3, GLiNER and D4 flag it (Section 4.2).
+- Notes with only host, login and password: D5b flags 94-99% of them for four common password styles, but 27% when the password is random
+  lower-case letters, digits and symbols without a capital (Section 4.2; `exp1/three_line_notes.py`). The example from the feedback on the
+  earlier report has such a password and is narrowly missed (0.14, threshold 0.16); D5, D3, GLiNER and D4 flag it.
 - What counts as sensitive (Section 2.3): passwords and other credentials, and identifiers that can be misused directly
   (personal code, passport, bank account, card number). Names, contact details, a login without its password, UUIDs,
   serial numbers and hashes do not count on their own.
