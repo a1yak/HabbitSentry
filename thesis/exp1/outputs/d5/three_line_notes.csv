@@ -9,3 +9,8 @@ D5b,"random: lower case, capitals and digits",500,494,0.988
 D5b,"random: lower case, digits and symbols, no capital",500,134,0.268
 D5b,"word with a capital, digits and a symbol",500,488,0.976
 D5b,word and digits,500,494,0.988
+D5c,"random: lower case, capitals, digits and symbols",500,474,0.948
+D5c,"random: lower case, capitals and digits",500,500,1.000
+D5c,"random: lower case, digits and symbols, no capital",500,417,0.834
+D5c,"word with a capital, digits and a symbol",500,497,0.994
+D5c,word and digits,500,494,0.988

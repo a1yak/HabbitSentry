@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Notes without keywords (host, login and password on three lines): share flagged by D5 and D5b.
+"""Notes without keywords (host, login and password on three lines): share flagged by D5, D5b and D5c.
 
     python3 thesis/exp1/three_line_notes.py
 
 Makes 500 notes per password style with made-up values (seed below) and writes the share that each trained
 detector flags to outputs/d5/three_line_notes.csv. Added after the models were fixed, to find out whether the
-narrow miss of one such note (Section 4.2 of the thesis) is a single case. Nothing was tuned on the result.
-Needs trained_detector.py, d5_model.json and d5b_model.json in this folder; standard library only.
+narrow miss of one such note by D5b is a single case (Section 4.2 of the thesis). D5 and D5b were not changed
+afterwards. D5c was trained later with more password styles to close the gap, so its rows are no independent test.
+Needs trained_detector.py and the three model files in this folder; standard library only.
 """
 import csv
 import os
@@ -42,7 +43,7 @@ def password(style, r):
 
 def main():
     rows = []
-    for name, file in (("D5", "d5_model.json"), ("D5b", "d5b_model.json")):
+    for name, file in (("D5", "d5_model.json"), ("D5b", "d5b_model.json"), ("D5c", "d5c_model.json")):
         model, r = td.load(os.path.join(HERE, file)), random.Random(SEED)
         for style in STYLES:
             notes = ["%s\n%s\n%s\n" % (r.choice(HOSTS), r.choice(LOGINS), password(style, r)) for _ in range(N)]

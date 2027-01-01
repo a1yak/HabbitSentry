@@ -128,6 +128,7 @@ detector (F1 0.89 against 0.72, p = 0.04), so H1c does not hold there (Section 4
 - Notes with only host, login and password: D5b flags 94-99% of them for four common password styles, but 27% when the password is random
   lower-case letters, digits and symbols without a capital (Section 4.2; `exp1/three_line_notes.py`). The example from the feedback on the
   earlier report has such a password and is narrowly missed (0.14, threshold 0.16); D5, D3, GLiNER and D4 flag it.
+  A later version, D5c, flags 83% of these notes and finds the example (0.28, threshold 0.18); otherwise it is about equal to D5b.
 - What counts as sensitive (Section 2.3): passwords and other credentials, and identifiers that can be misused directly
   (personal code, passport, bank account, card number). Names, contact details, a login without its password, UUIDs,
   serial numbers and hashes do not count on their own.
