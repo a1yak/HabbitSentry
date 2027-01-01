@@ -255,11 +255,11 @@ class Run:
         return f, t
 
 
-def judge(corpus, name, template_set, exported, thr):
+def judge(corpus, name, template_set, exported, thr, out=None):
     """Each file of a test corpus is judged by the fold model that has not seen its template."""
     folder = os.path.join(HERE, "corpus", corpus)
     tf = template_fold(template_set)
-    out = os.path.join(HERE, "outputs", corpus, "%s.csv" % name)
+    out = out or os.path.join(HERE, "outputs", corpus, "%s.csv" % name)
     with open(out, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["id", "prediction", "seconds", "evidence"])
         w.writeheader()

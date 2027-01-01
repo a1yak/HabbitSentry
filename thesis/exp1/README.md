@@ -149,6 +149,7 @@ The same seed always produces byte-identical files (the .docx writer uses fixed 
 | D3f | D3 with the filters of the app's content check, tuned on real technical documents | yes | `v3/habbitsentry/detectors.py` |
 | D5 | Own trained model (gradient-boosted decision trees) | yes | `trained_detector.py`, `d5_model.json` |
 | D5b | The same model trained on more file kinds and more public documents | yes | `trained_detector.py`, `d5b_model.json` |
+| D5c | D5b with more kinds of passwords in training; a later version, kept apart from the results above | yes | `trained_detector.py`, `d5c_model.json` |
 
 D0 and D1 call the v3 code in `v3/habbitsentry/core.py` directly, so they use its keyword lists and
 matching rules unchanged; nothing is tuned on the pilot. Text extraction (`detectors.extract_text`)
@@ -311,7 +312,7 @@ How to read this:
   narrowly misses it (0.14, threshold 0.16); D2b, D3, D3f and D4 flag it. This is a pattern: of 500 made-up notes of this kind
   per password style, D5b flags 94-99% for four styles, but only 27% when the password is a random mix of lower-case letters,
   digits and symbols without a capital letter (D5: 42%). Found after both models were fixed; neither was changed because of it
-  (`three_line_notes.py`, added with the report in PR 16).
+  (`three_line_notes.py`, added with the report in PR 16). A later version, D5c, closes this gap; see "D5c" below.
 - One person wrote all templates, the old and the new ones.
 
 ```bash
@@ -384,6 +385,40 @@ W=/tmp/emails; export HF_HUB_DISABLE_XET=1
 .venv-train/bin/python thesis/exp1/real_emails/emails.py second --work $W
 .venv-models/bin/python thesis/exp1/real_emails/emails.py models --work $W     # D2b and D4, slow; the same with models2
 python3 thesis/exp1/real_emails/emails.py evaluate --work $W                   # needs labels.csv and second_labels.csv in $W
+```
+
+### D5c: a later version with more kinds of passwords
+
+All results above are for D5 and D5b, which are unchanged. D5c was made after them, and after the e-mails had been used, to
+close one gap: D5b misses most notes that hold only a host, a login and a random password without a capital letter. The
+reason was in its training files, where every random password had capitals. D5c is trained in the same way with five
+styles of random passwords (`train_d5c.py`); it was the only variant trained. `test_d5c.py` compares the two versions
+(all rows: `outputs/d5c/comparison.csv`):
+
+| | D5b | D5c |
+|---|---|---|
+| Host, login, password on three lines; random password without a capital (500 made-up notes) | 23% | 84% |
+| The same with blank lines, with a service name instead of the host, or with the login only | 18% | 80% |
+| The same on one line | 3-5% | 31-37% |
+| Word, digits and symbol as password, no host next to it | 94% | 82% |
+| Pilot corpus: F1 (150 files, model that had not seen the kind) | 0.92 | 0.91 |
+| Unseen file kinds: F1 (the same) | 0.84 | 0.81 |
+| 250 held-out public documents flagged | 1.2% | 1.6% |
+| 2,402 technical documents flagged (the half the app's rules were tuned on) | 4.2% | 4.4% |
+| Real e-mails: harmless ones flagged | 5.7% | 4.5% |
+| Real e-mails: secrets found, of 85 | 48 | 47 |
+
+- D5c finds `serveriai.txt` (0.28, threshold 0.18). Judged on real text the two versions are about equal, so D5c is the better
+  choice for the app. It is a little weaker on the synthetic corpora: 2 and 4 fewer files found (not significant, McNemar
+  p = 0.63 and 0.13).
+- This compares two versions and is not an independent test of D5c: the gap, the documents and the e-mails were known when it
+  was made. The password styles of the made-up notes are also in its training; the layouts are not copied from it.
+- A hand-written rule for exactly this layout, next to D5b, was tried as well. It finds 87% and raised no false alarm, but
+  only works when host, login and password stand on lines of their own, so it was not kept.
+
+```bash
+.venv-train/bin/python thesis/exp1/train_d5c.py --background /tmp/background
+python3 thesis/exp1/test_d5c.py --background /tmp/background --emails /tmp/emails     # needs the label files
 ```
 
 ### Own files (optional)

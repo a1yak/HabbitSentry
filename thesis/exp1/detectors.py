@@ -301,7 +301,7 @@ try:
 except ImportError:
     pass
 
-# D5 and D5b: the trained detectors (train_d5.py). Inference needs only the standard library.
+# D5, D5b and D5c: the trained detectors (train_d5.py, train_d5c.py). Inference needs only the standard library.
 import trained_detector  # noqa: E402
 
 _trained = {}
@@ -316,3 +316,4 @@ def _run_trained(name, text):
 
 DETECTORS["D5"] = ("trained detector", lambda path, name, text: _run_trained("D5", text), True)
 DETECTORS["D5b"] = ("trained detector, more file kinds", lambda path, name, text: _run_trained("D5b", text), True)
+DETECTORS["D5c"] = ("trained detector, more kinds of passwords", lambda path, name, text: _run_trained("D5c", text), True)
