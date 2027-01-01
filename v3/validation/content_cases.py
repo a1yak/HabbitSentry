@@ -63,6 +63,7 @@ TEXT_CASES = [
 MODEL_CASES = [
     ("Gmail: " + SECRET, CRED),
     ("git.example.com\nanna_k\n" + SECRET, CRED),
+    ("server.example.com\njonas\nkq4x9&tz!m2vwp7d", CRED),      # no capital: missed by the earlier D5b
     ("DB_PASSWORD=" + SECRET, CRED),
     ("my card is " + CARD, PERS),
     ("IBAN GB82 WEST 1234 5698 7654 32", PERS),
@@ -125,9 +126,9 @@ def _check_model_copy(errors):
     package = ROOT / "habbitsentry"
     if not (EXP1 / "trained_detector.py").is_file():
         return
-    if json.loads((EXP1 / "d5b_model.json").read_text(encoding="utf-8")) != \
-            json.loads((package / "d5b_model.json").read_text(encoding="utf-8")):
-        errors.append("d5b_model.json differs from thesis/exp1")
+    if json.loads((EXP1 / "d5c_model.json").read_text(encoding="utf-8")) != \
+            json.loads((package / "d5c_model.json").read_text(encoding="utf-8")):
+        errors.append("d5c_model.json differs from thesis/exp1")
     code = [p.read_text(encoding="utf-8").split("HERE = ")[1].split("\n", 2)[2]
             for p in (EXP1 / "trained_detector.py", package / "trained_detector.py")]
     if code[0] != code[1]:
@@ -240,7 +241,7 @@ def _check_level(errors):
 
 def run(verbose=True):
     errors = []
-    for detector, cases in (("d3-filtered-v1", TEXT_CASES), ("d5b-trained-v1", MODEL_CASES)):
+    for detector, cases in (("d3-filtered-v1", TEXT_CASES), ("d5c-trained-v1", MODEL_CASES)):
         for text, expected in cases:
             got = DETECTORS[detector](text)
             if got != expected:

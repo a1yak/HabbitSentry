@@ -17,5 +17,5 @@ CONSENT_VERSION = "1.2"
 EXPORT_SCHEMA = "habbitsentry.participant.v3"
 
 # Optional content check: the detector (a name from detectors.py) and the longest time it may take.
-CONTENT_DETECTOR = "d5b-trained-v1"
+CONTENT_DETECTOR = "d5c-trained-v1"
 CONTENT_TIME_LIMIT_SECONDS = 120

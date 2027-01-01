@@ -1,7 +1,7 @@
 """D5: the trained detector of Experiment 1 (inference part, Python standard library only).
 
 In the app this is an unchanged copy of thesis/exp1/trained_detector.py, apart from this paragraph and
-the name of the model file, d5b_model.json. validation/content_cases.py compares the two.
+the name of the model file, d5c_model.json. validation/content_cases.py compares the two.
 
 D5 finds candidate strings in the text of a file, describes every candidate by numbers (its shape and
 the words around it) and lets a trained model give each candidate the probability that it is a secret
@@ -25,7 +25,7 @@ import re
 import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODEL_FILE = os.path.join(HERE, "d5b_model.json")
+MODEL_FILE = os.path.join(HERE, "d5c_model.json")
 MAX_CHARS = 200000
 
 # ------------------------------------------------------------------ candidates

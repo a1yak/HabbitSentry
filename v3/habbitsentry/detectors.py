@@ -5,7 +5,7 @@ A detector is a function detect(text) -> set of kinds: CREDENTIAL, PERSONAL, bot
 neither. To replace the detector, write such a function, add it to DETECTORS and name
 it in config.CONTENT_DETECTOR. Measurements: thesis/notes/content_check_method.md.
 
-"d5b-trained-v1" is used by the app: the model D5b trained in Experiment 1. It finds more
+"d5c-trained-v1" is used by the app: the model D5c trained in Experiment 1. It finds more
 real secrets than the rules below, and raises more false alarms, so the user confirms
 each file before it counts (gui.py).
 
@@ -232,7 +232,7 @@ def d3_filtered(text, params=PARAMS):
 
 
 # --------------------------------------------------------------------------
-# D5b: trained model
+# D5c: trained model
 # --------------------------------------------------------------------------
 _model = None
 # The model needs quadratic time on a line, so a very long line (a data dump) is checked in parts.
@@ -249,7 +249,7 @@ def _is_number(candidate):
          all(c.isalnum() or c in " -/" for c in candidate))
 
 
-def d5b_trained(text):
+def d5c_trained(text):
     global _model
     if _model is None:
         _model = trained_detector.load()
@@ -259,4 +259,4 @@ def d5b_trained(text):
             if trained_detector.probability(_model, shape, context) >= _model["threshold"]}
 
 
-DETECTORS = {"d3-cooccurrence-v1": d3_cooccurrence, "d3-filtered-v1": d3_filtered, "d5b-trained-v1": d5b_trained}
+DETECTORS = {"d3-cooccurrence-v1": d3_cooccurrence, "d3-filtered-v1": d3_filtered, "d5c-trained-v1": d5c_trained}
