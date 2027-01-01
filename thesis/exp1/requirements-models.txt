@@ -1,0 +1,10 @@
+# D2b (GLiNER) and D4 (local language model) environment of the pilot run (Python 3.13, Linux x86_64, CPU only)
+gliner==0.2.31
+torch==2.16.0
+transformers==5.27.1
+sentencepiece==0.2.3
+tiktoken==0.14.0
+protobuf==7.37.1
+llama_cpp_python==0.3.38
+# Model files (huggingface.co, revisions in detectors_models.py):
+#   urchade/gliner_multi_pii-v1 (D2b), Qwen/Qwen3-4B-GGUF file Qwen3-4B-Q4_K_M.gguf (D4)

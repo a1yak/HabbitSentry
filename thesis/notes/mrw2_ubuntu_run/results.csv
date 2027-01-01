@@ -1,0 +1,12 @@
+scenario,domains,TP,FP,FN,precision,recall,status
+files_highrisk,File Organization,4,0,0,1.00,1.00,MATCH
+hardened,Browser Security;File Organization,0,0,0,1.00,1.00,MATCH
+files_precision,File Organization,0,0,0,1.00,1.00,MATCH
+files_recall,File Organization,0,0,1,1.00,0.00,REVIEW
+files_clutter,File Organization,1,0,0,1.00,1.00,MATCH
+browser_sb,Browser Security,1,0,0,1.00,1.00,MATCH
+browser_ext7,Browser Security,0,0,0,1.00,1.00,MATCH
+browser_ext8,Browser Security,1,0,0,1.00,1.00,MATCH
+pass_highrisk,Password Management,5,0,0,1.00,1.00,MATCH
+pass_reuse2,Password Management,2,0,0,1.00,1.00,MATCH
+pass_reuse3,Password Management,3,0,0,1.00,1.00,MATCH

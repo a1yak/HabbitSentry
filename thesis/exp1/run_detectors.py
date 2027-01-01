@@ -26,7 +26,7 @@ import detectors  # noqa: E402
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--corpus", required=True)
-    ap.add_argument("--detectors", default=",".join(detectors.DETECTORS))
+    ap.add_argument("--detectors", default="D0,D1,D3")
     ap.add_argument("--out")
     ap.add_argument("--repeats", type=int, default=3)
     a = ap.parse_args()
@@ -38,6 +38,8 @@ def main():
     for d in a.detectors.split(","):
         title, fn, reads = detectors.DETECTORS[d]
         res = []
+        if d in ("D2b", "D4"):
+            fn("", "", "warm-up")  # load the model before timing
         for fid, path, name in files:
             times = []
             for _ in range(a.repeats):

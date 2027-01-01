@@ -123,7 +123,7 @@ File: `files/059/admin.md` (template `c2_ssh`)
 
 Marked sensitive values: `wD%VIt4C3ssVYFLhf` password (line 4); `ThGUzSB7mAMArCR` password (line 6)
 
-```text
+````text
 ```
 # connect to the home server
 ssh -p 22 grace.dev@srv1.studio.example.net
@@ -131,7 +131,7 @@ wD%VIt4C3ssVYFLhf
 
 mysql -h 198.51.100.96 -u grace -pThGUzSB7mAMArCR shop
 ```
-```
+````
 
 ## 063 — RU, C3 (personal identifiers), label 1
 

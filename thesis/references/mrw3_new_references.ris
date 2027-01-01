@@ -377,3 +377,93 @@ EP  - 5376
 DO  - 10.18653/v1/2024.naacl-long.300
 UR  - https://doi.org/10.18653/v1/2024.naacl-long.300
 ER  - 
+
+TY  - RPRT
+ID  - Bitwarden
+AU  - Bitwarden
+TI  - Vault health reports
+UR  - https://bitwarden.com/help/reports/
+Y2  - 2027/01/01
+ER  - 
+
+TY  - RPRT
+ID  - GoogleSafety
+AU  - Google
+TI  - Manage Chrome safety and security
+PB  - Google Chrome Help
+UR  - https://support.google.com/chrome/answer/10468685
+Y2  - 2027/01/01
+ER  - 
+
+TY  - RPRT
+ID  - Harrington2025
+AU  - Harrington, L.
+PY  - 2025
+DA  - 2025/10/03
+TI  - From scale to impact: How adaptive learning pathways elevate security awareness
+PB  - Proofpoint
+UR  - https://www.proofpoint.com/us/blog/security-awareness-training/adaptive-learning-pathways-elevate-security-awareness
+ER  - 
+
+TY  - RPRT
+ID  - HelpNetSecurity2018
+AU  - Help Net Security
+PY  - 2018
+DA  - 2018/11/05
+TI  - Netflix releases desktop versions of device security app Stethoscope
+UR  - https://www.helpnetsecurity.com/2018/11/05/netflix-stethoscope/
+ER  - 
+
+TY  - RPRT
+ID  - KnowBe4
+AU  - KnowBe4
+TI  - KnowBe4 AI-native security awareness training
+UR  - https://www.knowbe4.com/products/security-awareness-training
+Y2  - 2027/01/01
+ER  - 
+
+TY  - RPRT
+ID  - Microsoft2026
+AU  - Microsoft
+PY  - 2026
+TI  - Get started using Attack simulation training
+PB  - Microsoft Learn
+UR  - https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-get-started
+ER  - 
+
+TY  - RPRT
+ID  - OnePassword2026
+AU  - 1Password
+PY  - 2026
+TI  - Use Watchtower to find account details you need to change
+PB  - 1Password Support
+UR  - https://support.1password.com/watchtower/
+ER  - 
+
+TY  - RPRT
+ID  - Yang2025
+AU  - Yang, A.
+AU  - Li, A.
+AU  - Yang, B.
+AU  - Zhang, B.
+AU  - Hui, B.
+AU  - Zheng, B.
+AU  - Yu, B.
+AU  - Gao, C.
+AU  - Huang, C.
+AU  - Lv, C.
+AU  - Zheng, C.
+AU  - Liu, D.
+AU  - Zhou, F.
+AU  - Huang, F.
+AU  - Hu, F.
+AU  - Ge, H.
+AU  - Wei, H.
+AU  - Lin, H.
+AU  - Tang, J.
+AU  - Qiu, Z.
+PY  - 2025
+TI  - Qwen3 technical report
+PB  - arXiv
+UR  - https://doi.org/10.48550/arXiv.2505.09388
+ER  - 

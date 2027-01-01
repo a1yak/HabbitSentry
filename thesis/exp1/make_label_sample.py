@@ -97,7 +97,8 @@ def main():
             md.append("")
             md.append("Marked sensitive values: " + "; ".join(
                 "`%s` %s (line %d)" % (s["value"], s["kind"], s["line"]) for s in sens))
-        md += ["", "```text"] + lines + ["```", ""]
+        fence = "````" if any(ln.startswith("```") for ln in lines) else "```"  # file with its own fence
+        md += ["", fence + "text"] + lines + [fence, ""]
     with open(os.path.join(out, "sample.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(md))
     by = {}

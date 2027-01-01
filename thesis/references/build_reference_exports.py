@@ -2,7 +2,7 @@
 """T24: export the MRW3 references for import into Mendeley Reference Manager.
 
 Writes, next to this script:
-  mrw3_new_references.ris / .bib      the 26 references added in MRW3 (checked in T15)
+  mrw3_new_references.ris / .bib      the 34 references added in MRW3 (26 checked in T15, 8 on 2027-01-01)
   mrw2_corrected_references.ris / .bib the 9 MRW2 references whose details were corrected in T16b
   citation_map.md                     where each of them is cited in the working copy, and whether the
                                       citation is plain text or a Mendeley Cite content control
@@ -172,6 +172,38 @@ NEW = [
                    "Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
          pages="5364-5376", doi="10.18653/v1/2024.naacl-long.300",
          cite=[r"Zaratiana et al\.(?:,| \()\s?2024"]),
+    # added 2027-01-01: sources of Table 1 and the model of detector D4
+    dict(key="Bitwarden", kind="report", authors=["Bitwarden"], corporate=True, year="",
+         title="Vault health reports", url="https://bitwarden.com/help/reports/", accessed="2027/01/01",
+         cite=[r"Bitwarden(?:,| \()\s?n\.d\."]),
+    dict(key="GoogleSafety", kind="report", authors=["Google"], corporate=True, year="",
+         title="Manage Chrome safety and security", publisher="Google Chrome Help",
+         url="https://support.google.com/chrome/answer/10468685", accessed="2027/01/01",
+         cite=[r"Google(?:,| \()\s?n\.d\."]),
+    dict(key="Harrington2025", kind="report", authors=["Harrington, L."], year="2025", date="2025/10/03",
+         title="From scale to impact: How adaptive learning pathways elevate security awareness", publisher="Proofpoint",
+         url="https://www.proofpoint.com/us/blog/security-awareness-training/adaptive-learning-pathways-elevate-security-awareness",
+         cite=[r"Harrington(?:,| \()\s?2025"]),
+    dict(key="HelpNetSecurity2018", kind="report", authors=["Help Net Security"], corporate=True, year="2018",
+         date="2018/11/05", title="Netflix releases desktop versions of device security app Stethoscope",
+         url="https://www.helpnetsecurity.com/2018/11/05/netflix-stethoscope/",
+         cite=[r"Help Net Security(?:,| \()\s?2018"]),
+    dict(key="KnowBe4", kind="report", authors=["KnowBe4"], corporate=True, year="",
+         title="KnowBe4 AI-native security awareness training",
+         url="https://www.knowbe4.com/products/security-awareness-training", accessed="2027/01/01",
+         cite=[r"KnowBe4(?:,| \()\s?n\.d\."]),
+    dict(key="Microsoft2026", kind="report", authors=["Microsoft"], corporate=True, year="2026",
+         title="Get started using Attack simulation training", publisher="Microsoft Learn",
+         url="https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-get-started",
+         cite=[r"Microsoft(?:,| \()\s?2026"]),
+    dict(key="OnePassword2026", kind="report", authors=["1Password"], corporate=True, year="2026",
+         title="Use Watchtower to find account details you need to change", publisher="1Password Support",
+         url="https://support.1password.com/watchtower/", cite=[r"1Password(?:,| \()\s?2026"]),
+    dict(key="Yang2025", kind="report", authors=["Yang, A.", "Li, A.", "Yang, B.", "Zhang, B.", "Hui, B.", "Zheng, B.", "Yu, B.", "Gao, C.", "Huang, C.", "Lv, C.",
+                  "Zheng, C.", "Liu, D.", "Zhou, F.", "Huang, F.", "Hu, F.", "Ge, H.", "Wei, H.", "Lin, H.", "Tang, J.",
+                  "Qiu, Z."], year="2025",  # first 19 and last of 60+ authors
+         title="Qwen3 technical report", publisher="arXiv", url="https://doi.org/10.48550/arXiv.2505.09388",
+         cite=[r"Yang et al\.(?:,| \()\s?2025"]),
 ]
 
 # MRW2 entries whose metadata was corrected in T16b; the Mendeley library still holds the old versions.

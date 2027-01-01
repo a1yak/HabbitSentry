@@ -1,19 +1,20 @@
 # Mendeley import files for the MRW3 references (T24)
 
-The report's MRW2 citations and its Bibliography are Mendeley Cite content controls, but the 26 references
+The report's MRW2 citations and its Bibliography are Mendeley Cite content controls, but the 34 references
 added in MRW3 and the corrections to 9 MRW2 references are plain text (Q9 in `thesis/STATE.md`). Pressing
 **Refresh** in Mendeley Cite before the steps below would rebuild the Bibliography from the Mendeley library
 and drop the new entries. These files let you put everything into Mendeley first.
 
 | File | What it holds |
 |---|---|
-| `mrw3_new_references.ris` / `.bib` | The 26 references added in MRW3 (all checked in T15, see `thesis/notes/reference_check.md`) |
+| `mrw3_new_references.ris` / `.bib` | The 34 references added in MRW3 (checked in T15 and on 2027-01-01, see `thesis/notes/reference_check.md`) |
 | `mrw2_corrected_references.ris` / `.bib` | 9 MRW2 references whose details were corrected in T16b (your Mendeley library still has the old versions) |
-| `citation_map.md` | Every place where these 35 references are cited in the report (section and surrounding text), and whether the citation is plain text or already a Mendeley citation |
+| `citation_map.md` | Every place where these 43 references are cited in the report (section and surrounding text), and whether the citation is plain text or already a Mendeley citation |
 | `build_reference_exports.py` | Rebuilds all of the above from the working copy; stops with an error if a title, DOI/URL or first author does not match the report's Bibliography |
 
-The RIS and BibTeX files hold the same data; RIS is the recommended one. Both were checked with the
-`rispy` and `bibtexparser` parsers (26 and 9 records, every record has authors and a title).
+The RIS and BibTeX files hold the same data; RIS is the recommended one. The 26 references of
+December 2026 and the 9 corrected ones were checked with the `rispy` and `bibtexparser` parsers; the 8 added
+on 2027-01-01 (product pages of Table 1 and the Qwen3 report) come from the same script.
 
 ## Steps in Mendeley Reference Manager and Word
 
@@ -36,7 +37,7 @@ The RIS and BibTeX files hold the same data; RIS is the recommended one. Both we
    citation and insert the same reference with Mendeley Cite. The rows marked "Mendeley control" are already
    Mendeley citations: they update themselves once the library item is corrected (step 3).
 6. Only then press **Refresh** in Mendeley Cite, and compare the new Bibliography with the current one
-   (55 entries). Mendeley's APA style may differ in small details such as capitalisation of titles.
+   (63 entries). Mendeley's APA style may differ in small details such as capitalisation of titles.
 
 ## Rebuild
 

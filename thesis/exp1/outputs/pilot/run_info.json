@@ -13,7 +13,14 @@
   "cpus": 4,
   "repeats": 3
  },
- "D2": {
+ "D2a": {
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "system": "Linux",
+  "cpus": 4,
+  "repeats": 3
+ },
+ "D2b": {
   "python": "3.13.18",
   "machine": "x86_64",
   "system": "Linux",
@@ -26,5 +33,12 @@
   "system": "Linux",
   "cpus": 4,
   "repeats": 3
+ },
+ "D4": {
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "system": "Linux",
+  "cpus": 4,
+  "repeats": 1
  }
 }
