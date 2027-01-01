@@ -342,18 +342,22 @@ Two samples, both labelled by Claude (an AI assistant) before it looked at any d
    card number, to measure how many secrets are found. 85 held one. This sample was added when the first turned out to
    hold too few secrets, and its plan was fixed before any result was seen.
 
-| | D1 | D3 | D3f | D5 | D5b |
-|---|---|---|---|---|---|
-| Harmless e-mails flagged (sample 1, estimate for 20,000) | 21.1% | 16.3% | 1.9% | 11.4% | 5.7% |
-| Secrets found, of 85 (sample 2) | 64 (75%) | 25 (29%) | 11 (13%) | 50 (59%) | 48 (56%) |
-| of these: passwords and keys, of 63 | 61 | 19 | 5 | 44 | 41 |
-| of these: personal numbers, of 22 | 3 | 6 | 6 | 6 | 7 |
+| | D1 | D2b | D3 | D3f | D4 | D5 | D5b |
+|---|---|---|---|---|---|---|---|
+| Harmless e-mails flagged (sample 1, estimate for 20,000) | 21.1% | 3.1% | 16.3% | 1.9% | 9.4% | 11.4% | 5.7% |
+| Secrets found, of 85 (sample 2) | 64 (75%) | 72 (85%) | 25 (29%) | 11 (13%) | 85 (100%) | 50 (59%) | 48 (56%) |
+| of these: passwords and keys, of 63 | 61 | 59 | 19 | 5 | 63 | 44 | 41 |
+| of these: personal numbers, of 22 | 3 | 13 | 6 | 6 | 22 | 6 | 7 |
 
 How to read this:
 
-- **The synthetic results do not carry over.** Detectors with an F1 of 0.7-0.95 on synthetic files find 13-59% of the
-  real secrets.
-- **The trained model carries over better than the rules.** D5b finds 48 of 85 secrets, the app's rules (D3f) 11
+- **The synthetic results do not carry over, and neither does their order.** On synthetic files of new kinds the
+  pre-trained model D2b was among the weakest (F1 0.63). On real e-mails it finds 85% of the secrets with 3.1% false alarms and
+  beats D5b on both counts (secrets found: McNemar p < 0.0001). The rules, which were good on synthetic files, find 13-29%.
+- **Large models trained on real text work best.** The language model D4 finds all 85 secrets but flags 9.4% of the
+  harmless e-mails. Both are heavy: they need PyTorch or llama.cpp, one to three gigabytes of model files and, for D4, seconds per
+  text. D5b is an 18 KB file that runs inside the app without extra libraries.
+- **Among the light detectors the trained model carries over better than the rules.** D5b finds 48 of 85 secrets, the app's rules (D3f) 11
   (McNemar p < 0.0001), D3 25 (p = 0.0002). D5b also flags more harmless e-mails than D3f, 5.7% against 1.9%. At a
   threshold of 0.30 it would flag about as many as D3f (2.1%) and still find 41% against 13%. That threshold is read off the
   test data, so it describes the trade-off and is not a tuned setting.
@@ -364,7 +368,8 @@ How to read this:
 - Secrets are rare in ordinary mail (about 1 e-mail in 400 by this small sample), so for every detector nearly all flagged e-mails are
   false alarms.
 - **Limits.** English work e-mails of one company, more than 20 years old; no attachments, no Lithuanian or Russian, and
-  passwords shorter than today's. Labels by one AI annotator, not checked by a person; most
+  passwords shorter than today's. Labels by one AI annotator, not checked by a person. The
+  annotator is itself a language model, so agreement with D4 may be too high; most
   e-mails were read in a shortened view (lines with digits or words such as "password", "login", "card"), so a secret in
   plain words could be overlooked. The search needs a keyword or a number shape, which favours D1 (it
   looks for the same words, and flags a fifth of all harmless e-mails), and secrets without either are missing. Some e-mails in the second sample are alike (nine
