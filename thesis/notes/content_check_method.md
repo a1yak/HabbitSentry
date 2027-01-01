@@ -49,7 +49,11 @@ with `thesis/exp1/`. Training and tests: `thesis/exp1/README.md`, "D5: trained d
 
 - The first four rows come from Experiment 1. The last two were measured for the app and were not labelled: "flagged" is an upper
   bound for false alarms.
-- **Why D5b:** it finds four times as many real secrets as the filtered rules. It raises more false alarms on e-mails.
+- **Why D5b:** of the detectors that need no extra libraries it finds the most real secrets at a usable rate of false alarms,
+  four times as many as the filtered rules. It raises more false alarms on e-mails than they do.
+- **It is not the best detector of Experiment 1.** On the same e-mails GLiNER (D2b) finds 85% of the secrets and flags 3.1% of the harmless
+  ones, and the local language model (D4) finds all and flags 9.4%. They are not used because of their size: GLiNER needs
+  PyTorch and a model file of 1.2 GB, the language model one of 2.5 GB. The app is a single file of about 12 MB.
 - **Why the user confirms:** secrets are rare, so most flagged files are false alarms with any of these detectors. With 5.7% false
   alarms, a folder of 100 harmless files almost always gives at least one, and one file with login details is enough for the
   level Beginner in File Organization. Without the question, nearly every user who agrees to the check would become a Beginner.
