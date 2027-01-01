@@ -47,9 +47,12 @@ follows the secret–asset pairing of AssetHarvester (Basak et al., 2025).
 Yes. The trained detector (D5) is a gradient-boosted decision-tree model that learned from synthetic files and public
 documents what a secret looks like. Its version with more training data (D5b) has 18 KB. It reached F1 0.92 on the main corpus and 0.84 on the second one. On real e-mails it found 56% of
 the secrets and flagged 5.7% of the harmless ones. I compared it with two ready-made models: GLiNER (85% and 3.1%) and a
-local language model, Qwen3-4B (100% and 9.4%). They are better on real text but need model files of 1.2 and 2.5 GB. The app's optional check of file contents
-uses D5c, a later version of my model trained with more kinds of passwords and about equal on the other measures. The
-user level is set by fuzzy inference, which is rule-based AI without training (Sections 2.3, 3.3.5, 3.8 and 4.1).
+local language model, Qwen3-4B (100% and 9.4%). After training, my model was not satisfactory alone on real text. The app's optional
+check of file contents therefore has two forms. The quick check uses D5c, a later version of my model. The thorough check adds GLiNER
+in a compressed version of 411 MB, which the app downloads once. Together they found 86% of the secrets and flagged 4.7% of the harmless
+e-mails. I kept my model because GLiNER alone finds only 3% of notes that contain no keyword, and D5c finds 83%. The combination was
+chosen on the same data, so these figures are not an independent test. The
+user level is set by fuzzy inference, which is rule-based AI without training (Sections 2.3, 3.3.5, 3.8 and 4.1, Table 13).
 
 **7. With 150 files, how much can Experiment 1 show?**
 Only large differences. With 5–12 files per class and language, one recall value has a 95% interval of about
@@ -86,8 +89,9 @@ reported, and the rest are aggregated with the geometric mean (Section 2.4).
 **13. How is privacy protected, and did you use data of real people?**
 In Experiment 1, yes: the Enron e-mails were written by real people. A US authority released them, and they are published
 for research. The thesis and the repository hold only counts. The detectors ran locally; the AI assistant that labelled
-the two samples is a cloud service, and the report says so (Section 2.7). In the app, the scan runs locally and offline and
-stores only counts, findings, scores and levels. File contents are read only with a separate consent, and the participant
+the two samples is a cloud service, and the report says so (Section 2.7). In the app, the scan runs locally and
+stores only counts, findings, scores and levels. File contents are read only with a separate consent. The thorough check downloads its model once from
+huggingface.co. That site sees the internet address of the computer and nothing about the files or results. The participant
 sees the full data file before sharing it (Sections 3.2, 3.3.5 and 3.6). Experiment 3 uses only synthetic personas.
 
 **14. How is the privacy–utility trade-off of Experiment 3 measured?**
@@ -126,10 +130,12 @@ detector (F1 0.89 against 0.72, p = 0.04), so H1c does not hold there (Section 4
 - Trained detector: D5 0.95 on the main and 0.75 on the second corpus; D5b 0.92 and 0.84 (Table 11). Real e-mails, secrets found / harmless
   flagged: D4 100% / 9.4%, GLiNER 85% / 3.1%, keywords 75% / 21.1%, D5b 56% / 5.7%, D3 29% / 16.3%, filtered D3 13% / 1.9% (Table 12).
 - Notes with only host, login and password: D5b flags 94-99% of them for four common password styles, but 27% when the password is random
-  lower-case letters, digits and symbols without a capital (Section 4.2; `exp1/three_line_notes.py`). The example from the feedback on the
+  lower-case letters, digits and symbols without a capital (Section 4.1.4; `exp1/three_line_notes.py`). The example from the feedback on the
   earlier report has such a password and is narrowly missed (0.14, threshold 0.16); D5, D3, GLiNER and D4 flag it.
   A later version, D5c, flags 83% of these notes and finds the example (0.28, threshold 0.18); otherwise it is about equal to D5b.
-  The app uses D5c.
+  The app uses D5c for the quick check and D5c with GLiNER for the thorough check.
+- Thorough check (Table 13, no independent test): 73 of 85 e-mail secrets (86%), 4.7% of harmless e-mails; F1 0.94 on the main and 0.80 on
+  the second corpus. It flags 0 and 14 of the 24 documents about passwords in the two corpora, and 10 of 100 technical documents (quick: 7).
 - What counts as sensitive (Section 2.3): passwords and other credentials, and identifiers that can be misused directly
   (personal code, passport, bank account, card number). Names, contact details, a login without its password, UUIDs,
   serial numbers and hashes do not count on their own.
