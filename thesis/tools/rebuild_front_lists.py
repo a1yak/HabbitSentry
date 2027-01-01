@@ -4,10 +4,11 @@ Usage: python3 rebuild_front_lists.py UNPACKED_DIR RENDERED_PDF
   - adds a _Toc bookmark to every Heading1-3 paragraph that has none;
   - replaces the cached result of the TOC field (\\o "1-3") with one entry per heading, with PAGEREF fields whose
     cached page numbers are taken from RENDERED_PDF (PDF page index, as the original TOC used);
-  - replaces the typed list under "Table of Figures" with one entry per "Fig. N." caption and adds a
-    "List of Tables" block with one entry per "Table N." caption (plain text, page numbers from the PDF).
-Run it twice (render in between) until the page numbers are stable. Word recomputes the TOC when the field is
-updated; the lists are typed text and must be re-run after page changes.
+  - turns the number of every "Fig. N." and "Table N." caption into a SEQ field (Figure, Table, TableA for the
+    appendix), adds a _Toc92 bookmark to the caption and replaces the lists under "Table of Figures" and "List of
+    Tables" with TOC \\c fields, so their entries are clickable like those of the table of contents.
+Run it twice (render in between) until the page numbers are stable. In Word, Ctrl+A and F9 updates the table of
+contents and both lists.
 """
 import re, subprocess, sys
 from xml.sax.saxutils import escape
@@ -100,10 +101,36 @@ x = x[:toc_start] + head_p + "".join(entries) + end_p + x[toc_end:]
 
 # ---- 3. lists of figures and tables
 caps = {}
+
+
+def cap_name(label):
+    kind, num = label.split(" ")
+    return "_Toc92%s%04d" % ({"Fig.": "1", "Table": "2"}[kind] if num.isdigit() else "3", int(num.strip("A")))
+
+
+def seq_caption(p, label):
+    """Split the run that starts with the label so that the number is a SEQ field."""
+    kind, num = label.split(" ")
+    ident = {"Fig.": "Figure", "Table": "Table"}[kind] + ("" if num.isdigit() else "A")
+    pre = kind + " " + ("" if num.isdigit() else "A")
+    m = re.search(r'<w:r(?: [^>]*)?>(<w:rPr>(?:(?!</w:rPr>).)*</w:rPr>)?<w:t(?: [^>]*)?>%s([^<]*)</w:t></w:r>' % re.escape(label), p, flags=re.S)
+    assert m, label
+    rpr = m.group(1) or ""
+    r = "<w:r>" + rpr + "%s</w:r>"
+    t = '<w:t xml:space="preserve">%s</w:t>'
+    new = (r % (t % pre) + r % '<w:fldChar w:fldCharType="begin"/>'
+           + r % ('<w:instrText xml:space="preserve"> SEQ %s \\* ARABIC </w:instrText>' % ident)
+           + r % '<w:fldChar w:fldCharType="separate"/>' + r % ("<w:t>%s</w:t>" % num.strip("A"))
+           + r % '<w:fldChar w:fldCharType="end"/>' + r % (t % m.group(2)))
+    return p[:m.start()] + new + p[m.end():]
+
+
 for i in range(start, n_pages + 1):
     for m in re.finditer(r"^\s*((Table|Fig\.) ([A-Z]?\d+))\.", raw_pages[i], flags=re.M):
         caps.setdefault(m.group(1), i)
 cap_texts = []
+cap_new = []
+max_id = max(int(i) for i in re.findall(r'<w:bookmarkStart w:id="(\d+)"', x))
 body_start = x.find('w:name="_Toc232371141"')  # INTRODUCTION heading: captions are searched only in the body
 assert body_start > 0
 for m in re.finditer(r"<w:p [^>]*>.*?</w:p>|<w:p>.*?</w:p>", x[body_start:], flags=re.S):
@@ -111,6 +138,14 @@ for m in re.finditer(r"<w:p [^>]*>.*?</w:p>|<w:p>.*?</w:p>", x[body_start:], fla
     cm = re.match(r"^((Table|Fig\.) ([A-Z]?\d+))\.", t)
     if cm and len(t) < 300 and "ThesisReference" not in m.group(0):
         cap_texts.append((cm.group(2), cm.group(3), cm.group(1), t))  # appendix captions: "Table A1."
+        if "_Toc92" not in m.group(0):
+            max_id += 1
+            a = body_start + m.start()
+            new = seq_caption(m.group(0), cm.group(1)).replace("</w:pPr>", '</w:pPr><w:bookmarkStart w:id="%d" w:name="%s"/>' % (
+                max_id, cap_name(cm.group(1))), 1)
+            cap_new.append((a, a + len(m.group(0)), new[:-len("</w:p>")] + '<w:bookmarkEnd w:id="%d"/></w:p>' % max_id))
+for a, b, new in reversed(cap_new):
+    x = x[:a] + new + x[b:]
 figs = [c for c in cap_texts if c[0] == "Fig."]
 tabs = [c for c in cap_texts if c[0] == "Table"]
 def _check(cs):
@@ -123,11 +158,23 @@ _check(figs)
 _check(tabs)
 
 
-def entry(text, page):
-    return ('<w:p><w:pPr><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9628"/></w:tabs><w:rPr><w:color w:val="000000" '
-            'w:themeColor="text1"/></w:rPr></w:pPr><w:r><w:rPr><w:color w:val="000000" w:themeColor="text1"/><w:lang w:val="en-GB"/>'
-            '</w:rPr><w:t xml:space="preserve">%s</w:t></w:r><w:r><w:rPr><w:color w:val="000000" w:themeColor="text1"/></w:rPr><w:tab/>'
-            '</w:r><w:r><w:rPr><w:color w:val="000000" w:themeColor="text1"/><w:lang w:val="en-GB"/></w:rPr><w:t>%d</w:t></w:r></w:p>' % (text, page))
+def entry_list(items, ident):
+    """One TOC \\c field whose cached result has one hyperlinked entry per caption."""
+    col = '<w:color w:val="000000" w:themeColor="text1"/>'
+    r = '<w:r><w:rPr>' + col + '<w:webHidden/></w:rPr>%s</w:r>'
+    out = []
+    for n, (text, page, name) in enumerate(items):
+        begin = ('<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\h \\z \\c "%s" '
+                 '</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>' % ident) if n == 0 else ""
+        end = '<w:r><w:fldChar w:fldCharType="end"/></w:r>' if n == len(items) - 1 else ""
+        out.append(
+            '<w:p><w:pPr><w:pStyle w:val="TableofFigures"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9628"/></w:tabs></w:pPr>'
+            + begin + '<w:hyperlink w:anchor="%s" w:history="1"><w:r><w:rPr>' % name + col + '<w:lang w:val="en-GB"/></w:rPr>'
+            + '<w:t xml:space="preserve">%s</w:t></w:r>' % text + r % "<w:tab/>" + r % '<w:fldChar w:fldCharType="begin"/>'
+            + r % ('<w:instrText xml:space="preserve"> PAGEREF %s \\h </w:instrText>' % name)
+            + r % '<w:fldChar w:fldCharType="separate"/>' + r % ("<w:t>%d</w:t>" % page) + r % '<w:fldChar w:fldCharType="end"/>'
+            + "</w:hyperlink>" + end + "</w:p>")
+    return "".join(out)
 
 
 tof = re.search(r'<w:p [^>]*>(?:(?!</w:p>).)*<w:t>Table of Figures</w:t></w:r></w:p>', x, flags=re.S)
@@ -135,7 +182,12 @@ anchor = x.find('<w:p w14:paraId="61CC4CCA"', tof.end())
 assert tof and anchor > 0 and anchor - tof.end() < 20000
 lot_head = tof.group(0).replace("<w:t>Table of Figures</w:t>", "<w:t>List of Tables</w:t>").replace("<w:lastRenderedPageBreak/>", "")
 lot_head = re.sub(r' w14:paraId="[^"]+"| w14:textId="[^"]+"', "", lot_head)
-block = "".join(entry(t, caps[k]) for _, _, k, t in figs) + lot_head + "".join(entry(t, caps[k]) for _, _, k, t in tabs)
+def rows(cs):
+    return [(t, caps[k], cap_name(k)) for _, _, k, t in cs]
+
+
+block = (entry_list(rows(figs), "Figure") + lot_head + entry_list(rows([c for c in tabs if c[1].isdigit()]), "Table")
+         + entry_list(rows([c for c in tabs if not c[1].isdigit()]), "TableA"))
 x = x[:tof.end()] + block + x[anchor:]
 
 open(path, "w", encoding="utf-8").write(x)
