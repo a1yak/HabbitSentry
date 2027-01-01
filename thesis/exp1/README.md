@@ -405,6 +405,7 @@ styles of random passwords (`train_d5c.py`); it was the only variant trained. `t
 | Unseen file kinds: F1 (the same) | 0.84 | 0.81 |
 | 250 held-out public documents flagged | 1.2% | 1.6% |
 | 2,402 technical documents flagged (the half the app's rules were tuned on) | 4.2% | 4.4% |
+| 2,378 technical documents flagged (the other half; run by the author of the app's content check) | 4.3% | 4.7% |
 | Real e-mails: harmless ones flagged | 5.7% | 4.5% |
 | Real e-mails: secrets found, of 85 | 48 | 47 |
 
