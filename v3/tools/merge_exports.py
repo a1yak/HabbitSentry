@@ -1,11 +1,14 @@
 """
 Merge participant data files into one table for the modelling step.
 
-    python tools/merge_exports.py <folder with HabbitSentry_P-*.json> [-o dataset.csv]
+    python tools/merge_exports.py <folder with HabbitSentry_P-*.json> [-o dataset.csv] [--all-scans]
 
 One row per participant: features, normalised features, experience proxies,
-self-assessment answers, domain scores and one 0/1 column per rule id.
-Duplicate participant IDs keep the latest scan.
+self-assessment answers, domain scores, user levels and one 0/1 column per rule id.
+Duplicate participant IDs keep the latest scan; --all-scans keeps every scan of a
+participant, numbered by date in the column scan_number, for repeated-scan analysis.
+User levels are calculated here from the features, so files saved before the app
+had levels get them too, and all rows use the same fuzzy model.
 """
 
 import argparse
@@ -16,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from habbitsentry.core import RULES  # noqa: E402
+from habbitsentry.levels import infer_levels  # noqa: E402
 
 
 def flatten(d):
@@ -35,6 +39,11 @@ def flatten(d):
                           ("score_", "domain_scores")):
         for k, v in (d.get(block) or {}).items():
             row[prefix + k.replace(" & ", "_").replace(" ", "_").lower()] = v
+    levels = infer_levels(d.get("features") or {})
+    for name, res in list(levels["domains"].items()) + [("overall", levels["overall"])]:
+        key = name.replace(" & ", "_").replace(" ", "_").lower()
+        row["level_" + key] = res["level"]
+        row["fuzzy_" + key] = res["fuzzy_score"]
     fired = {f["id"] for f in d.get("findings", [])}
     for rid in RULES:
         row["rule_" + rid] = int(rid in fired)
@@ -45,9 +54,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
     ap.add_argument("-o", "--out", default="dataset.csv")
+    ap.add_argument("--all-scans", action="store_true", help="keep every scan, not only the latest")
     args = ap.parse_args()
 
-    latest = {}
+    scans = {}
     for path in sorted(Path(args.folder).glob("*.json")):
         try:
             d = json.loads(path.read_text(encoding="utf-8"))
@@ -60,11 +70,13 @@ def main():
         if not d.get("consent", {}).get("given"):
             print("skipped (no consent):", path.name)
             continue
-        pid = d["participant_id"]
-        if pid not in latest or d.get("scan_date", "") >= latest[pid].get("scan_date", ""):
-            latest[pid] = d
+        scans.setdefault(d["participant_id"], []).append(d)
 
-    rows = [flatten(d) for d in latest.values()]
+    rows = []
+    for files in scans.values():
+        files.sort(key=lambda d: d.get("scan_date") or "")     # stable: same-day files keep name order
+        numbered = [dict(flatten(d), scan_number=i) for i, d in enumerate(files, 1)]
+        rows += numbered if args.all_scans else numbered[-1:]
     if not rows:
         print("No participant files found.")
         return 1
@@ -77,7 +89,7 @@ def main():
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerows(rows)
-    print("Wrote %d participant rows, %d columns -> %s" % (len(rows), len(cols), args.out))
+    print("Wrote %d rows from %d participants, %d columns -> %s" % (len(rows), len(scans), len(cols), args.out))
     return 0
 
 

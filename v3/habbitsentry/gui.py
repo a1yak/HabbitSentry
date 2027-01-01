@@ -7,11 +7,13 @@ import subprocess
 import sys
 import threading
 import tkinter as tk
+import webbrowser
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-from . import config
-from .core import Scanner, build_export, default_save_dir, new_participant_id
+from . import config, participant
+from .core import Scanner, build_export, default_save_dir
+from .plan import percent
 
 SEVERITY_COLOURS = {"CRITICAL": "#B42318", "HIGH": "#C4320A", "MEDIUM": "#B54708", "LOW": "#475467"}
 ACCENT = "#1F4E79"
@@ -33,11 +35,19 @@ CONSENT_TEXT = (
     "many user names repeat on 3+ sites). Passwords are never read. Web addresses and user "
     "names are never saved.\n"
     "• Whether a password manager is installed.\n"
-    "• Your answers to a short optional questionnaire.\n\n"
+    "• Your answers to a short optional questionnaire.\n"
+    "• Scores and levels (Beginner, Intermediate, Expert) that the app calculates from the "
+    "checks above.\n\n"
     "WHAT IS NOT COLLECTED\n"
     "No passwords, no file contents, no file names, no web addresses, no browsing history, "
     "no user names, no name or e-mail. Nothing is sent over the internet: the app works fully "
-    "offline. You decide whether to send the data file.\n\n"
+    "offline. You decide whether to send the data file. Links to learning materials open in your "
+    "browser only when you click them.\n\n"
+    "REPEATED SCANS\n"
+    "When you save a data file, the app keeps your random participant ID on this computer, in "
+    "your user profile. If you run the app again, the new file carries the same ID, so the "
+    "researcher can compare your scans over time. The ID says nothing about who you are. You can "
+    "delete it from this computer at any time with the button on the last screen.\n\n"
     "YOUR RIGHTS\n"
     "Taking part is voluntary. You can stop at any time. Your data file carries a random "
     "participant ID; quote it to the researcher if you later want your data deleted.\n"
@@ -88,7 +98,7 @@ class App(tk.Tk):
         self.geometry("780x640")
         self.minsize(680, 540)
         self.home_override = home_override
-        self.participant_id = new_participant_id()
+        self.participant_id = participant.load_id(home_override) or participant.new_id()
         self.consent = False
         self.answers = {}
         self.report = None
@@ -113,6 +123,7 @@ class App(tk.Tk):
                 pass
         st.configure("Title.TLabel", font=(base[0], 17, "bold"), foreground=ACCENT)
         st.configure("H2.TLabel", font=(base[0], 12, "bold"))
+        st.configure("Level.TLabel", font=(base[0], 10, "bold"), foreground=ACCENT)
         st.configure("Muted.TLabel", foreground="#555")
         st.configure("Score.TLabel", font=(base[0], 34, "bold"), foreground=ACCENT)
         st.configure("Accent.TButton", font=(base[0], 10, "bold"))
@@ -262,6 +273,9 @@ class App(tk.Tk):
         right.pack(side="right")
         ttk.Label(right, text="%d/100" % port["overall_behavioral_hygiene_score"], style="Score.TLabel").pack()
         ttk.Label(right, text="overall hygiene score", style="Muted.TLabel").pack()
+        levels = port["user_levels"]
+        ttk.Label(right, text="Overall level: %s" % levels["overall"]["level"],
+                  style="H2.TLabel").pack(pady=(2, 0))
 
         foot = self._footer(c)
         sf = ScrollFrame(c)
@@ -272,10 +286,25 @@ class App(tk.Tk):
         grid = ttk.Frame(body)
         grid.pack(fill="x")
         for i, (dom, val) in enumerate(port["domain_scores"].items()):
-            ttk.Label(grid, text=dom, width=22).grid(row=i, column=0, sticky="w", pady=2)
-            pb = ttk.Progressbar(grid, maximum=100, value=val, length=360)
-            pb.grid(row=i, column=1, sticky="we", padx=8)
-            ttk.Label(grid, text=str(val)).grid(row=i, column=2, sticky="e")
+            lev = levels["domains"][dom]
+            ttk.Label(grid, text=dom, width=22).grid(row=2 * i, column=0, sticky="w", pady=(4, 0))
+            pb = ttk.Progressbar(grid, maximum=100, value=val, length=250)
+            pb.grid(row=2 * i, column=1, sticky="we", padx=8, pady=(4, 0))
+            ttk.Label(grid, text="%d/100" % val).grid(row=2 * i, column=2, sticky="e", pady=(4, 0))
+            ttk.Label(grid, text=lev["level"], style="Level.TLabel").grid(
+                row=2 * i, column=3, sticky="w", padx=(14, 0), pady=(4, 0))
+            why = "Based on %d of %d checks" % (lev["checks_used"], lev["checks_total"])
+            if lev["reason"]:
+                why += ": " + lev["reason"]
+                mix = percent(lev["memberships"])
+                if mix != lev["level"]:
+                    why += " (%s)" % mix
+            ttk.Label(grid, text=why + ".", style="Muted.TLabel", wraplength=480).grid(
+                row=2 * i + 1, column=1, columnspan=3, sticky="w", padx=8)
+        ttk.Label(body, text="Overall level: %s (%s). The levels describe the settings and habits found on this computer, not "
+                             "everything you know about security."
+                             % (levels["overall"]["level"], levels["overall"]["reason"]), style="Muted.TLabel",
+                  wraplength=700).pack(anchor="w", pady=(8, 0))
 
         unc = r["meta"]["uncollected_checks"]
         if unc:
@@ -298,14 +327,60 @@ class App(tk.Tk):
                      justify="left", wraplength=600).pack(anchor="w")
 
         if r["upskilling_plan"]:
-            ttk.Label(body, text="Your upskilling plan", style="H2.TLabel").pack(anchor="w", pady=(14, 4))
-            for i, item in enumerate(r["upskilling_plan"], 1):
-                ttk.Label(body, text="%d. %s  (%s)" % (i, item["recommended_module"],
-                                                      item["estimated_time_investment"])).pack(anchor="w")
+            ttk.Label(body, text="Your upskilling plan", style="H2.TLabel").pack(anchor="w", pady=(14, 0))
+            ttk.Label(body, text="Most serious problem first, with materials chosen for your level. "
+                                 "Priority and match are scores from 0 to 100.",
+                      style="Muted.TLabel").pack(anchor="w", pady=(0, 4))
+            for item in r["upskilling_plan"]:
+                self._plan_step(body, item)
 
         ttk.Button(foot, text="Save my full report…", command=self._save_report).pack(side="left")
         ttk.Button(foot, text="Next: share anonymous data →", style="Accent.TButton",
                    command=self.show_share).pack(side="right")
+
+    def _plan_step(self, parent, item):
+        bg = "#F7F8FA"
+        card = tk.Frame(parent, background=bg, padx=10, pady=6)
+        card.pack(fill="x", pady=3)
+        head = tk.Frame(card, background=bg)
+        head.pack(fill="x")
+        tk.Label(head, text="%d. %s" % (item["priority"], item["competency_gap"]), bg=bg,
+                 font=(self.base_font[0], 10, "bold")).pack(side="left")
+        tk.Label(head, text=item["risk_level"], fg="white", bg=SEVERITY_COLOURS[item["risk_level"]],
+                 font=(self.base_font[0], 8, "bold"), padx=6).pack(side="left", padx=8)
+        level = item["level"]
+        tk.Label(head, text="%s · %s" % (item["domain"], level), fg="#555", bg=bg).pack(side="left")
+        tk.Label(head, text="priority %d" % round(item["priority_score"]), fg="#555", bg=bg).pack(side="right")
+        tk.Label(card, text="Why here: " + item["why"], fg="#555", bg=bg, anchor="w", justify="left",
+                 wraplength=660).pack(anchor="w")
+        for action in item["actions"]:
+            tk.Label(card, text="• " + action, bg=bg, anchor="w", justify="left",
+                     wraplength=660).pack(anchor="w")
+        if not item["resources"]:
+            tk.Label(card, text="No learning material for this system in the catalogue yet.",
+                     fg="#555", bg=bg).pack(anchor="w")
+        for res in item["resources"]:
+            self._link(card, "Learn: " + res["title"], res["url"], bg, wraplength=660).pack(anchor="w")
+            row = tk.Frame(card, background=bg)
+            row.pack(anchor="w", padx=(12, 0))
+            facts = ["match %d" % round(res["match"]), res["provider"]]
+            if res["minutes"]:
+                facts.append("%d min" % res["minutes"] if res["minutes"] <= 60
+                             else "%d hours" % round(res["minutes"] / 60))
+            if "EN" not in res["languages"]:
+                facts.append("only in " + ", ".join(res["languages"]))
+            tk.Label(row, text=" · ".join(facts), fg="#555", bg=bg).pack(side="left")
+            for lang, url in res["translations"].items():
+                self._link(row, lang, url, bg).pack(side="left", padx=(8, 0))
+            tk.Label(card, text="Why this: %s." % res["why"], fg="#555", bg=bg, anchor="w", justify="left",
+                     wraplength=640).pack(anchor="w", padx=(12, 0))
+
+    def _link(self, parent, text, url, bg, **kw):
+        lab = tk.Label(parent, text=text, fg=ACCENT, bg=bg, cursor="hand2", anchor="w", justify="left",
+                       font=(self.base_font[0], 10, "underline"), takefocus=True, **kw)
+        for event in ("<Button-1>", "<Return>"):
+            lab.bind(event, lambda e: webbrowser.open(url))
+        return lab
 
     def _save_report(self):
         path = filedialog.asksaveasfilename(
@@ -322,10 +397,18 @@ class App(tk.Tk):
         c = self.container
         ttk.Label(c, text="Share your anonymous data", style="Title.TLabel").pack(anchor="w")
         ttk.Label(c, text="Below is the complete content of the data file, exactly as it will be saved. "
-                          "It contains only counts, on/off settings and your questionnaire answers.",
+                          "It contains only counts, on/off settings, the scores and levels calculated from them, and "
+                          "your questionnaire answers.",
                   style="Muted.TLabel", wraplength=720).pack(anchor="w", pady=(0, 6))
-        ttk.Label(c, text="Your participant ID: %s  (keep it if you may want your data deleted later)"
-                  % self.participant_id, style="H2.TLabel").pack(anchor="w", pady=(0, 6))
+        row = ttk.Frame(c)
+        row.pack(fill="x", pady=(0, 6))
+        ttk.Label(row, text="Your participant ID: %s" % self.participant_id,
+                  style="H2.TLabel").pack(side="left")
+        ttk.Button(row, text="Use a new ID", command=self._new_id).pack(side="right")
+        ttk.Label(c, text="Note the ID if you may want your data deleted later. It is kept on this computer "
+                          "when you save the file, so a later scan can be linked to this one. “Use a new "
+                          "ID” deletes it from this computer, for example when another person takes part.",
+                  style="Muted.TLabel", wraplength=720).pack(anchor="w", pady=(0, 6))
         foot = self._footer(c)
         box = ttk.Frame(c)
         box.pack(fill="both", expand=True)
@@ -344,8 +427,18 @@ class App(tk.Tk):
         ttk.Button(foot, text="Save data file…", style="Accent.TButton",
                    command=self._save_export).pack(side="right", padx=8)
 
+    def _new_id(self):
+        if not participant.forget_id(self.home_override):
+            messagebox.showerror(config.APP_NAME, "The ID could not be deleted from this file:\n%s"
+                                 % participant.id_file(self.home_override))
+            return
+        self.participant_id = participant.new_id()
+        self.export["participant_id"] = self.participant_id
+        self._saved_path = None
+        self.show_share()
+
     def _save_export(self):
-        name = "HabbitSentry_%s.json" % self.participant_id
+        name = "HabbitSentry_%s_%s.json" % (self.participant_id, self.export["scan_date"])
         path = filedialog.asksaveasfilename(
             title="Save anonymous data file", initialdir=str(default_save_dir()),
             initialfile=name, defaultextension=".json", filetypes=[("JSON", "*.json")])
@@ -353,6 +446,7 @@ class App(tk.Tk):
             return
         Path(path).write_text(json.dumps(self.export, indent=2, ensure_ascii=False), encoding="utf-8")
         self._saved_path = Path(path)
+        participant.keep_id(self.participant_id, self.home_override)
         self._share_status.configure(
             text="Saved to %s\nPlease e-mail this file to %s. Thank you for taking part!"
                  % (path, config.RESEARCHER_CONTACT))

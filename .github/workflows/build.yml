@@ -20,10 +20,10 @@ jobs:
       - name: Validation scenarios
         run: python v3/validation/run_validation.py
       - name: Build participant app
-        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name HabbitSentry v3/main.py
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --add-data "thesis/learning_catalogue/catalogue.csv:data" --name HabbitSentry v3/main.py
       - name: Build diagnostics tool (Windows)
         if: runner.os == 'Windows'
-        run: python -m PyInstaller --noconfirm --onefile --console --name HabbitSentry-diagnose v3/main.py
+        run: python -m PyInstaller --noconfirm --onefile --console --add-data "thesis/learning_catalogue/catalogue.csv:data" --name HabbitSentry-diagnose v3/main.py
       - uses: actions/upload-artifact@v4
         with:
           name: HabbitSentry-${{ runner.os }}

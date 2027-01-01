@@ -2,7 +2,8 @@
 HabbitSentry scanning engine (v3).
 
 Local-only, standard-library-only extraction of behavioural security features,
-followed by the interpretable rule baseline described in MRW2 Chapter 2.
+followed by the interpretable rule baseline described in MRW2 Chapter 2, a fuzzy
+user level per domain (levels.py) and a ranked upskilling plan (plan.py).
 
 Privacy rules enforced here:
   * password values are never selected or read;
@@ -21,12 +22,13 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
-import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from . import config
+from .levels import infer_levels
+from .plan import build_plan
 
 UNKNOWN = None  # tri-state: True / False / None (= unknown, not collected)
 
@@ -923,9 +925,8 @@ def experience_proxies(f, overall):
 def build_report(features, os_type, uncollected, diagnostics):
     findings = evaluate_rules(features)
     domain_scores, overall = score(findings)
-    gaps = sorted({f["competency_gap"] for f in findings})
-    plan = [{"competency_gap": g, "recommended_module": "Introduction to %s" % g,
-             "estimated_time_investment": "20-30 min"} for g in gaps]
+    levels = infer_levels(features)
+    plan = build_plan(findings, levels, os_type, features.get("browsers_detected", []))
     return {
         "meta": {
             "engine_version": config.ENGINE_VERSION,
@@ -940,7 +941,8 @@ def build_report(features, os_type, uncollected, diagnostics):
         },
         "discovered_environments": features.get("browsers_detected", []),
         "competency_portfolio": {"domain_scores": domain_scores,
-                                 "overall_behavioral_hygiene_score": overall},
+                                 "overall_behavioral_hygiene_score": overall,
+                                 "user_levels": levels},
         "anomalies": findings,
         "upskilling_plan": plan,
         "features": {k: v for k, v in features.items() if k not in ("browsers_detected", "password_managers")},
@@ -953,13 +955,10 @@ def build_report(features, os_type, uncollected, diagnostics):
 # --------------------------------------------------------------------------
 # Anonymous research export
 # --------------------------------------------------------------------------
-def new_participant_id():
-    return "P-" + uuid.uuid4().hex[:8].upper()
-
-
 def build_export(report, participant_id, self_assessment, consent_given):
     meta = report["meta"]
     feats = dict(report["features"])
+    levels = report["competency_portfolio"]["user_levels"]
     return {
         "schema": config.EXPORT_SCHEMA,
         "participant_id": participant_id,
@@ -977,6 +976,13 @@ def build_export(report, participant_id, self_assessment, consent_given):
         "findings": [{"id": f["id"], "risk_level": f["risk_level"]} for f in report["anomalies"]],
         "domain_scores": report["competency_portfolio"]["domain_scores"],
         "overall_score": report["competency_portfolio"]["overall_behavioral_hygiene_score"],
+        "user_levels": {
+            "model": levels["model"],
+            "domains": {d: {"level": r["level"], "fuzzy_score": r["fuzzy_score"]}
+                        for d, r in levels["domains"].items()},
+            "overall": {"level": levels["overall"]["level"],
+                        "fuzzy_score": levels["overall"]["fuzzy_score"]},
+        },
         "uncollected_checks": meta["uncollected_checks"],
     }
 

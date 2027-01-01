@@ -9,6 +9,11 @@ The current application lives in **[`v3/`](v3/README.md)**: a Tkinter participan
 local, privacy-preserving scan of four domains — OS & device posture, browser security, file
 organization, and password management — with an explainable rule baseline.
 
+After the scan, fuzzy logic calculates a level (Beginner, Intermediate or Expert) per domain, and the
+upskilling plan ranks learning materials from `thesis/learning_catalogue/catalogue.csv` and explains each
+choice. Method: `thesis/notes/level_and_plan_method.md`. To see the plan for a data file saved earlier:
+`python v3/tools/show_plan.py <file.json>`.
+
 ```bash
 python v3/main.py              # run the participant window
 python v3/main.py --cli         # print the full report as JSON, no window
