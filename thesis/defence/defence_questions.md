@@ -45,10 +45,10 @@ follows the secret–asset pairing of AssetHarvester (Basak et al., 2025).
 
 **6. Where is the AI in this work? Did you train a model yourself?**
 Yes. The trained detector (D5) is a gradient-boosted decision-tree model that learned from synthetic files and public
-documents what a secret looks like. Its version with more training data (D5b) has 18 KB and runs in the app's optional
-check of file contents. It reached F1 0.92 on the main corpus and 0.84 on the second one. On real e-mails it found 56% of
+documents what a secret looks like. Its version with more training data (D5b) has 18 KB. It reached F1 0.92 on the main corpus and 0.84 on the second one. On real e-mails it found 56% of
 the secrets and flagged 5.7% of the harmless ones. I compared it with two ready-made models: GLiNER (85% and 3.1%) and a
-local language model, Qwen3-4B (100% and 9.4%). They are better on real text but need model files of 1.2 and 2.5 GB. The
+local language model, Qwen3-4B (100% and 9.4%). They are better on real text but need model files of 1.2 and 2.5 GB. The app's optional check of file contents
+uses D5c, a later version of my model trained with more kinds of passwords and about equal on the other measures. The
 user level is set by fuzzy inference, which is rule-based AI without training (Sections 2.3, 3.3.5, 3.8 and 4.1).
 
 **7. With 150 files, how much can Experiment 1 show?**
@@ -129,6 +129,7 @@ detector (F1 0.89 against 0.72, p = 0.04), so H1c does not hold there (Section 4
   lower-case letters, digits and symbols without a capital (Section 4.2; `exp1/three_line_notes.py`). The example from the feedback on the
   earlier report has such a password and is narrowly missed (0.14, threshold 0.16); D5, D3, GLiNER and D4 flag it.
   A later version, D5c, flags 83% of these notes and finds the example (0.28, threshold 0.18); otherwise it is about equal to D5b.
+  The app uses D5c.
 - What counts as sensitive (Section 2.3): passwords and other credentials, and identifiers that can be misused directly
   (personal code, passport, bank account, card number). Names, contact details, a login without its password, UUIDs,
   serial numbers and hashes do not count on their own.
