@@ -4,7 +4,8 @@ Ranked and explained upskilling plan: findings + fuzzy levels + learning catalog
 Ranker. One step per competency gap, ordered by a priority from 0 to 100:
     priority = severity weight x (1 + need) / 60 x 100
     severity weight  the weight of the gap's most serious finding (30, 18, 10 or 5, as in core.py)
-    need             1 - fuzzy score / 100 of the domain, so a weaker area comes first
+    need             1 - fuzzy score / 100 of the domain, so a weaker area comes first;
+                     0.5 when the domain has no level
 With the scores the fuzzy model can give (18-82), a more serious finding always stays
 above a less serious one, and the need orders gaps of equal severity.
 
@@ -28,6 +29,7 @@ from urllib.parse import quote, urlsplit
 from .levels import LEVELS
 
 SEVERITY_ORDER = ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
+UNKNOWN_NEED = 0.5                      # an area without a level counts as average
 MAX_PRIORITY_RAW = 60                   # severity weight 30 x (1 + need 1)
 MATCH_POINTS = {"level": 45, "topic": 25, "language": 20, "browser": 5, "length": 5}
 MAX_RESOURCES = 2
@@ -174,6 +176,8 @@ def _explain_step(step, previous, degrees):
         return text + " It comes after step %d, which is %s." % (n, previous["risk_level"])
     if previous["domain"] == step["domain"] or previous["priority_score"] == step["priority_score"]:
         return text + " Step %d has the same priority, so you can take either first." % n
+    if step["level"] not in LEVELS or previous["level"] not in LEVELS:
+        return text + " Step %d is equally serious; an area without a known level counts as average." % n
     return text + " Step %d is equally serious, but your level is lower there." % n
 
 
@@ -189,7 +193,7 @@ def build_plan(findings, levels, os_type, browsers, catalogue=None):
     for gap, group in gaps.items():
         result = levels["domains"][group[0]["domain"]]
         fuzzy = result["fuzzy_score"]
-        need = 0.0 if fuzzy is None else 1 - fuzzy / 100
+        need = UNKNOWN_NEED if fuzzy is None else 1 - fuzzy / 100
         weight = -group[0]["score_impact"]
         steps.append({
             "priority": 0,

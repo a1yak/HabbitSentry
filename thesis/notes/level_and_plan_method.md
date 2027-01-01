@@ -25,7 +25,8 @@ and no language model is used.
 
 ## Ranker
 - One step per competency gap. Priority (0-100) = severity weight of the most serious finding x (1 + need) / 60 x 100,
-  with the S0 weights 30, 18, 10, 5 and need = 1 - centroid / 100. Severity always dominates; the need orders gaps of
+  with the S0 weights 30, 18, 10, 5 and need = 1 - centroid / 100 (0.5 when
+  the domain has no level). Severity always dominates; the need orders gaps of
   equal severity.
 - Two resources per step, by match (0-100): level 45, topic 25, language 20, browser 5, length 5. The level part weights
   the distance between resource level and user level by the fuzzy memberships. Resources for another operating system

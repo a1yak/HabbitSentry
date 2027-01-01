@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from habbitsentry import participant  # noqa: E402
 from habbitsentry.core import RULES, SEVERITY_IMPACT, build_report  # noqa: E402
 from habbitsentry.levels import INF, LEVELS, NOT_ENOUGH, RULE_BASE, infer_domain, infer_levels  # noqa: E402
-from habbitsentry.plan import SEVERITY_ORDER, MATCH_POINTS, load_catalogue, rank_resources  # noqa: E402
+from habbitsentry.plan import SEVERITY_ORDER, MATCH_POINTS, build_plan, load_catalogue, rank_resources  # noqa: E402
 
 OS, BROWSER, FILES, PASSWORDS = RULE_BASE
 CLEAN = {
@@ -162,11 +162,25 @@ def _check_plan(errors):
             errors.append("resources for %s: expected %s, got %s" % (degrees, expected, got))
     if sum(MATCH_POINTS.values()) != 100:
         errors.append("the match points do not add up to 100")
-    # The ranker promise: a more serious finding stays above a less serious one in every area.
-    low, high = 0.184, 0.816
-    weights = [SEVERITY_IMPACT[s] for s in SEVERITY_ORDER]
-    if any(a * (1 + low) <= b * (1 + high) for a, b in zip(weights, weights[1:])):
-        errors.append("the need can outweigh the severity")
+    # The ranker promise: a more serious finding stays above a less serious one, whatever
+    # the levels of the two areas are, and also when one of them has no level.
+    scores = {}
+    for rule_id, (domain, severity, gap, remediation) in RULES.items():
+        for fuzzy in (None, 18.4, 50.0, 81.6):
+            finding = {"id": rule_id, "domain": domain, "risk_level": severity, "competency_gap": gap,
+                       "remediation": remediation, "score_impact": -SEVERITY_IMPACT[severity]}
+            level = {"domains": {domain: {"level": NOT_ENOUGH, "fuzzy_score": fuzzy, "memberships": None}}}
+            scores.setdefault(severity, []).append(
+                build_plan([finding], level, "Windows", [], [])[0]["priority_score"])
+    for a, b in zip(SEVERITY_ORDER, SEVERITY_ORDER[1:]):
+        if min(scores[a]) <= max(scores[b]):
+            errors.append("a %s finding can rank below a %s one" % (a, b))
+    report = build_report(dict(CLEAN, firewall_enabled=False, disk_encryption_enabled=None,
+                               screen_lock_timeout_seconds=-1, password_manager_detected=False,
+                               insecure_http_passwords_count=1, reused_usernames_count=5), "Windows", [], {})
+    ranks = [SEVERITY_ORDER.index(p["risk_level"]) for p in report["upskilling_plan"]]
+    if ranks != sorted(ranks):
+        errors.append("an area without a level breaks the order by severity")
 
 
 def _check_participant_id(errors):
