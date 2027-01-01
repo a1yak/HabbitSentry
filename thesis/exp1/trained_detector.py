@@ -233,9 +233,7 @@ def score(text, model=None):
     """Highest candidate probability in the text, with its line number and the candidate itself."""
     global _model
     if model is None:
-        if _model is None:
-            _model = load()
-        model = _model
+        model = _model = _model or load()
     best = (0.0, 0, "")
     for ln, tok, sh, ctx in describe(text):
         p = probability(model, sh, ctx)
@@ -244,12 +242,5 @@ def score(text, model=None):
     return best
 
 
-def threshold():
-    global _model
-    if _model is None:
-        _model = load()
-    return _model["threshold"]
-
-
 def detect(text, model=None):
-    return score(text, model)[0] >= (model["threshold"] if model else threshold())
+    return score(text, model)[0] >= (model or _model)["threshold"]

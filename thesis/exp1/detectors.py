@@ -291,13 +291,28 @@ import detectors_models  # noqa: E402
 DETECTORS["D2b"] = ("off-the-shelf PII detection (GLiNER)", detectors_models.d2b_gliner, True)
 DETECTORS["D4"] = ("local language model", detectors_models.d4_llm, True)
 
-# D5: the trained detector (train_d5.py). Inference needs only the standard library.
+# D3f: D3 with the filters of the app's content check (v3/habbitsentry/detectors.py), which were tuned on
+# real technical documents after the results of D3 were known.
+try:
+    from habbitsentry import detectors as v3_detectors  # noqa: E402
+
+    DETECTORS["D3f"] = ("candidates and co-occurrence, filtered",
+                        lambda path, name, text: ((lambda k: (bool(k), " ".join(sorted(k))))(v3_detectors.d3_filtered(text))), True)
+except ImportError:
+    pass
+
+# D5 and D5b: the trained detectors (train_d5.py). Inference needs only the standard library.
 import trained_detector  # noqa: E402
 
-
-def d5_trained(path, name, text):
-    p, line, _tok = trained_detector.score(text)
-    return p >= trained_detector.threshold(), "p=%.2f line %d" % (p, line)
+_trained = {}
 
 
-DETECTORS["D5"] = ("trained detector", d5_trained, True)
+def _run_trained(name, text):
+    if name not in _trained:
+        _trained[name] = trained_detector.load(os.path.join(HERE, "%s_model.json" % name.lower()))
+    p, line, _tok = trained_detector.score(text, _trained[name])
+    return p >= _trained[name]["threshold"], "p=%.2f line %d" % (p, line)
+
+
+DETECTORS["D5"] = ("trained detector", lambda path, name, text: _run_trained("D5", text), True)
+DETECTORS["D5b"] = ("trained detector, more file kinds", lambda path, name, text: _run_trained("D5b", text), True)

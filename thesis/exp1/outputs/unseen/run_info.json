@@ -27,6 +27,13 @@
   "cpus": 4,
   "repeats": 3
  },
+ "D3f": {
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "system": "Linux",
+  "cpus": 4,
+  "repeats": 3
+ },
  "D5": {
   "python": "3.13.18",
   "machine": "x86_64",
