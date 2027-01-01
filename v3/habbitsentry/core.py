@@ -9,7 +9,10 @@ Privacy rules enforced here:
   * password values are never selected or read;
   * user names, web origins and file names are only held in memory while
     features are computed and are never written to any output;
-  * outputs contain counts, flags and derived findings only.
+  * outputs contain counts, flags and derived findings only;
+  * file contents are opened only with the user's separate agreement (check_contents).
+    The text is discarded after each file, and the names of the files found stay in
+    memory (Scanner.content_matches) to be shown on the screen.
 """
 
 import json
@@ -21,14 +24,16 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import config
+from . import config, contents
+from .detectors import CREDENTIAL, DETECTORS, PERSONAL
 from .levels import infer_levels
-from .plan import build_plan
+from .plan import SEVERITY_IMPACT, build_plan
 
 UNKNOWN = None  # tri-state: True / False / None (= unknown, not collected)
 
@@ -38,8 +43,6 @@ DOMAINS = [
     "File Organization",
     "Password Management",
 ]
-
-SEVERITY_IMPACT = {"CRITICAL": 30, "HIGH": 18, "MEDIUM": 10, "LOW": 5}
 
 # Thresholds (kept identical to the validated v2.0 rule base).
 SCREEN_LOCK_MAX_SECONDS = 900          # CIS: machine inactivity limit <= 900 s
@@ -149,6 +152,19 @@ RULES = {
                                 "Move credentials into a dedicated password manager for stronger protection."),
     "WARN_NO_PASSWORD_MANAGER": ("Password Management", "MEDIUM", "Password Management",
                                  "Adopt Bitwarden, KeePassXC, or 1Password instead of storing credentials manually."),
+}
+
+# Findings of the optional content check. Each has the severity and the competency gap of
+# the file-name rule it extends. They do not change the fixed-weight score, which would
+# otherwise depend on whether the user agreed to the check; they do enter the user level
+# and the upskilling plan.
+CONTENT_RULES = {
+    "ERR_FILE_CONTENT_CRED": ("File Organization", "CRITICAL", "Credential Management Hygiene",
+                              "Move the login details in these files into a password manager and delete them from the files."),
+    "WARN_FILE_CONTENT_SENSITIVE_DESKTOP": ("File Organization", "HIGH", "Secure Data Storage",
+                                            "Move the files with personal numbers from the Desktop into an encrypted location."),
+    "WARN_FILE_CONTENT_SENSITIVE_DOWNLOADS": ("File Organization", "MEDIUM", "Secure Data Storage",
+                                              "Move the files with personal numbers out of Downloads, or delete them."),
 }
 
 
@@ -271,13 +287,15 @@ def ratio(value, low, high):
 # Scanner
 # --------------------------------------------------------------------------
 class Scanner:
-    def __init__(self, home_override=None, progress=None):
+    def __init__(self, home_override=None, progress=None, check_contents=False):
         self.os_type = platform.system()  # 'Windows', 'Linux', 'Darwin'
         self.test_mode = home_override is not None
         self.home = Path(home_override) if home_override else Path.home()
         self.progress = progress or (lambda step, total, label: None)
         self.uncollected = []
         self.diagnostics = {}
+        self.check_contents = check_contents      # only with the user's separate agreement
+        self.content_matches = []                 # (folder, file name, kinds): for the screen, never saved
 
     # ---------------- user folders ----------------
     def user_folders(self):
@@ -655,6 +673,46 @@ class Scanner:
                     ind["unencrypted_archives_count"] += 1
         return ind
 
+    def extract_content_indicators(self, tick=lambda done, total: None):
+        """Optional content check of the files that the file-name check looks at. A file whose
+        name already counts as a finding is not counted again in the last three counters."""
+        ind = {
+            "content_files_checked_count": 0,
+            "content_files_not_checked_count": 0,
+            "content_flagged_files_count": 0,
+            "content_credential_files_count": 0,
+            "content_sensitive_files_desktop_count": 0,
+            "content_sensitive_files_downloads_count": 0,
+        }
+        files = []
+        for label, folder in self.user_folders().items():
+            try:
+                files += [(label, e.name, e.path) for e in sorted(os.scandir(folder), key=lambda e: e.name)
+                          if contents.file_format(e.name) and e.is_file()]
+            except OSError:
+                continue
+        detect = DETECTORS[config.CONTENT_DETECTOR]
+        deadline = time.monotonic() + config.CONTENT_TIME_LIMIT_SECONDS
+        for i, (label, name, path) in enumerate(files):
+            tick(i, len(files))
+            text = contents.read_text(path) if time.monotonic() < deadline else None
+            if text is None:
+                ind["content_files_not_checked_count"] += 1
+                continue
+            ind["content_files_checked_count"] += 1
+            kinds = detect(text)
+            if not kinds:
+                continue
+            ind["content_flagged_files_count"] += 1
+            self.content_matches.append((label, name, sorted(kinds)))
+            sensitive_name, credential_name, _ = classify_filename(name)
+            if CREDENTIAL in kinds and not credential_name:
+                ind["content_credential_files_count"] += 1
+            # as in the file-name check, documents count on the Desktop and in Downloads only
+            if PERSONAL in kinds and not sensitive_name and label != "Documents":
+                ind["content_sensitive_files_%s_count" % label.lower()] += 1
+        return ind
+
     # ---------------- 4. Passwords & credential store ----------------
     def extract_password_indicators(self):
         ind = {
@@ -800,6 +858,13 @@ class Scanner:
             ("Checking saved-password metadata", self.extract_password_indicators),
             ("Looking for password managers", self.detect_password_managers),
         ]
+        if self.check_contents:
+            def check():
+                number, label = len(steps) - 1, steps[-1][0]
+                return self.extract_content_indicators(lambda done, total: self.progress(
+                    number, len(steps), "%s (%d of %d)" % (label, done + 1, total)))
+            check.__name__ = "extract_content_indicators"
+            steps.append(("Checking file contents", check))
         raw = {}
         for i, (label, fn) in enumerate(steps):
             self.progress(i, len(steps), label)
@@ -812,7 +877,7 @@ class Scanner:
 
         features = {}
         for part in ("extract_os_posture", "extract_browser_metrics", "extract_file_indicators",
-                     "extract_password_indicators", "detect_password_managers"):
+                     "extract_password_indicators", "detect_password_managers", "extract_content_indicators"):
             features.update(raw.get(part, {}))
         return build_report(features, self.os_type, sorted(set(self.uncollected)), self.diagnostics)
 
@@ -824,11 +889,11 @@ def evaluate_rules(f):
     findings = []
 
     def fire(rule_id, text):
-        domain, severity, gap, remediation = RULES[rule_id]
+        domain, severity, gap, remediation = RULES.get(rule_id) or CONTENT_RULES[rule_id]
         findings.append({
             "id": rule_id, "domain": domain, "risk_level": severity, "finding": text,
             "remediation": remediation, "competency_gap": gap,
-            "score_impact": -SEVERITY_IMPACT[severity],
+            "score_impact": -SEVERITY_IMPACT[severity] if rule_id in RULES else 0,
         })
 
     if f.get("firewall_enabled") is False:
@@ -877,6 +942,16 @@ def evaluate_rules(f):
              % f["total_saved_passwords"])
     if not pm:
         fire("WARN_NO_PASSWORD_MANAGER", "No dedicated password manager was detected.")
+
+    if f.get("content_credential_files_count", 0) > 0:
+        fire("ERR_FILE_CONTENT_CRED", "%d more file(s) seem to contain login details, found by reading the contents."
+             % f["content_credential_files_count"])
+    if f.get("content_sensitive_files_desktop_count", 0) > 0:
+        fire("WARN_FILE_CONTENT_SENSITIVE_DESKTOP", "%d more file(s) on the Desktop seem to contain card, bank account or "
+             "personal ID numbers." % f["content_sensitive_files_desktop_count"])
+    if f.get("content_sensitive_files_downloads_count", 0) > 0:
+        fire("WARN_FILE_CONTENT_SENSITIVE_DOWNLOADS", "%d more file(s) in Downloads seem to contain card, bank account or "
+             "personal ID numbers." % f["content_sensitive_files_downloads_count"])
 
     order = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
     findings.sort(key=lambda x: order[x["risk_level"]])
@@ -927,6 +1002,7 @@ def build_report(features, os_type, uncollected, diagnostics):
     domain_scores, overall = score(findings)
     levels = infer_levels(features)
     plan = build_plan(findings, levels, os_type, features.get("browsers_detected", []))
+    content_done = "content_files_checked_count" in features
     return {
         "meta": {
             "engine_version": config.ENGINE_VERSION,
@@ -936,8 +1012,12 @@ def build_report(features, os_type, uncollected, diagnostics):
             "elevated_privileges": is_elevated(),
             "privacy_note": ("Local-only scan. Only aggregate counts are stored. Usernames, origins, "
                              "and file names are read transiently and never persisted. Password "
-                             "values are never read."),
+                             "values are never read."
+                             + (" With the user's separate agreement, file contents were checked in "
+                                "memory; no text was stored." if content_done else "")),
             "uncollected_checks": uncollected,
+            "content_check": {"done": content_done,
+                              "detector": config.CONTENT_DETECTOR if content_done else None},
         },
         "discovered_environments": features.get("browsers_detected", []),
         "competency_portfolio": {"domain_scores": domain_scores,
@@ -955,7 +1035,7 @@ def build_report(features, os_type, uncollected, diagnostics):
 # --------------------------------------------------------------------------
 # Anonymous research export
 # --------------------------------------------------------------------------
-def build_export(report, participant_id, self_assessment, consent_given):
+def build_export(report, participant_id, self_assessment, consent_given, content_consent=False):
     meta = report["meta"]
     feats = dict(report["features"])
     levels = report["competency_portfolio"]["user_levels"]
@@ -967,7 +1047,9 @@ def build_export(report, participant_id, self_assessment, consent_given):
         "os": {"family": meta["target_os"], "release": meta.get("os_release", ""),
                "build": platform.version() if meta["target_os"] == "Windows" else ""},
         "elevated_privileges": meta["elevated_privileges"],
-        "consent": {"version": config.CONSENT_VERSION, "given": bool(consent_given)},
+        "consent": {"version": config.CONSENT_VERSION, "given": bool(consent_given),
+                    "file_contents": bool(content_consent)},
+        "content_check": meta["content_check"],
         "self_assessment": self_assessment or {},
         "features": feats,
         "browsers_detected": report.get("discovered_environments", []),
