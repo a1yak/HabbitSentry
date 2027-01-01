@@ -101,7 +101,7 @@ labels, the threshold (0.5) and the division into parts of 150 words used for D2
 | Pilot corpus, 150: found of 75 / false alarms of 75 | 64 / 26 | 58 / 0 | 67 / 6 | **72 / 6** |
 | Unseen kinds, 150: found of 75 / false alarms of 75 | 46 / 25 | 43 / 14 | 63 / 17 | **68 / 26** |
 | Pilot files that only discuss passwords, flagged of 24 | 24 | 0 | 0 | **0** |
-| The same among the unseen kinds, of 24 | 23 | 14 | 5 | **14** |
+| The same among the unseen kinds, of 24 | 24 | 14 | 5 | **14** |
 | Made-up notes, 800: found | - | 3% | 83% | **83%** |
 | Real technical documents, 100 from the held-out half, no .yaml: flagged | - | 3 | 7 | **10** |
 | The project's own documents, 20: flagged | - | 6 | 7 | **11** |
