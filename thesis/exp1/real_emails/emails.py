@@ -25,12 +25,21 @@ Protocol, fixed before any detector was run on the e-mails:
     all guests. The result with them counted as sensitive is given as well.
  5. Every labelled message is weighted by (messages in its group / labelled messages in its group).
 D0 is not used, because e-mails have no file names.
+
+Second sample, added after the 300 labels and before any detector result was looked at: only 2 of the 300
+messages held a secret, too few to measure how many secrets a detector finds. So 150 more messages are drawn
+from those outside the 20,000 that match a search for secrets (SEARCH below): 90 that look like a password or
+login with a value, 60 that hold a number shaped like a social security or payment card number. Messages about
+telephone conferences are left out, and of messages that differ only in digits one is kept. They are labelled
+in the same way (step "second", sheets second_*.txt, labels second_labels.csv). They give recall only: the
+search needs a keyword or a number shape, so secrets without either are missing, which favours the rules.
 """
 
 import argparse
 import csv
 import hashlib
 import json
+import multiprocessing
 import os
 import random
 import re
@@ -50,12 +59,21 @@ HINT = re.compile(r"pass ?-?(code|word|phrase)|\bpin\b|access (code|number)|user
                   r"|acc(oun)?t\.? ?(no|num|#)|routing|\baba\b|credit card|visa|master ?card|amex|passport|driver'?s? licen|\b\d{3}-\d{2}-\d{4}\b"
                   r"|\b(\d{4}[ -]?){3}\d{4}\b", re.I)
 PER_SHEET = 50
+SEARCH = {
+    "password": (90, re.compile(r"\b(pass ?word|passwd|pwd|pass ?phrase|pass ?code|pin|log ?-?in|user ?-?(id|name))\b( (name|id|number|code))?\s?(is|=|:)\s*[^\s:=]{3,}"
+                                r"|://[^\s/:@]+:[^\s/:@]+@", re.I)),
+    "number": (60, re.compile(r"(?<![\d-])\d{3}-\d{2}-\d{4}(?![\d-])|(?<![\d-])(\d{4}[ -]){3}\d{4}(?![\d-])|\b(ssn?|social security)\b[^\n]{0,20}\b\d{9}\b", re.I)),
+}
+CONFERENCE = re.compile(r"dial|conference|call-?in|\bhost\b|toll|participant", re.I)
 
 
-def sample(work):
+def _decide(text):
+    return core.decisions("message.txt", text)
+
+
+def load():
     import pyarrow.parquet as pq
     from huggingface_hub import HfFileSystem
-    os.makedirs(work, exist_ok=True)
     fs, seen, texts = HfFileSystem(), set(), []
     for i in range(3):
         with fs.open("datasets/corbt/enron-emails@%s/data/train-%05d-of-00003.parquet" % (REVISION, i)) as f:
@@ -66,13 +84,20 @@ def sample(work):
             if 20 <= len(b) <= 2500 and h not in seen:
                 seen.add(h)
                 texts.append("Subject: %s\n\n%s\n" % (s or "", b))
+    return texts
+
+
+def sample(work):
+    os.makedirs(work, exist_ok=True)
+    texts = load()
     print("messages of the right length, each text once:", len(texts))
     r = random.Random(SEED)
     pop = r.sample(texts, POPULATION)
     groups = {g: [] for g in SIZES}
     flagged = dict.fromkeys(FAST, 0)
-    for t in pop:
-        fl = core.decisions("message.txt", t)
+    with multiprocessing.Pool() as pool:
+        decided = pool.map(_decide, pop, 50)
+    for t, fl in zip(pop, decided):
         for d in FAST:
             flagged[d] += fl[d]
         g = core.group_of(fl)
@@ -90,14 +115,47 @@ def sample(work):
                 f.write("##### %d\n%s\n" % (x["n"], x["text"]))
 
 
-def models(work):
-    data = json.load(open(os.path.join(work, "sample.json"), encoding="utf-8"))
+def second(work):
+    texts = load()
+    used = set(random.Random(SEED).sample(range(len(texts)), POPULATION))      # the same messages as in sample()
+    r, drawn, found = random.Random(SEED + 1), [], {}
+    for kind, (size, pattern) in SEARCH.items():
+        seen, hits = set(), []
+        for i, t in enumerate(texts):
+            m = None if i in used or CONFERENCE.search(t) else pattern.search(t)
+            key = m and re.sub(r"[\d\s]+", "", t[max(0, m.start() - 80):m.end() + 40]).lower()
+            if m and key not in seen:
+                seen.add(key)
+                hits.append((i, t))
+        found[kind] = len(hits)
+        taken = {x["i"] for x in drawn}
+        drawn += [dict(i=i, text=t, kind=kind) for i, t in r.sample([h for h in hits if h[0] not in taken], size)]
+    r.shuffle(drawn)
+    for n, x in enumerate(drawn):
+        x["n"] = n + 1
+    with multiprocessing.Pool() as pool:
+        for x, fl in zip(drawn, pool.map(_decide, [x["text"] for x in drawn], 5)):
+            x["flags"] = {d: fl[d] for d in FAST}
+    json.dump({"found": found, "sample": drawn}, open(os.path.join(work, "second.json"), "w", encoding="utf-8"))
+    for k in range(0, len(drawn), PER_SHEET):
+        with open(os.path.join(work, "second_%d.txt" % (k // PER_SHEET + 1)), "w", encoding="utf-8") as f:
+            for x in drawn[k:k + PER_SHEET]:
+                f.write("##### %d\n%s\n" % (x["n"], x["text"]))
+    print("found by the search:", found, "drawn:", len(drawn))
+
+
+def models(work, name="sample", suffix=""):
+    data = json.load(open(os.path.join(work, name + ".json"), encoding="utf-8"))
     for d in ("D2b", "D4"):
         out = {}
         for x in data["sample"]:
             out[x["n"]] = int(detectors.DETECTORS[d][1]("", "message.txt", x["text"])[0])
-        json.dump(out, open(os.path.join(work, "%s.json" % d), "w"))
+        json.dump(out, open(os.path.join(work, "%s%s.json" % (d, suffix)), "w"))
         print(d, sum(out.values()), flush=True)
+
+
+def models2(work):
+    models(work, "second", "_second")
 
 
 def evaluate(work):
@@ -158,7 +216,7 @@ def evaluate(work):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["sample", "models", "evaluate"])
+    ap.add_argument("step", choices=["sample", "second", "models", "models2", "evaluate"])
     ap.add_argument("--work", required=True)
     a = ap.parse_args()
     globals()[a.step](a.work)
