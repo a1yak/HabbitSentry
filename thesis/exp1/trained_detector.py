@@ -176,17 +176,21 @@ def describe(text):
             lab = _LABEL.match(line)
             blank = i == 0 or not lines[i - 1].strip()
             a, b = max(0, i - 2), i + 3
-            for pos, tok, key in cands:
-                left = line[:pos]
+            start, stop = len(line) - len(line.lstrip()), len(line.rstrip(" ,;\"'"))
+            col, done = 0, 0
+            for pos, tok, key in sorted(cands):
+                end = pos + len(tok)
+                left = line[max(0, pos - 200):pos]     # long lines: only the nearest text counts
                 ctx = words(left)[-4:] + words(key)
                 if lab and lab.end() <= pos:
                     ctx += words(lab.group(1))[-3:]
                 if table:
-                    ctx += words(head[left.count(delim)])
-                right = words(line[pos + len(tok):])[:1]
+                    col, done = col + line.count(delim, done, pos), pos
+                    ctx += words(head[col])
+                right = words(line[end:end + 100])[:1]
                 ctxs = sorted({"L:" + w for w in ctx} | {"R:" + w for w in right} | {"P:" + w for w in pw})
                 sh = _shape(tok) + [
-                    float(line.strip() == tok), float(not left.strip()), float(not line[pos + len(tok):].strip(" ,;\"'")),
+                    float(line.strip() == tok), float(pos <= start), float(end >= stop),
                     min(ntok, 40), min(len(line), 400), float(bool(lab) and lab.end() <= pos), float(bool(key)),
                     float(left[-1:] in "+#№$€£" and left != ""), float(any(near[a:b])), float(any(mail[a:b])),
                     float(blank), float(0 < len(prev.split()) <= 3), float(table)]

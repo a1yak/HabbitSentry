@@ -8,9 +8,9 @@ Training data
   D5   1,500 synthetic files of the base file kinds (corpus generator, seed 20270102, --scale 10) and
        1,400 public documents (fetch_background.py, part "train") as ordinary text without secrets.
        corpus/unseen was not used in any way, so it is an independent test of D5.
-  D5b  the same plus 1,500 files of the file kinds of templates_unseen.py (seed 20270104). It was added
-       after D5 had been tested on corpus/unseen, with the same settings as D5, to see what more file
-       kinds change and to have a better model for use on real files.
+  D5b  the same plus 1,500 files of the file kinds of templates_unseen.py (seed 20270104) and 2,000 more
+       public technical documents (part "train2"). It was made after D5 had been tested, with the same
+       settings as D5, to see what more kinds of files change and to have a better model for real files.
   Every candidate string is labelled from the marked values of the manifest.
 
 Choices (model family, its settings, threshold) are made by cross-validation in which the held-out
@@ -80,6 +80,7 @@ def load_corpus(folder):
 
 
 def load_background(folder):
+    """Public documents; in every fold another fifth of them is left out."""
     out = []
     for i, x in enumerate(json.load(open(folder + ".json", encoding="utf-8"))):
         c = td.describe(open(os.path.join(folder, x["file"]), encoding="utf-8").read())
@@ -317,7 +318,7 @@ def main():
     judge("pilot", "D5", "base", exported, tried[chosen][1])
 
     # ---------------------------------------------------------------- D5b: both sets of file kinds, same settings
-    run2 = Run("D5b", run.syn + synthetic("unseen", SEED_B, tmp), bg)
+    run2 = Run("D5b", run.syn + synthetic("unseen", SEED_B, tmp), bg + load_background(os.path.join(a.background, "train2")))
     s, ms = run2.cv(MODELS[chosen])
     f, thr = run2.record(chosen, "held-out file kinds", s)
     run2.rows[-1]["chosen"] = "yes"

@@ -1,0 +1,39 @@
+name: real-files-test
+
+# Builds the Windows program of thesis/exp1/real_files (see its README).
+on:
+  push:
+    paths: ["thesis/exp1/**.py", "thesis/exp1/*.json", "v3/habbitsentry/**", ".github/workflows/real-files-test.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyinstaller pypdf==5.1.0
+      - name: Self-test from source
+        run: python thesis/exp1/real_files/app.py --selftest
+      - name: Build
+        shell: bash
+        run: >
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name HabbitSentry-real-files-test
+          --paths thesis/exp1 --paths thesis/exp1/real_files --paths v3
+          --add-data "thesis/exp1/d5_model.json;." --add-data "thesis/exp1/d5b_model.json;." --add-data "thesis/exp1/d3_params.json;."
+          --hidden-import pypdf --hidden-import generate_corpus thesis/exp1/real_files/app.py
+      - name: Self-test of the built program
+        shell: pwsh
+        run: |
+          $p = Start-Process dist/HabbitSentry-real-files-test.exe -ArgumentList "--selftest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HabbitSentry-real-files-test
+          path: dist/HabbitSentry-real-files-test.exe
+          if-no-files-found: error

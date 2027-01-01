@@ -1,0 +1,151 @@
+id,prediction,seconds,evidence
+001,0,0.222585,
+002,1,0.219872,passport number:1.00; credit card number:1.00
+003,0,0.212412,
+004,0,0.143830,
+005,1,0.214453,password:0.53
+006,1,0.192769,access token:0.51
+007,0,1.438462,
+008,0,0.211732,
+009,0,0.285322,
+010,0,0.224676,
+011,0,0.231084,
+012,0,0.195915,
+013,0,0.274169,
+014,0,0.118127,
+015,1,0.181200,password:0.97; password:0.91; password:0.51
+016,1,0.209842,password:0.98; password:0.95; access token:0.69
+017,1,0.263164,password:0.99; password:0.97; access token:0.64; credit card number:0.54
+018,0,1.157538,
+019,1,0.254143,password:0.99; API key:0.58
+020,1,0.238339,password:0.99; API key:0.87; API key:0.84
+021,1,0.222385,password:0.98
+022,1,0.272495,access token:0.52
+023,0,0.196651,
+024,1,0.234792,IBAN:1.00
+025,1,0.209729,bank account number:0.50
+026,0,0.227252,
+027,0,0.197951,
+028,1,0.212817,passport number:0.99
+029,1,0.328651,password:0.70; password:0.67; password:0.66; password:0.61; password:0.56; password:0.55
+030,0,1.111509,
+031,0,0.235135,
+032,1,0.276272,passport number:0.99; social security number:0.62
+033,1,0.212705,password:0.82; password:0.76; password:0.73; password:0.70; password:0.63; password:0.60
+034,1,0.259001,password:1.00; password:0.98; API key:0.95; password:0.95; API key:0.94; API key:0.90
+035,0,0.197856,
+036,0,0.390628,
+037,0,0.362820,
+038,1,0.202159,API key:0.50
+039,1,0.254331,access token:0.57
+040,0,0.173390,
+041,1,0.147470,password:0.91; password:0.69; access token:0.60; API key:0.55
+042,0,0.201547,
+043,0,0.200543,
+044,0,0.207096,
+045,0,0.230046,
+046,1,0.513315,password:0.52
+047,0,0.206775,
+048,0,0.210743,
+049,1,0.193236,password:0.97
+050,0,0.165733,
+051,0,0.145211,
+052,0,0.167256,
+053,0,0.166727,
+054,0,0.201105,
+055,1,0.218685,credit card number:0.99
+056,0,0.262449,
+057,0,0.720040,
+058,0,0.228815,
+059,1,0.334887,password:0.97
+060,1,0.209169,credit card number:0.96
+061,0,0.194551,
+062,0,0.190737,
+063,1,0.246562,password:0.97; password:0.91
+064,0,0.183701,
+065,1,0.298989,password:1.00
+066,1,0.332938,password:0.99; password:0.98; password:0.97; password:0.96; API key:0.56; password:0.56
+067,1,0.236941,password:0.98
+068,0,0.139486,
+069,0,0.161821,
+070,0,0.451209,
+071,1,0.222922,password:0.88; password:0.81
+072,1,0.334845,password:0.99; password:0.98; password:0.97; password:0.96; API key:0.56; password:0.56
+073,0,0.203261,
+074,0,0.195178,
+075,1,0.388509,password:0.52; password:0.50
+076,1,0.253777,password:0.99
+077,1,0.251279,password:1.00
+078,0,0.207704,
+079,0,0.237624,
+080,0,0.193739,
+081,1,0.490454,password:0.74; password:0.64; password:0.56
+082,1,0.317738,password:0.95; password:0.90; password:0.73; access token:0.65; password:0.51
+083,0,0.273321,
+084,0,0.212857,
+085,0,0.241530,
+086,1,0.207330,password:0.95; password:0.94; API key:0.65; access token:0.54; API key:0.50
+087,0,0.203400,
+088,1,0.271062,access token:0.59
+089,1,0.307746,password:0.99; API key:0.57
+090,0,0.393556,
+091,1,1.392755,password:0.66; password:0.51
+092,0,2.906650,
+093,0,1.701823,
+094,0,0.166534,
+095,1,0.316888,password:0.96
+096,1,0.239462,password:0.99
+097,0,0.276037,
+098,1,0.207952,password:0.97
+099,1,0.185146,API key:0.72; API key:0.60
+100,1,0.249207,password:1.00
+101,1,0.231317,password:0.99; API key:0.90; API key:0.89
+102,0,0.298764,
+103,0,0.196940,
+104,0,0.176054,
+105,0,0.261793,
+106,1,0.256319,passport number:0.99
+107,1,0.391691,API key:0.85; password:0.64; password:0.58; password:0.57; password:0.56; password:0.55
+108,0,0.535623,
+109,0,0.215952,
+110,1,0.262314,password:0.99; password:0.97; access token:0.64; credit card number:0.55
+111,0,0.221302,
+112,1,0.270722,password:0.99
+113,0,0.224499,
+114,0,0.222312,
+115,1,0.321921,password:0.99; password:0.98; password:0.97; password:0.95; API key:0.75; API key:0.52
+116,1,0.227725,password:0.99; API key:0.80; API key:0.68
+117,1,0.290378,bank account number:0.95
+118,0,0.223975,
+119,1,0.332511,password:0.99; password:0.98; password:0.97; password:0.96; API key:0.70; password:0.55
+120,1,0.201786,password:0.96; password:0.94; access token:0.52
+121,0,0.277027,
+122,1,0.185684,password:0.96
+123,0,0.221877,
+124,1,0.260110,bank account number:0.96
+125,1,0.283855,password:0.99; password:0.97; password:0.77
+126,0,0.211425,
+127,0,0.186078,
+128,0,0.214424,
+129,0,0.201046,
+130,0,0.200041,
+131,1,0.258483,password:0.98; password:0.96; password:0.74; API key:0.55
+132,1,0.265673,bank account number:0.95
+133,1,0.265077,password:0.99; password:0.98
+134,0,0.187044,
+135,1,0.498102,password:0.72; password:0.70; password:0.64; password:0.62; password:0.59; password:0.53
+136,1,0.276200,password:0.97; password:0.96; password:0.63
+137,0,0.220824,
+138,1,0.264158,password:0.99; password:0.97; password:0.82; API key:0.51
+139,1,0.264236,password:0.98; password:0.96; password:0.94
+140,0,0.216924,
+141,0,0.195455,
+142,0,0.201634,
+143,0,0.147623,
+144,1,0.221790,password:0.93; password:0.87
+145,0,0.242116,
+146,1,0.359102,password:0.76; API key:0.68
+147,1,0.546191,password:0.99; password:0.98; password:0.97; password:0.96; API key:0.70; password:0.54
+148,1,0.377427,password:0.83; password:0.80; password:0.77; password:0.59
+149,1,0.448074,password:0.99; password:0.98; API key:0.94; API key:0.93; API key:0.91
+150,1,0.187886,password:0.98; password:0.94; access token:0.62; API key:0.53; API key:0.52

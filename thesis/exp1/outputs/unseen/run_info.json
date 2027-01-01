@@ -20,6 +20,13 @@
   "cpus": 4,
   "repeats": 3
  },
+ "D2b": {
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "system": "Linux",
+  "cpus": 4,
+  "repeats": 1
+ },
  "D3": {
   "python": "3.13.18",
   "machine": "x86_64",
