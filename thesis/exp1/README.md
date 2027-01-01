@@ -286,11 +286,11 @@ tree models. Without the public documents the share of flagged public documents 
 | F1 | D0 | D1 | D2a | D2b | D3 | D3f | D4 | D5 | D5b |
 |---|---|---|---|---|---|---|---|---|---|
 | pilot corpus (150 files) | 0.32 | 0.50 | 0.49 | 0.78 | 0.87 | 0.86 | 0.87 | 0.95 | 0.92 |
-| unseen file kinds (150 files) | 0.22 | 0.55 | 0.37 | 0.63 | 0.72 | 0.71 | @D4U@ | 0.75 | 0.84 |
+| unseen file kinds (150 files) | 0.22 | 0.55 | 0.37 | 0.63 | 0.72 | 0.71 | 0.89 | 0.75 | 0.84 |
 
 | Real documents flagged (upper bound for false alarms; not labelled) | D1 | D2b | D3 | D3f | D4 | D5 | D5b |
 |---|---|---|---|---|---|---|---|
-| 250 public documents, same sources as the training part, other articles and packages (`test_public.py`) | 21% | @D2BP@ | 35% | 7% | @D4P@ | 7% | 1% |
+| 250 public documents, same sources as the training part, other articles and packages (`test_public.py`) | 21% | - | 35% | 7% | - | 7% | 1% |
 | 2,378 technical documents of a Linux machine (run by the author of the app's content check) | - | - | 70% | 4% | - | 28% | 4% |
 
 How to read this:
