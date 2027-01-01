@@ -308,7 +308,10 @@ How to read this:
   retrained once more (part `train2`) after errors on the 2,378 technical documents had been described, so these are not
   untouched tests for D5b. Its first version flagged 10% of them. D3f was tuned on other documents of that same machine.
 - The supervisor's example `serveriai.txt` (host, login, secret on three lines): D5 flags it (0.11, threshold 0.10), D5b
-  narrowly misses it (0.14, threshold 0.16); D2b, D3, D3f and D4 flag it.
+  narrowly misses it (0.14, threshold 0.16); D2b, D3, D3f and D4 flag it. This is a pattern: of 500 made-up notes of this kind
+  per password style, D5b flags 94-99% for four styles, but only 27% when the password is a random mix of lower-case letters,
+  digits and symbols without a capital letter (D5: 42%). Found after both models were fixed; neither was changed because of it
+  (`three_line_notes.py`, added with the report in PR 16).
 - One person wrote all templates, the old and the new ones.
 
 ```bash
