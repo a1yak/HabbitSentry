@@ -10,11 +10,12 @@ habits. Could you run a small app on your personal computer? It takes about 5 mi
    store: click "More info" → "Run anyway".
 3. Read the information screen, answer 7 quick questions, and run the scan.
 4. You'll get a personal security report with tips. It's yours to keep.
-5. On the last screen, click "Save data file…" and send me the HabbitSentry_P-XXXXXXXX.json file.
+5. On the last screen, click "Save data file…" and send me the HabbitSentry_P-XXXXXXXX_date.json file.
 
 The app works offline and never reads your passwords, file contents, file names or browsing
 history. The data file contains only counts and on/off settings, and you can see its full
-content before saving it. Please use a personal computer, not a work laptop.
+content before saving it. The app keeps a random participant ID on your computer so that a second scan
+can be linked to the first; you can delete it on the last screen. Please use a personal computer, not a work laptop.
 
 Thank you!
 Anton

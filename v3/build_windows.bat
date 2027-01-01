@@ -10,11 +10,11 @@ py -3 validation\run_validation.py || echo WARNING: validation reported mismatch
 
 echo.
 echo === Building participant app (window) ===
-py -3 -m PyInstaller --noconfirm --clean --onefile --windowed --name HabbitSentry main.py || goto :error
+py -3 -m PyInstaller --noconfirm --clean --onefile --windowed --add-data "..\thesis\learning_catalogue\catalogue.csv:data" --name HabbitSentry main.py || goto :error
 
 echo.
 echo === Building diagnostics tool (console) ===
-py -3 -m PyInstaller --noconfirm --onefile --console --name HabbitSentry-diagnose main.py || goto :error
+py -3 -m PyInstaller --noconfirm --onefile --console --add-data "..\thesis\learning_catalogue\catalogue.csv:data" --name HabbitSentry-diagnose main.py || goto :error
 
 echo.
 echo Done:

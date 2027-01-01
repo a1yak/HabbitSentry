@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "validation"))
 from habbitsentry.core import Scanner  # noqa: E402
 from scenarios import SCENARIOS  # noqa: E402
 import filename_cases  # noqa: E402
+import level_cases  # noqa: E402
 
 
 def main():
@@ -91,12 +92,13 @@ def main():
 
     print()
     name_errors = filename_cases.run()
+    level_errors = level_cases.run()
 
     if args.keep:
         print("Seeded environments kept in", work)
     else:
         shutil.rmtree(work, ignore_errors=True)
-    return 0 if tot[1] == 0 and tot[2] == 0 and not name_errors else 1
+    return 0 if tot[1] == 0 and tot[2] == 0 and not name_errors and not level_errors else 1
 
 
 if __name__ == "__main__":
