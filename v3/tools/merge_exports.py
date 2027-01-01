@@ -8,7 +8,9 @@ self-assessment answers, domain scores, user levels and one 0/1 column per rule 
 Duplicate participant IDs keep the latest scan; --all-scans keeps every scan of a
 participant, numbered by date in the column scan_number, for repeated-scan analysis.
 User levels are calculated here from the features, so files saved before the app
-had levels get them too, and all rows use the same fuzzy model.
+had levels get them too, and all rows use the same fuzzy model. The levels do not use the
+optional content check, so they mean the same for every participant; the level_with_contents_
+columns add it and are empty for participants who did not agree to it.
 """
 
 import argparse
@@ -18,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from habbitsentry.core import RULES  # noqa: E402
+from habbitsentry.core import CONTENT_RULES, RULES  # noqa: E402
 from habbitsentry.levels import infer_levels  # noqa: E402
 
 
@@ -39,14 +41,23 @@ def flatten(d):
                           ("score_", "domain_scores")):
         for k, v in (d.get(block) or {}).items():
             row[prefix + k.replace(" & ", "_").replace(" ", "_").lower()] = v
-    levels = infer_levels(d.get("features") or {})
+    features = d.get("features") or {}
+    content_done = bool((d.get("content_check") or {}).get("done"))
+    row["content_detector"] = (d.get("content_check") or {}).get("detector")
+    levels = infer_levels({k: v for k, v in features.items() if not k.startswith("content_")})
     for name, res in list(levels["domains"].items()) + [("overall", levels["overall"])]:
         key = name.replace(" & ", "_").replace(" ", "_").lower()
         row["level_" + key] = res["level"]
         row["fuzzy_" + key] = res["fuzzy_score"]
+    levels = infer_levels(features)
+    for key, res in (("file_organization", levels["domains"]["File Organization"]), ("overall", levels["overall"])):
+        row["level_with_contents_" + key] = res["level"] if content_done else None
+        row["fuzzy_with_contents_" + key] = res["fuzzy_score"] if content_done else None
     fired = {f["id"] for f in d.get("findings", [])}
     for rid in RULES:
         row["rule_" + rid] = int(rid in fired)
+    for rid in CONTENT_RULES:
+        row["rule_" + rid] = int(rid in fired) if content_done else None
     return row
 
 

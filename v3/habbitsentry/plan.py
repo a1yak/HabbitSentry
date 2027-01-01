@@ -3,7 +3,7 @@ Ranked and explained upskilling plan: findings + fuzzy levels + learning catalog
 
 Ranker. One step per competency gap, ordered by a priority from 0 to 100:
     priority = severity weight x (1 + need) / 60 x 100
-    severity weight  the weight of the gap's most serious finding (30, 18, 10 or 5, as in core.py)
+    severity weight  the weight of the gap's most serious finding (30, 18, 10 or 5)
     need             1 - fuzzy score / 100 of the domain, so a weaker area comes first;
                      0.5 when the domain has no level
 With the scores the fuzzy model can give (18-82), a more serious finding always stays
@@ -28,7 +28,8 @@ from urllib.parse import quote, urlsplit
 
 from .levels import LEVELS
 
-SEVERITY_ORDER = ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
+SEVERITY_IMPACT = {"CRITICAL": 30, "HIGH": 18, "MEDIUM": 10, "LOW": 5}     # also the weights of the score
+SEVERITY_ORDER = list(SEVERITY_IMPACT)
 UNKNOWN_NEED = 0.5                      # an area without a level counts as average
 MAX_PRIORITY_RAW = 60                   # severity weight 30 x (1 + need 1)
 MATCH_POINTS = {"level": 45, "topic": 25, "language": 20, "browser": 5, "length": 5}
@@ -194,7 +195,7 @@ def build_plan(findings, levels, os_type, browsers, catalogue=None):
         result = levels["domains"][group[0]["domain"]]
         fuzzy = result["fuzzy_score"]
         need = UNKNOWN_NEED if fuzzy is None else 1 - fuzzy / 100
-        weight = -group[0]["score_impact"]
+        weight = SEVERITY_IMPACT[group[0]["risk_level"]]
         steps.append({
             "priority": 0,
             "priority_score": round(100 * weight * (1 + need) / MAX_PRIORITY_RAW, 1),

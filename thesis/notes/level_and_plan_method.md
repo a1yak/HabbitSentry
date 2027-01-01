@@ -2,7 +2,7 @@
 
 Source for the report section. It describes HabbitSentry 3.1.0 (`v3/habbitsentry/levels.py`, `v3/habbitsentry/plan.py`).
 The code is authoritative: fuzzy sets and rules are in `VARIABLES`, `OUTPUT` and `RULE_BASE`, ranking weights in
-`MATCH_POINTS`.
+`MATCH_POINTS`. Version 3.2.0 adds the optional content check: `content_check_method.md`.
 
 **Status of the numbers.** The fuzzy sets, the rules and the ranking weights are the author's proposal. They have not been
 derived from or confirmed by experts, and the levels have not been compared with expert judgement. No model is trained

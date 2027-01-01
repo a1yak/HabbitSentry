@@ -7,12 +7,14 @@ import subprocess
 import sys
 import threading
 import tkinter as tk
+import urllib.error
 import webbrowser
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-from . import config, participant
+from . import config, gliner_detector, participant
 from .core import Scanner, build_export, default_save_dir
+from .detectors import CREDENTIAL, PERSONAL
 from .plan import percent
 
 SEVERITY_COLOURS = {"CRITICAL": "#B42318", "HIGH": "#C4320A", "MEDIUM": "#B54708", "LOW": "#475467"}
@@ -38,10 +40,23 @@ CONSENT_TEXT = (
     "• Your answers to a short optional questionnaire.\n"
     "• Scores and levels (Beginner, Intermediate, Expert) that the app calculates from the "
     "checks above.\n\n"
+    "OPTIONAL: CHECK INSIDE FILES\n"
+    "Normally the app looks only at file names. If you choose one of the two checks below, it also opens "
+    "text files, Word (.docx), Excel (.xlsx) and OpenDocument files that lie directly on the Desktop, in "
+    "Downloads and in Documents, and looks for login details, payment card and bank account numbers and "
+    "personal ID numbers. Subfolders, PDF files and pictures are not opened. Both checks run on this "
+    "computer, and your files are never sent anywhere.\n"
+    "• The quick check uses a small trained model that is part of the app.\n"
+    "• The thorough check uses a large ready-made language model (GLiNER) as well. It finds more, but it takes up to 10 minutes, and "
+    "the app first downloads the model (about {size} MB, once) from huggingface.co. That site sees your internet address, as "
+    "with any download, but nothing about you, your files or your results. You can delete the model on the last screen.\n"
+    "Both can be wrong, so the app shows you the "
+    "files it found and asks you to confirm each one. Only COUNTS are saved: how many files were checked, "
+    "how many looked suspicious, how many you confirmed or rejected, and which check you chose. File names are never saved. You can take part without this check.\n\n"
     "WHAT IS NOT COLLECTED\n"
     "No passwords, no file contents, no file names, no web addresses, no browsing history, "
-    "no user names, no name or e-mail. Nothing is sent over the internet: the app works fully "
-    "offline. You decide whether to send the data file. Links to learning materials open in your "
+    "no user names, no name or e-mail. Nothing about you is sent over the internet: the app works "
+    "offline, except for downloading the model if you choose the thorough check. You decide whether to send the data file. Links to learning materials open in your "
     "browser only when you click them.\n\n"
     "REPEATED SCANS\n"
     "When you save a data file, the app keeps your random participant ID on this computer, in "
@@ -70,6 +85,10 @@ QUESTIONS = [
      "last two years?", ["Yes", "No"]),
 ]
 NO_ANSWER = "Prefer not to say"
+YES, NO, NOT_SURE = "Yes", "No", "Not sure"
+MAX_FILES_SHOWN = 200
+MODEL_MB = gliner_detector.TOTAL_BYTES // 10**6
+KIND_WORDS = {CREDENTIAL: "login details", PERSONAL: "a card, bank account or ID number"}
 
 
 class ScrollFrame(ttk.Frame):
@@ -100,6 +119,9 @@ class App(tk.Tk):
         self.home_override = home_override
         self.participant_id = participant.load_id(home_override) or participant.new_id()
         self.consent = False
+        self.content_check = None                # detector of the optional content check
+        self.scanner = None
+        self.content_answers = {}                # files found and the user's answers, never saved
         self.answers = {}
         self.report = None
         self.export = None
@@ -153,7 +175,8 @@ class App(tk.Tk):
         bar = ttk.Scrollbar(box, command=txt.yview)
         txt.configure(yscrollcommand=bar.set)
         txt.insert("1.0", CONSENT_TEXT.format(inst=config.INSTITUTION, title=config.STUDY_TITLE,
-                                              name=config.RESEARCHER_NAME, contact=config.RESEARCHER_CONTACT))
+                                              name=config.RESEARCHER_NAME, contact=config.RESEARCHER_CONTACT,
+                                              size=MODEL_MB))
         txt.configure(state="disabled")
         txt.pack(side="left", fill="both", expand=True)
         bar.pack(side="right", fill="y")
@@ -167,6 +190,19 @@ class App(tk.Tk):
         for var, lab in zip(self._cv, labels):
             ttk.Checkbutton(checks, text=lab, variable=var, command=self._consent_changed).pack(anchor="w", pady=1)
 
+        ttk.Separator(checks).pack(fill="x", pady=5)
+        ttk.Label(checks, text="Optional: also check inside my files for login details and personal numbers. "
+                               "Only counts are saved.").pack(anchor="w", pady=(1, 0))
+        self._content_var = tk.StringVar()
+        options = [("No, look at file names only", ""),
+                   ("Quick check, with the small model that is part of the app", config.CONTENT_DETECTOR)]
+        if gliner_detector.available():
+            ready = gliner_detector.downloaded()
+            options.append(("Thorough check: finds more, takes up to 10 minutes" +
+                            ("" if ready else ", downloads %d MB once" % MODEL_MB), config.THOROUGH_DETECTOR))
+        for text, detector in options:
+            ttk.Radiobutton(checks, text=text, value=detector, variable=self._content_var).pack(anchor="w", padx=(18, 0))
+
         ttk.Button(foot, text="Quit", command=self.destroy).pack(side="left")
         self._next = ttk.Button(foot, text="Continue →", style="Accent.TButton",
                                 command=self._accept_consent, state="disabled")
@@ -177,6 +213,7 @@ class App(tk.Tk):
 
     def _accept_consent(self):
         self.consent = True
+        self.content_check = self._content_var.get() or None
         self.show_questions()
 
     # ---------------- step 2: self-assessment ----------------
@@ -208,14 +245,81 @@ class App(tk.Tk):
         for key, var in self._qvars.items():
             val = var.get()
             self.answers[key] = None if val in ("", NO_ANSWER) else val
-        self.show_scanning()
+        if self.content_check == config.THOROUGH_DETECTOR:
+            self.show_model()
+        else:
+            self.show_scanning()
+
+    # ---------------- step 3a: the model of the thorough check ----------------
+    def show_model(self):
+        """Download the model if it is not here yet and load it, so that a problem shows before the scan."""
+        self._clear()
+        c = self.container
+        ttk.Label(c, text="Preparing the thorough check…", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(c, text="Step 3 of 4 · The model is downloaded once and then stays on this computer, so the next scan "
+                          "starts at once. You can delete it on the last screen. Your files are not sent anywhere.",
+                  style="Muted.TLabel", wraplength=720).pack(anchor="w", pady=(0, 30))
+        foot = self._footer(c)
+        bar = ttk.Progressbar(c, mode="determinate", maximum=gliner_detector.TOTAL_BYTES, length=600)
+        bar.pack(pady=10)
+        state = ttk.Label(c, text="Starting…", wraplength=700)
+        state.pack()
+        stop = threading.Event()
+        news = queue.Queue()
+
+        def use_quick():
+            stop.set()
+            self.content_check = config.CONTENT_DETECTOR
+            self.show_scanning()
+
+        ttk.Button(foot, text="Use the quick check instead", command=use_quick).pack(side="left")
+        again = ttk.Button(foot, text="Try again", command=self.show_model)
+
+        def worker():
+            try:
+                if not gliner_detector.downloaded():
+                    gliner_detector.download(lambda done, total: news.put(("progress", done)), stop.is_set)
+                news.put(("load", None))
+                gliner_detector.load()
+                news.put(("ready", None))
+            except gliner_detector.Cancelled:
+                pass
+            except Exception as exc:
+                news.put(("error", exc))
+
+        def poll():
+            if stop.is_set():
+                return
+            while not news.empty():
+                what, value = news.get()
+                if what == "progress":
+                    bar.configure(value=value)
+                    state.configure(text="Downloading: %d of %d MB" % (value // 10**6, MODEL_MB))
+                elif what == "load":
+                    bar.configure(value=gliner_detector.TOTAL_BYTES)
+                    state.configure(text="Opening the model…")
+                elif what == "ready":
+                    self.show_scanning()
+                    return
+                else:
+                    reason = "no connection to huggingface.co" if isinstance(value, urllib.error.URLError) else value
+                    state.configure(text="The thorough check could not be prepared: %s. You can try again; the download "
+                                         "continues where it stopped. Or use the quick check." % reason)
+                    again.pack(side="right")
+                    return
+            self.after(100, poll)
+
+        threading.Thread(target=worker, daemon=True).start()
+        poll()
 
     # ---------------- step 3: scanning ----------------
     def show_scanning(self):
         self._clear()
         c = self.container
         ttk.Label(c, text="Scanning this computer…", style="Title.TLabel").pack(anchor="w")
-        ttk.Label(c, text="Step 3 of 4 · Usually takes under a minute. Everything stays on this computer.",
+        ttk.Label(c, text="Step 3 of 4 · %s Everything stays on this computer."
+                          % ("The thorough check takes up to 10 minutes." if self.content_check == config.THOROUGH_DETECTOR
+                             else "Usually takes under a minute."),
                   style="Muted.TLabel").pack(anchor="w", pady=(0, 30))
         self._bar = ttk.Progressbar(c, mode="determinate", maximum=5, length=600)
         self._bar.pack(pady=10)
@@ -225,10 +329,14 @@ class App(tk.Tk):
         def progress(step, total, label):
             self._q.put(("progress", step, total, label))
 
+        check_contents = self.content_check
+
         def worker():
             try:
-                report = Scanner(home_override=self.home_override, progress=progress).scan()
-                self._q.put(("done", report))
+                scanner = Scanner(home_override=self.home_override, progress=progress,
+                                  check_contents=check_contents)
+                scanner.scan()
+                self._q.put(("done", scanner))
             except Exception as exc:  # pragma: no cover
                 self._q.put(("error", repr(exc)))
 
@@ -244,9 +352,11 @@ class App(tk.Tk):
                     self._bar.configure(maximum=total, value=step)
                     self._step.configure(text=label + "…")
                 elif msg[0] == "done":
-                    self.report = msg[1]
-                    self.export = build_export(self.report, self.participant_id, self.answers, self.consent)
-                    self.show_results()
+                    self.scanner = msg[1]
+                    if self.scanner.content_matches:
+                        self.show_review()
+                    else:
+                        self._finish_scan({})
                     return
                 elif msg[0] == "error":
                     messagebox.showerror(config.APP_NAME, "The scan failed:\n%s" % msg[1])
@@ -255,6 +365,49 @@ class App(tk.Tk):
         except queue.Empty:
             pass
         self.after(100, self._poll)
+
+    # ---------------- step 3b: the user checks the files found inside ----------------
+    def show_review(self):
+        self._clear()
+        c = self.container
+        matches = self.scanner.content_matches
+        ttk.Label(c, text="Please check these files", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(c, text="Step 3 of 4 · %d file(s) seem to contain login details or personal numbers. The app can be wrong, "
+                          "so only the files you confirm count. The names are not saved, only how many you "
+                          "confirmed or rejected." % len(matches),
+                  style="Muted.TLabel", wraplength=720).pack(anchor="w", pady=(0, 8))
+        foot = self._footer(c)
+        sf = ScrollFrame(c)
+        sf.pack(fill="both", expand=True)
+        choices = {}
+        for m in matches[:MAX_FILES_SHOWN]:
+            row = ttk.Frame(sf.inner, padding=(4, 5))
+            row.pack(fill="x", anchor="w")
+            ttk.Label(row, text="%s: %s" % (m.folder, m.name), wraplength=680).pack(anchor="w")
+            line = ttk.Frame(row)
+            line.pack(anchor="w")
+            ttk.Label(line, text="Contains %s?" % kind_words(m), style="Muted.TLabel").pack(side="left", padx=(0, 12))
+            choices[m] = tk.StringVar(value=NOT_SURE)
+            for option in (YES, NO, NOT_SURE):
+                ttk.Radiobutton(line, text=option, value=option, variable=choices[m]).pack(side="left", padx=(0, 10))
+            ttk.Button(line, text="Open file", command=lambda p=m.path: open_path(p)).pack(side="left")
+        if len(matches) > MAX_FILES_SHOWN:
+            ttk.Label(sf.inner, text="… and %d more that are not shown and do not count."
+                                     % (len(matches) - MAX_FILES_SHOWN)).pack(anchor="w")
+
+        def done():
+            answers = {YES: True, NO: False, NOT_SURE: None}
+            self._finish_scan({m: answers[v.get()] for m, v in choices.items()})
+
+        self._review_choices = choices
+        ttk.Button(foot, text="Show my report →", style="Accent.TButton", command=done).pack(side="right")
+
+    def _finish_scan(self, answers):
+        self.content_answers = answers
+        self.report = self.scanner.report(answers)
+        self.export = build_export(self.report, self.participant_id, self.answers, self.consent,
+                                   self.content_check is not None)
+        self.show_results()
 
     # ---------------- step 4: results ----------------
     def show_results(self):
@@ -326,6 +479,9 @@ class App(tk.Tk):
             tk.Label(txt, text="What to do: " + f["remediation"], bg="#F7F8FA", anchor="w",
                      justify="left", wraplength=600).pack(anchor="w")
 
+        if r["meta"]["content_check"]["done"]:
+            self._content_result(body, r["features"])
+
         if r["upskilling_plan"]:
             ttk.Label(body, text="Your upskilling plan", style="H2.TLabel").pack(anchor="w", pady=(14, 0))
             ttk.Label(body, text="Most serious problem first, with materials chosen for your level. "
@@ -337,6 +493,30 @@ class App(tk.Tk):
         ttk.Button(foot, text="Save my full report…", command=self._save_report).pack(side="left")
         ttk.Button(foot, text="Next: share anonymous data →", style="Accent.TButton",
                    command=self.show_share).pack(side="right")
+
+    def _content_result(self, parent, counts):
+        ttk.Label(parent, text="Inside your files", style="H2.TLabel").pack(anchor="w", pady=(14, 0))
+        text = "%d file(s) checked with the %s check." % (
+            counts["content_files_checked_count"],
+            "thorough" if self.content_check == config.THOROUGH_DETECTOR else "quick")
+        if counts["content_files_not_checked_count"]:
+            text += " %d could not be checked (locked, too large, only in the cloud, or out of time)." \
+                % counts["content_files_not_checked_count"]
+        if self.content_answers:
+            text += " %d looked suspicious, and you confirmed %d." % (
+                counts["content_flagged_files_count"], counts["content_confirmed_files_count"])
+        else:
+            text += " None seems to contain login details or personal numbers."
+        ttk.Label(parent, text=text, wraplength=700).pack(anchor="w")
+        confirmed = ["• %s: %s (%s)" % (m.folder, m.name, kind_words(m))
+                     for m, answer in self.content_answers.items() if answer]
+        if confirmed:
+            ttk.Label(parent, text="\n".join(confirmed), wraplength=700).pack(anchor="w", pady=(2, 0))
+            ttk.Label(parent, text="This list is only on this screen and is not saved.",
+                      style="Muted.TLabel").pack(anchor="w", pady=(2, 0))
+        ttk.Label(parent, text="The File Organization level uses the files you confirmed. The score does not: it uses "
+                               "file names only, so that it means the same with and without this check.",
+                  style="Muted.TLabel", wraplength=700).pack(anchor="w")
 
     def _plan_step(self, parent, item):
         bg = "#F7F8FA"
@@ -409,6 +589,11 @@ class App(tk.Tk):
                           "when you save the file, so a later scan can be linked to this one. “Use a new "
                           "ID” deletes it from this computer, for example when another person takes part.",
                   style="Muted.TLabel", wraplength=720).pack(anchor="w", pady=(0, 6))
+        if gliner_detector.model_dir().exists():
+            row = ttk.Frame(c)
+            row.pack(fill="x", pady=(0, 6))
+            ttk.Label(row, text="The model of the thorough check (%d MB) is kept for the next scan." % MODEL_MB).pack(side="left")
+            ttk.Button(row, text="Delete the model", command=self._delete_model).pack(side="right")
         foot = self._footer(c)
         box = ttk.Frame(c)
         box.pack(fill="both", expand=True)
@@ -437,6 +622,12 @@ class App(tk.Tk):
         self._saved_path = None
         self.show_share()
 
+    def _delete_model(self):
+        if not gliner_detector.delete():
+            messagebox.showerror(config.APP_NAME, "The model could not be deleted from this folder:\n%s"
+                                 % gliner_detector.model_dir())
+        self.show_share()
+
     def _save_export(self):
         name = "HabbitSentry_%s_%s.json" % (self.participant_id, self.export["scan_date"])
         path = filedialog.asksaveasfilename(
@@ -451,7 +642,7 @@ class App(tk.Tk):
             text="Saved to %s\nPlease e-mail this file to %s. Thank you for taking part!"
                  % (path, config.RESEARCHER_CONTACT))
         if messagebox.askyesno(config.APP_NAME, "Data file saved. Open the folder that contains it?"):
-            open_folder(self._saved_path.parent)
+            open_path(self._saved_path.parent)
 
     def _finish(self):
         if not getattr(self, "_saved_path", None):
@@ -461,7 +652,11 @@ class App(tk.Tk):
         self.destroy()
 
 
-def open_folder(path):
+def kind_words(match):
+    return " or ".join(words for kind, words in KIND_WORDS.items() if kind in match.kinds)
+
+
+def open_path(path):
     try:
         if os.name == "nt":
             os.startfile(str(path))  # noqa
