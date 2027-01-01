@@ -47,7 +47,7 @@ CONSENT_TEXT = (
     "personal ID numbers. Subfolders, PDF files and pictures are not opened. Both checks run on this "
     "computer, and your files are never sent anywhere.\n"
     "• The quick check uses a small trained model that is part of the app.\n"
-    "• The thorough check uses a large ready-made language model (GLiNER). It finds more, but it takes up to 10 minutes, and "
+    "• The thorough check uses a large ready-made language model (GLiNER) as well. It finds more, but it takes up to 10 minutes, and "
     "the app first downloads the model (about {size} MB, once) from huggingface.co. That site sees your internet address, as "
     "with any download, but nothing about you, your files or your results. You can delete the model on the last screen.\n"
     "Both can be wrong, so the app shows you the "

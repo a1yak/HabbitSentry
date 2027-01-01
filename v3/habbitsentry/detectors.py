@@ -8,9 +8,10 @@ it in config.py. Measurements: thesis/notes/content_check_method.md.
 "d5c-trained-v1" is the quick check of the app: the model D5c trained in Experiment 1. It is
 part of the program.
 
-"gliner-q8w-v1" is the thorough check: the ready-made language model GLiNER, D2b of Experiment 1
-(gliner_detector.py). It finds more real secrets with fewer false alarms, but it is a large
-download and much slower. With both, the user confirms each file before it counts (gui.py).
+"gliner-d5c-v1" is the thorough check: the ready-made language model GLiNER, D2b of Experiment 1
+(gliner_detector.py), together with D5c. GLiNER finds most passwords in ordinary sentences, half of
+which D5c misses; D5c finds notes without any keyword, most of which GLiNER misses. It needs a large
+download and is much slower. With both checks, the user confirms each file before it counts (gui.py).
 
 "d3-filtered-v1" is D3 of Experiment 1 with filters for tokens that are common in real
 documents but are not secrets (web addresses, paths, dates, versions, code). Without them
@@ -260,5 +261,12 @@ def d5c_trained(text):
             if trained_detector.probability(_model, shape, context) >= _model["threshold"]}
 
 
+def thorough(text, stop=lambda: False):
+    """Found by D5c or by GLiNER; None if stop() became true before anything was found."""
+    kinds = d5c_trained(text)
+    more = gliner_detector.detect(text, stop)
+    return kinds or None if more is None else kinds | more
+
+
 DETECTORS = {"d3-cooccurrence-v1": d3_cooccurrence, "d3-filtered-v1": d3_filtered, "d5c-trained-v1": d5c_trained,
-             "gliner-q8w-v1": gliner_detector.detect}
+             "gliner-d5c-v1": thorough}

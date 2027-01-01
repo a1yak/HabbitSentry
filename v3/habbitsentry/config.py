@@ -19,5 +19,5 @@ EXPORT_SCHEMA = "habbitsentry.participant.v3"
 # Optional content check: the detectors (names from detectors.py) that the user can choose from, and
 # the longest time each may take. The thorough one needs a download (gliner_detector.py).
 CONTENT_DETECTOR = "d5c-trained-v1"
-THOROUGH_DETECTOR = "gliner-q8w-v1"
+THOROUGH_DETECTOR = "gliner-d5c-v1"
 CONTENT_TIME_LIMIT_SECONDS = {CONTENT_DETECTOR: 120, THOROUGH_DETECTOR: 600}

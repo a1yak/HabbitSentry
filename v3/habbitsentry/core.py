@@ -32,7 +32,7 @@ from typing import NamedTuple
 from urllib.parse import urlsplit
 
 from . import config, contents, gliner_detector
-from .detectors import CREDENTIAL, DETECTORS, PERSONAL
+from .detectors import CREDENTIAL, DETECTORS, PERSONAL, thorough
 from .levels import infer_levels
 from .plan import SEVERITY_IMPACT, build_plan
 
@@ -733,7 +733,7 @@ class Scanner:
             files.sort(key=lambda f: _size(f[2]))
 
             def detect(text):
-                return gliner_detector.detect(text, stop=lambda: time.monotonic() > deadline)
+                return thorough(text, stop=lambda: time.monotonic() > deadline)
         for i, (label, name, path) in enumerate(files):
             tick(i, len(files))
             text = contents.read_text(path) if time.monotonic() < deadline else None

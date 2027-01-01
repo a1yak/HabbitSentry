@@ -15,12 +15,14 @@ choice. Method: `thesis/notes/level_and_plan_method.md`. To see the plan for a d
 `python v3/tools/show_plan.py <file.json>`.
 
 If the user agrees to it separately, the scan also looks inside text and office files for login details and
-personal numbers, with the model trained in Experiment 1. The user confirms each file found; only counts are saved. Method and measurements: `thesis/notes/content_check_method.md`.
+personal numbers: a quick check with the model trained in Experiment 1, or a thorough check that also uses the
+ready-made model GLiNER, which the app downloads once (411 MB). The user confirms each file found; only counts are saved. Method and measurements: `thesis/notes/content_check_method.md`.
 
 ```bash
 python v3/main.py              # run the participant window
 python v3/main.py --cli         # print the full report as JSON, no window
 python v3/main.py --cli --check-contents   # the same with the optional content check
+python v3/main.py --cli --check-contents thorough   # with the large model; needs v3/requirements-build.txt
 python v3/main.py --diagnose    # print raw probe values (for checking a new machine)
 ```
 

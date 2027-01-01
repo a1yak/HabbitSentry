@@ -13,9 +13,11 @@ habits. Could you run a small app on your personal computer? It takes about 5 mi
 5. On the last screen, click "Save data file…" and send me the HabbitSentry_P-XXXXXXXX_date.json file.
 
 The app works offline and never reads your saved passwords or browsing history. It does not open your
-documents unless you tick an optional box on the first screen. With that box ticked, it looks inside
+documents unless you choose an optional check on the first screen. With that check, it looks inside
 text, Word and Excel files for login details and personal numbers, on your computer only, asks you
-to confirm what it found, and saves just the numbers. File names and file contents are never saved. You can take part without this check.
+to confirm what it found, and saves just the numbers. The quick check needs nothing else. The thorough
+check finds more: it downloads a language model once (411 MB, so please use Wi-Fi), takes up to 10 more minutes,
+and you can delete the model on the last screen. File names and file contents are never saved. You can take part without this check.
 
 The data file contains only counts, on/off settings, the scores and levels calculated from them, and your
 answers, and you can see its full content before saving it. The app keeps a random participant ID on your

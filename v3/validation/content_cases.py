@@ -256,6 +256,7 @@ THOROUGH_CASES = [
     ("Доступ к почте\nлогин: ivan.p\nпароль: Zima2026!kot\n", {CREDENTIAL}),
     ("The new password is garden, please change it after the first login.\n", {CREDENTIAL}),
     ("Shopping: milk, bread, 2 kg of apples\n", set()),
+    ("Gmail: %s\n" % SECRET, {CREDENTIAL}),                      # found by D5c only
 ]
 # (text, passage, kind, whether the passage counts as a value)
 VALUE_CASES = [
@@ -274,7 +275,7 @@ def _check_thorough(errors):
     if not (gliner_detector.available() and gliner_detector.downloaded()):
         return "model not on this computer"
     for text, expected in THOROUGH_CASES:
-        got = gliner_detector.detect(text)
+        got = DETECTORS[config.THOROUGH_DETECTOR](text)
         if got != expected:
             errors.append("thorough check, %r: expected %s, got %s" % (text, sorted(expected), sorted(got)))
     gliner_detector.unload()

@@ -1,5 +1,5 @@
 """
-The thorough content check: GLiNER, a large ready-made language model, on this computer.
+The large model of the thorough content check: GLiNER, a ready-made language model, on this computer.
 
 Model: urchade/gliner_multi_pii-v1, detector D2b of Experiment 1, with the same labels, threshold
 and division of the text as in thesis/exp1/detectors_models.py. Two things differ:
@@ -233,7 +233,7 @@ def find(text):
 
 
 def detect(text, stop=lambda: False):
-    """The kinds found in a text, or None if stop() became true before the whole text was read."""
+    """The kinds found in a text, or None if stop() became true before anything was found."""
     kinds, read = set(), 0
     for chunk in _chunks(text):
         # No passage of such a part can pass _is_value, so the model need not read it.
