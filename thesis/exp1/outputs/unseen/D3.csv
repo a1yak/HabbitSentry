@@ -1,0 +1,151 @@
+id,prediction,seconds,evidence
+001,1,0.000208,label-value@3 label-value@7 cooccurrence@7
+002,1,0.000244,check-digit:card
+003,0,0.000162,
+004,0,0.000326,
+005,0,0.000227,
+006,1,0.000311,cooccurrence@3 cooccurrence@7
+007,0,0.000604,
+008,0,0.000159,
+009,0,0.000197,
+010,1,0.000154,cooccurrence@1 cooccurrence@2 cooccurrence@4
+011,0,0.000253,
+012,0,0.000116,
+013,0,0.000142,
+014,0,0.000149,
+015,1,0.000373,label-value@11
+016,0,0.000242,
+017,0,0.000252,
+018,0,0.000615,
+019,0,0.000343,
+020,1,0.000154,cooccurrence@3
+021,0,0.000215,
+022,0,0.000195,
+023,0,0.000122,
+024,1,0.000277,"check-digit:iban,lt_personal_code"
+025,1,0.000261,cooccurrence@1 cooccurrence@2 cooccurrence@3
+026,0,0.000237,
+027,0,0.000104,
+028,0,0.000156,
+029,0,0.000511,
+030,0,0.000584,
+031,0,0.000248,
+032,1,0.000316,check-digit:snils
+033,0,0.000289,
+034,1,0.000302,cooccurrence@4 cooccurrence@6
+035,0,0.000091,
+036,1,0.000484,label-value@5 cooccurrence@4 cooccurrence@8
+037,1,0.000450,label-value@7 label-value@11
+038,1,0.000197,cooccurrence@2 cooccurrence@3
+039,0,0.000205,
+040,0,0.000345,
+041,0,0.000175,
+042,0,0.000249,
+043,0,0.000138,
+044,1,0.000159,check-digit:snils
+045,0,0.000127,
+046,0,0.000406,
+047,0,0.000252,
+048,0,0.000179,
+049,0,0.000167,
+050,1,0.000182,check-digit:lt_personal_code
+051,1,0.000149,cooccurrence@7 cooccurrence@11
+052,0,0.000228,
+053,0,0.000152,
+054,0,0.000128,
+055,1,0.000143,check-digit:card
+056,1,0.000211,url-credentials label-value@3 label-value@7 cooccurrence@7
+057,1,0.000772,label-value@7 label-value@11 label-value@15 label-value@19
+058,1,0.000163,check-digit:snils
+059,0,0.000260,
+060,1,0.000169,check-digit:card
+061,0,0.000121,
+062,0,0.000185,
+063,0,0.000187,
+064,0,0.000181,
+065,0,0.000216,
+066,0,0.000410,
+067,0,0.000180,
+068,0,0.000191,
+069,0,0.000207,
+070,1,0.000378,label-value@5 cooccurrence@4 cooccurrence@8
+071,0,0.000173,
+072,0,0.000437,
+073,0,0.000226,
+074,0,0.000104,
+075,0,0.000230,
+076,0,0.000218,
+077,0,0.000138,
+078,0,0.000087,
+079,0,0.000280,
+080,0,0.000133,
+081,0,0.000478,
+082,0,0.000354,
+083,1,0.000255,url-credentials label-value@3 label-value@7 cooccurrence@7
+084,1,0.000179,label-value@3 label-value@7 cooccurrence@7
+085,0,0.000112,
+086,0,0.000177,
+087,0,0.000227,
+088,0,0.000210,
+089,0,0.000280,
+090,0,0.000123,
+091,0,0.000453,
+092,0,0.000215,
+093,1,0.000110,cooccurrence@3
+094,1,0.000137,cooccurrence@3 cooccurrence@7
+095,0,0.000255,
+096,0,0.000264,
+097,0,0.000201,
+098,1,0.000201,cooccurrence@3
+099,1,0.000200,cooccurrence@1 cooccurrence@3
+100,0,0.000250,
+101,1,0.000175,cooccurrence@3 cooccurrence@4
+102,1,0.000393,label-value@5 cooccurrence@4 cooccurrence@8
+103,1,0.000252,cooccurrence@2 cooccurrence@3
+104,1,0.000262,check-digit:lt_personal_code
+105,0,0.000217,
+106,1,0.000346,check-digit:snils
+107,0,0.000489,
+108,1,0.000661,label-value@7 label-value@11 label-value@15
+109,0,0.000220,
+110,0,0.000223,
+111,1,0.000242,label-value@3 label-value@7 cooccurrence@7
+112,0,0.000299,
+113,1,0.000190,label-value@3 label-value@7 cooccurrence@7
+114,0,0.000255,
+115,0,0.000402,
+116,1,0.000177,cooccurrence@3
+117,1,0.000445,"check-digit:iban,lt_personal_code"
+118,0,0.000258,
+119,0,0.000443,
+120,0,0.000199,
+121,1,0.000285,check-digit:iban
+122,0,0.000167,
+123,0,0.000247,
+124,1,0.000294,check-digit:iban
+125,1,0.000333,label-value@7 label-value@11 cooccurrence@7
+126,0,0.000305,
+127,1,0.000184,cooccurrence@11
+128,0,0.000242,
+129,0,0.000113,
+130,0,0.000248,
+131,1,0.000304,label-value@7 label-value@11
+132,1,0.000302,check-digit:iban
+133,0,0.000389,
+134,1,0.000118,cooccurrence@1 cooccurrence@2
+135,0,0.000504,
+136,1,0.000307,label-value@7 label-value@11 cooccurrence@7
+137,0,0.000199,
+138,1,0.000293,label-value@11
+139,1,0.000215,cooccurrence@3 cooccurrence@4
+140,0,0.000178,
+141,0,0.000196,
+142,1,0.000374,check-digit:lt_personal_code
+143,1,0.000213,cooccurrence@3
+144,0,0.000417,
+145,1,0.000323,"check-digit:card,iban"
+146,0,0.000225,
+147,0,0.000423,
+148,0,0.000153,
+149,1,0.000223,cooccurrence@3 cooccurrence@5 cooccurrence@6
+150,0,0.000184,

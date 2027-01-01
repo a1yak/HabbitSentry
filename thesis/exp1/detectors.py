@@ -290,3 +290,14 @@ import detectors_models  # noqa: E402
 
 DETECTORS["D2b"] = ("off-the-shelf PII detection (GLiNER)", detectors_models.d2b_gliner, True)
 DETECTORS["D4"] = ("local language model", detectors_models.d4_llm, True)
+
+# D5: the trained detector (train_d5.py). Inference needs only the standard library.
+import trained_detector  # noqa: E402
+
+
+def d5_trained(path, name, text):
+    p, line, _tok = trained_detector.score(text)
+    return p >= trained_detector.threshold(), "p=%.2f line %d" % (p, line)
+
+
+DETECTORS["D5"] = ("trained detector", d5_trained, True)

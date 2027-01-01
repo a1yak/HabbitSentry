@@ -1,0 +1,9 @@
+detector,model,split,threshold,F1_all,F1_synthetic,recall_synthetic,false_alarms_synthetic,false_alarms_public,chosen
+D5,logistic regression (C=0.01),held-out file kinds,0.08,0.847,0.858,0.759,0.009,0.012,
+D5,logistic regression (C=1),held-out file kinds,0.1,0.826,0.846,0.740,0.009,0.023,
+D5,neural network (32),held-out file kinds,0.1,0.844,0.872,0.800,0.035,0.032,
+D5,decision trees (100 x 8),held-out file kinds,0.09,0.914,0.952,0.981,0.080,0.046,yes
+D5,decision trees (200 x 16),held-out file kinds,0.05,0.908,0.934,0.947,0.080,0.031,
+D5,decision trees (100 x 8),random files (kinds seen in training),0.54,0.971,0.980,0.977,0.017,0.010,
+D5,"decision trees (100 x 8), no public documents in training",held-out file kinds,0.55,0.807,0.905,0.893,0.080,0.129,
+D5b,decision trees (100 x 8),held-out file kinds,0.2,0.871,0.887,0.912,0.145,0.040,yes
