@@ -44,9 +44,9 @@ CONSENT_TEXT = (
     "text files, Word (.docx), Excel (.xlsx) and OpenDocument files that lie directly on the Desktop, in "
     "Downloads and in Documents, and looks for login details, payment card and bank account numbers and "
     "personal ID numbers. Subfolders, PDF files and pictures are not opened. The check runs on this "
-    "computer. Only COUNTS are saved: how many files were checked and how many seem to contain such "
-    "data. The names of the files found are shown to you on the results screen and are never "
-    "saved. You can take part without this check.\n\n"
+    "computer, with a small trained model that is part of the app. It can be wrong, so the app shows you the "
+    "files it found and asks you to confirm each one. Only COUNTS are saved: how many files were checked, "
+    "how many looked suspicious, and how many you confirmed or rejected. File names are never saved. You can take part without this check.\n\n"
     "WHAT IS NOT COLLECTED\n"
     "No passwords, no file contents, no file names, no web addresses, no browsing history, "
     "no user names, no name or e-mail. Nothing is sent over the internet: the app works fully "
@@ -79,7 +79,9 @@ QUESTIONS = [
      "last two years?", ["Yes", "No"]),
 ]
 NO_ANSWER = "Prefer not to say"
-MAX_FILES_SHOWN = 30
+YES, NO, NOT_SURE = "Yes", "No", "Not sure"
+MAX_FILES_SHOWN = 200
+KIND_WORDS = {CREDENTIAL: "login details", PERSONAL: "a card, bank account or ID number"}
 
 
 class ScrollFrame(ttk.Frame):
@@ -111,7 +113,8 @@ class App(tk.Tk):
         self.participant_id = participant.load_id(home_override) or participant.new_id()
         self.consent = False
         self.content_consent = False
-        self.content_matches = []                # file names for the results screen only, never saved
+        self.scanner = None
+        self.content_answers = {}                # files found and the user's answers, never saved
         self.answers = {}
         self.report = None
         self.export = None
@@ -250,8 +253,8 @@ class App(tk.Tk):
             try:
                 scanner = Scanner(home_override=self.home_override, progress=progress,
                                   check_contents=check_contents)
-                report = scanner.scan()
-                self._q.put(("done", report, scanner.content_matches))
+                scanner.scan()
+                self._q.put(("done", scanner))
             except Exception as exc:  # pragma: no cover
                 self._q.put(("error", repr(exc)))
 
@@ -267,10 +270,11 @@ class App(tk.Tk):
                     self._bar.configure(maximum=total, value=step)
                     self._step.configure(text=label + "…")
                 elif msg[0] == "done":
-                    self.report, self.content_matches = msg[1], msg[2]
-                    self.export = build_export(self.report, self.participant_id, self.answers, self.consent,
-                                               self.content_consent)
-                    self.show_results()
+                    self.scanner = msg[1]
+                    if self.scanner.content_matches:
+                        self.show_review()
+                    else:
+                        self._finish_scan({})
                     return
                 elif msg[0] == "error":
                     messagebox.showerror(config.APP_NAME, "The scan failed:\n%s" % msg[1])
@@ -279,6 +283,49 @@ class App(tk.Tk):
         except queue.Empty:
             pass
         self.after(100, self._poll)
+
+    # ---------------- step 3b: the user checks the files found inside ----------------
+    def show_review(self):
+        self._clear()
+        c = self.container
+        matches = self.scanner.content_matches
+        ttk.Label(c, text="Please check these files", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(c, text="Step 3 of 4 · %d file(s) seem to contain login details or personal numbers. The app can be wrong, "
+                          "so only the files you confirm count. The names are not saved, only how many you "
+                          "confirmed or rejected." % len(matches),
+                  style="Muted.TLabel", wraplength=720).pack(anchor="w", pady=(0, 8))
+        foot = self._footer(c)
+        sf = ScrollFrame(c)
+        sf.pack(fill="both", expand=True)
+        choices = {}
+        for m in matches[:MAX_FILES_SHOWN]:
+            row = ttk.Frame(sf.inner, padding=(4, 5))
+            row.pack(fill="x", anchor="w")
+            ttk.Label(row, text="%s: %s" % (m.folder, m.name), wraplength=680).pack(anchor="w")
+            line = ttk.Frame(row)
+            line.pack(anchor="w")
+            ttk.Label(line, text="Contains %s?" % kind_words(m), style="Muted.TLabel").pack(side="left", padx=(0, 12))
+            choices[m] = tk.StringVar(value=NOT_SURE)
+            for option in (YES, NO, NOT_SURE):
+                ttk.Radiobutton(line, text=option, value=option, variable=choices[m]).pack(side="left", padx=(0, 10))
+            ttk.Button(line, text="Open file", command=lambda p=m.path: open_path(p)).pack(side="left")
+        if len(matches) > MAX_FILES_SHOWN:
+            ttk.Label(sf.inner, text="… and %d more that are not shown and do not count."
+                                     % (len(matches) - MAX_FILES_SHOWN)).pack(anchor="w")
+
+        def done():
+            answers = {YES: True, NO: False, NOT_SURE: None}
+            self._finish_scan({m: answers[v.get()] for m, v in choices.items()})
+
+        self._review_choices = choices
+        ttk.Button(foot, text="Show my report →", style="Accent.TButton", command=done).pack(side="right")
+
+    def _finish_scan(self, answers):
+        self.content_answers = answers
+        self.report = self.scanner.report(answers)
+        self.export = build_export(self.report, self.participant_id, self.answers, self.consent,
+                                   self.content_consent)
+        self.show_results()
 
     # ---------------- step 4: results ----------------
     def show_results(self):
@@ -367,24 +414,24 @@ class App(tk.Tk):
 
     def _content_result(self, parent, counts):
         ttk.Label(parent, text="Inside your files", style="H2.TLabel").pack(anchor="w", pady=(14, 0))
-        text = "%d file(s) checked, %d seem to contain login details or personal numbers." % (
-            counts["content_files_checked_count"], counts["content_flagged_files_count"])
+        text = "%d file(s) checked." % counts["content_files_checked_count"]
         if counts["content_files_not_checked_count"]:
             text += " %d could not be checked (locked, too large, only in the cloud, or out of time)." \
                 % counts["content_files_not_checked_count"]
+        if self.content_answers:
+            text += " %d looked suspicious, and you confirmed %d." % (
+                counts["content_flagged_files_count"], counts["content_confirmed_files_count"])
+        else:
+            text += " None seems to contain login details or personal numbers."
         ttk.Label(parent, text=text, wraplength=700).pack(anchor="w")
-        if self.content_matches:
-            words = {CREDENTIAL: "login details", PERSONAL: "card, bank account or ID number"}
-            shown = ["• %s: %s (%s)" % (folder, name, ", ".join(words[k] for k in kinds))
-                     for folder, name, kinds in self.content_matches[:MAX_FILES_SHOWN]]
-            if len(self.content_matches) > MAX_FILES_SHOWN:
-                shown.append("… and %d more" % (len(self.content_matches) - MAX_FILES_SHOWN))
-            ttk.Label(parent, text="\n".join(shown), wraplength=700).pack(anchor="w", pady=(2, 0))
-            ttk.Label(parent, text="This list is only on this screen and is not saved. The check can be wrong, "
-                                   "so open a file before you change or delete it.",
-                      style="Muted.TLabel", wraplength=700).pack(anchor="w", pady=(2, 0))
-        ttk.Label(parent, text="The File Organization level uses these files too. The score does not: it uses file "
-                               "names only, so that it means the same with and without this check.",
+        confirmed = ["• %s: %s (%s)" % (m.folder, m.name, kind_words(m))
+                     for m, answer in self.content_answers.items() if answer]
+        if confirmed:
+            ttk.Label(parent, text="\n".join(confirmed), wraplength=700).pack(anchor="w", pady=(2, 0))
+            ttk.Label(parent, text="This list is only on this screen and is not saved.",
+                      style="Muted.TLabel").pack(anchor="w", pady=(2, 0))
+        ttk.Label(parent, text="The File Organization level uses the files you confirmed. The score does not: it uses "
+                               "file names only, so that it means the same with and without this check.",
                   style="Muted.TLabel", wraplength=700).pack(anchor="w")
 
     def _plan_step(self, parent, item):
@@ -500,7 +547,7 @@ class App(tk.Tk):
             text="Saved to %s\nPlease e-mail this file to %s. Thank you for taking part!"
                  % (path, config.RESEARCHER_CONTACT))
         if messagebox.askyesno(config.APP_NAME, "Data file saved. Open the folder that contains it?"):
-            open_folder(self._saved_path.parent)
+            open_path(self._saved_path.parent)
 
     def _finish(self):
         if not getattr(self, "_saved_path", None):
@@ -510,7 +557,11 @@ class App(tk.Tk):
         self.destroy()
 
 
-def open_folder(path):
+def kind_words(match):
+    return " or ".join(words for kind, words in KIND_WORDS.items() if kind in match.kinds)
+
+
+def open_path(path):
     try:
         if os.name == "nt":
             os.startfile(str(path))  # noqa

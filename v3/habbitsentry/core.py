@@ -28,6 +28,7 @@ import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import NamedTuple
 from urllib.parse import urlsplit
 
 from . import config, contents
@@ -286,6 +287,40 @@ def ratio(value, low, high):
 # --------------------------------------------------------------------------
 # Scanner
 # --------------------------------------------------------------------------
+class ContentMatch(NamedTuple):
+    """A file found by the optional content check."""
+    folder: str
+    name: str
+    path: str
+    kinds: frozenset
+
+
+def content_counts(matches, answers=None):
+    """Counts of the content check. answers: {match: True (confirmed by the user), False
+    (rejected) or None (not sure)}; without answers nobody has looked at the files and all
+    of them count. A file whose name is already a finding is not counted again in the last
+    three counters, which lead to findings."""
+    reviewed = answers is not None
+    counts = {
+        "content_flagged_files_count": len(matches),
+        "content_confirmed_files_count": sum(v is True for v in answers.values()) if reviewed else None,
+        "content_rejected_files_count": sum(v is False for v in answers.values()) if reviewed else None,
+        "content_credential_files_count": 0,
+        "content_sensitive_files_desktop_count": 0,
+        "content_sensitive_files_downloads_count": 0,
+    }
+    for m in matches:
+        if reviewed and answers.get(m) is not True:
+            continue
+        sensitive_name, credential_name, _ = classify_filename(m.name)
+        if CREDENTIAL in m.kinds and not credential_name:
+            counts["content_credential_files_count"] += 1
+        # as in the file-name check, documents count on the Desktop and in Downloads only
+        if PERSONAL in m.kinds and not sensitive_name and m.folder != "Documents":
+            counts["content_sensitive_files_%s_count" % m.folder.lower()] += 1
+    return counts
+
+
 class Scanner:
     def __init__(self, home_override=None, progress=None, check_contents=False):
         self.os_type = platform.system()  # 'Windows', 'Linux', 'Darwin'
@@ -295,7 +330,7 @@ class Scanner:
         self.uncollected = []
         self.diagnostics = {}
         self.check_contents = check_contents      # only with the user's separate agreement
-        self.content_matches = []                 # (folder, file name, kinds): for the screen, never saved
+        self.content_matches = []                 # ContentMatch items: for the screen, never saved
 
     # ---------------- user folders ----------------
     def user_folders(self):
@@ -674,16 +709,9 @@ class Scanner:
         return ind
 
     def extract_content_indicators(self, tick=lambda done, total: None):
-        """Optional content check of the files that the file-name check looks at. A file whose
-        name already counts as a finding is not counted again in the last three counters."""
-        ind = {
-            "content_files_checked_count": 0,
-            "content_files_not_checked_count": 0,
-            "content_flagged_files_count": 0,
-            "content_credential_files_count": 0,
-            "content_sensitive_files_desktop_count": 0,
-            "content_sensitive_files_downloads_count": 0,
-        }
+        """Optional content check of the files that the file-name check looks at."""
+        self.content_matches = []
+        checked = not_checked = 0
         files = []
         for label, folder in self.user_folders().items():
             try:
@@ -697,21 +725,13 @@ class Scanner:
             tick(i, len(files))
             text = contents.read_text(path) if time.monotonic() < deadline else None
             if text is None:
-                ind["content_files_not_checked_count"] += 1
+                not_checked += 1
                 continue
-            ind["content_files_checked_count"] += 1
+            checked += 1
             kinds = detect(text)
-            if not kinds:
-                continue
-            ind["content_flagged_files_count"] += 1
-            self.content_matches.append((label, name, sorted(kinds)))
-            sensitive_name, credential_name, _ = classify_filename(name)
-            if CREDENTIAL in kinds and not credential_name:
-                ind["content_credential_files_count"] += 1
-            # as in the file-name check, documents count on the Desktop and in Downloads only
-            if PERSONAL in kinds and not sensitive_name and label != "Documents":
-                ind["content_sensitive_files_%s_count" % label.lower()] += 1
-        return ind
+            if kinds:
+                self.content_matches.append(ContentMatch(label, name, path, frozenset(kinds)))
+        return {"content_files_checked_count": checked, "content_files_not_checked_count": not_checked}
 
     # ---------------- 4. Passwords & credential store ----------------
     def extract_password_indicators(self):
@@ -879,6 +899,16 @@ class Scanner:
         for part in ("extract_os_posture", "extract_browser_metrics", "extract_file_indicators",
                      "extract_password_indicators", "detect_password_managers", "extract_content_indicators"):
             features.update(raw.get(part, {}))
+        if self.check_contents and "content_files_checked_count" not in features:
+            self.uncollected.append("file_contents")
+        self.features = features
+        return self.report()
+
+    def report(self, answers=None):
+        """The report of the last scan; answers: see content_counts()."""
+        features = dict(self.features)
+        if "content_files_checked_count" in features:
+            features.update(content_counts(self.content_matches, answers))
         return build_report(features, self.os_type, sorted(set(self.uncollected)), self.diagnostics)
 
 
@@ -1017,7 +1047,8 @@ def build_report(features, os_type, uncollected, diagnostics):
                                 "memory; no text was stored." if content_done else "")),
             "uncollected_checks": uncollected,
             "content_check": {"done": content_done,
-                              "detector": config.CONTENT_DETECTOR if content_done else None},
+                              "detector": config.CONTENT_DETECTOR if content_done else None,
+                              "reviewed_by_user": features.get("content_confirmed_files_count") is not None},
         },
         "discovered_environments": features.get("browsers_detected", []),
         "competency_portfolio": {"domain_scores": domain_scores,

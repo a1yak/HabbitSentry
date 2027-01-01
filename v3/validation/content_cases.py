@@ -26,7 +26,7 @@ CRED, PERS = {CREDENTIAL}, {PERSONAL}
 SECRET = "Gk7#pQz2!mWx"
 CARD = "4111 1111 1111 1111"
 
-# (text, kinds that the detector of the app should find)
+# (text, kinds that the rules "d3-filtered-v1" should find)
 TEXT_CASES = [
     ("Gmail: " + SECRET, CRED),
     ("- пароль от почты: " + SECRET, CRED),
@@ -54,6 +54,23 @@ TEXT_CASES = [
     ("not set (00000000-0000-0000-0000-000000000000)", set()),
     ("Order 4111 1111 1111 1112", set()),
     ("Time 1700000000000", set()),
+    ("A strong password has at least 12 characters. Never share your password.", set()),
+]
+
+
+# The same for the trained model. These show that it is connected; how good it is was
+# measured in Experiment 1.
+MODEL_CASES = [
+    ("Gmail: " + SECRET, CRED),
+    ("git.example.com\nanna_k\n" + SECRET, CRED),
+    ("DB_PASSWORD=" + SECRET, CRED),
+    ("my card is " + CARD, PERS),
+    ("IBAN GB82 WEST 1234 5698 7654 32", PERS),
+    ("asmens kodas 33309240064", PERS),
+    ("", set()),
+    ("milk\nbread", set()),
+    ("Website: https://www.example.com/Licenses/LICENSE-2.0", set()),
+    ("Created: 2026-12-04T19:36:04+00:00", set()),
     ("A strong password has at least 12 characters. Never share your password.", set()),
 ]
 
@@ -103,6 +120,20 @@ def _check_experiment_detector(errors):
     return "%d/%d pilot files as published" % (same, len(published))
 
 
+def _check_model_copy(errors):
+    """The app's copy of the trained detector must be the one of Experiment 1."""
+    package = ROOT / "habbitsentry"
+    if not (EXP1 / "trained_detector.py").is_file():
+        return
+    if json.loads((EXP1 / "d5b_model.json").read_text(encoding="utf-8")) != \
+            json.loads((package / "d5b_model.json").read_text(encoding="utf-8")):
+        errors.append("d5b_model.json differs from thesis/exp1")
+    code = [p.read_text(encoding="utf-8").split("HERE = ")[1].split("\n", 2)[2]
+            for p in (EXP1 / "trained_detector.py", package / "trained_detector.py")]
+    if code[0] != code[1]:
+        errors.append("trained_detector.py differs from thesis/exp1")
+
+
 def _seed(home):
     desk, down, docs = home / "Desktop", home / "Downloads", home / "Documents"
     for folder in (desk, down, docs, desk / "sub"):
@@ -123,6 +154,7 @@ def _seed(home):
 
 EXPECTED = {
     "content_files_checked_count": 8, "content_files_not_checked_count": 2, "content_flagged_files_count": 7,
+    "content_confirmed_files_count": None, "content_rejected_files_count": None,
     "content_credential_files_count": 3, "content_sensitive_files_desktop_count": 1,
     "content_sensitive_files_downloads_count": 1,
 }
@@ -158,7 +190,35 @@ def _check_scan(errors):
         if private in saved:
             errors.append("%r is written to the report or the data file" % private)
     if len(scanner.content_matches) != EXPECTED["content_flagged_files_count"]:
-        errors.append("the list for the results screen is incomplete")
+        errors.append("the list for the review screen is incomplete")
+    _check_review(errors, scanner, off)
+
+
+def _check_review(errors, scanner, off):
+    """Only confirmed files may change the level and the findings."""
+    def result(answer, names=None):
+        answers = {m: answer if names is None or m.name in names else None for m in scanner.content_matches}
+        report = scanner.report(answers)
+        levels = report["competency_portfolio"]["user_levels"]
+        return report, levels, {f["id"] for f in report["anomalies"]}
+
+    off_levels, off_ids = off["competency_portfolio"]["user_levels"], {f["id"] for f in off["anomalies"]}
+    for answer in (False, None):
+        report, levels, ids = result(answer)
+        if levels != off_levels or ids != off_ids:
+            errors.append("files answered with %s change the level or the findings" % answer)
+        rejected = len(scanner.content_matches) if answer is False else 0
+        if (report["features"]["content_confirmed_files_count"],
+                report["features"]["content_rejected_files_count"]) != (0, rejected):
+            errors.append("the answers are not counted correctly")
+    report, _, ids = result(True, {"notes.txt"})
+    if ids - off_ids != {"ERR_FILE_CONTENT_CRED"} or report["features"]["content_confirmed_files_count"] != 1:
+        errors.append("one confirmed file does not give one finding")
+    if not report["meta"]["content_check"]["reviewed_by_user"]:
+        errors.append("the report does not say that the user reviewed the files")
+    saved = json.dumps([report, build_export(report, "P-00000000", {}, True, True)], ensure_ascii=False)
+    if "notes.txt" in saved or str(scanner.home) in saved:
+        errors.append("a file name or path is written after the review")
 
 
 def _check_level(errors):
@@ -180,11 +240,14 @@ def _check_level(errors):
 
 def run(verbose=True):
     errors = []
-    detect = DETECTORS[config.CONTENT_DETECTOR]
-    for text, expected in TEXT_CASES:
-        got = detect(text)
-        if got != expected:
-            errors.append("%r: expected %s, got %s" % (text, sorted(expected), sorted(got)))
+    for detector, cases in (("d3-filtered-v1", TEXT_CASES), ("d5b-trained-v1", MODEL_CASES)):
+        for text, expected in cases:
+            got = DETECTORS[detector](text)
+            if got != expected:
+                errors.append("%s, %r: expected %s, got %s" % (detector, text, sorted(expected), sorted(got)))
+    if config.CONTENT_DETECTOR not in DETECTORS:
+        errors.append("config.CONTENT_DETECTOR names no detector")
+    _check_model_copy(errors)
     if contents.file_format(".env") != ".env" or contents.file_format("scan.pdf") is not None:
         errors.append("file formats are not recognised")
     experiment = _check_experiment_detector(errors)
@@ -192,7 +255,7 @@ def run(verbose=True):
     _check_level(errors)
     if verbose:
         print("Content-check cases: %s (%d texts; D3: %s)"
-              % ("all passed" if not errors else "%d FAILED" % len(errors), len(TEXT_CASES), experiment))
+              % ("all passed" if not errors else "%d FAILED" % len(errors), len(TEXT_CASES) + len(MODEL_CASES), experiment))
         for e in errors:
             print("  WRONG", e)
     return errors

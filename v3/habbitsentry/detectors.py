@@ -3,13 +3,15 @@ Detectors for the optional content check: does a text hold login details or pers
 
 A detector is a function detect(text) -> set of kinds: CREDENTIAL, PERSONAL, both or
 neither. To replace the detector, write such a function, add it to DETECTORS and name
-it in config.CONTENT_DETECTOR. A model that answers only yes or no can return
-{PERSONAL} for yes: the file then counts as a sensitive document.
+it in config.CONTENT_DETECTOR. Measurements: thesis/notes/content_check_method.md.
 
-"d3-filtered-v1" is used by the app: D3 of Experiment 1 with filters for tokens that are
-common in real documents but are not secrets (web addresses, paths, dates, versions, code).
-Without them D3 flags most technical documents. Measurements:
-thesis/notes/content_check_method.md.
+"d5b-trained-v1" is used by the app: the model D5b trained in Experiment 1. It finds more
+real secrets than the rules below, and raises more false alarms, so the user confirms
+each file before it counts (gui.py).
+
+"d3-filtered-v1" is D3 of Experiment 1 with filters for tokens that are common in real
+documents but are not secrets (web addresses, paths, dates, versions, code). Without them
+D3 flags most technical documents.
 
 "d3-cooccurrence-v1" is detector D3 of Experiment 1 (thesis/exp1/detectors.py) with the
 parameters chosen there on the development set. validation/content_cases.py checks that
@@ -19,6 +21,8 @@ both give the same decision for every file of the two corpora, so change them to
 import datetime
 import math
 import re
+
+from . import trained_detector
 
 CREDENTIAL = "credential"
 PERSONAL = "personal"
@@ -227,4 +231,32 @@ def d3_filtered(text, params=PARAMS):
     return kinds
 
 
-DETECTORS = {"d3-cooccurrence-v1": d3_cooccurrence, "d3-filtered-v1": d3_filtered}
+# --------------------------------------------------------------------------
+# D5b: trained model
+# --------------------------------------------------------------------------
+_model = None
+# The model needs quadratic time on a line, so a very long line (a data dump) is checked in parts.
+_LONG_LINE = re.compile(r"([^\n]{5000}\S*)[ \t]")
+
+
+def _is_number(candidate):
+    """A number with few letters, such as an IBAN or a personal code. The model does not tell
+    the kinds apart, so this rule does."""
+    digits = sum(c.isdigit() for c in candidate)
+    letters = sum(c.isalpha() for c in candidate)
+    return trained_detector.check_digits_valid(candidate) or \
+        (letters <= 4 and digits >= (6 if " " in candidate else 9) and
+         all(c.isalnum() or c in " -/" for c in candidate))
+
+
+def d5b_trained(text):
+    global _model
+    if _model is None:
+        _model = trained_detector.load()
+    text = _LONG_LINE.sub(r"\1\n", text[:trained_detector.MAX_CHARS])
+    return {PERSONAL if _is_number(candidate) else CREDENTIAL
+            for _, candidate, shape, context in trained_detector.describe(text)
+            if trained_detector.probability(_model, shape, context) >= _model["threshold"]}
+
+
+DETECTORS = {"d3-cooccurrence-v1": d3_cooccurrence, "d3-filtered-v1": d3_filtered, "d5b-trained-v1": d5b_trained}

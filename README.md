@@ -15,7 +15,7 @@ choice. Method: `thesis/notes/level_and_plan_method.md`. To see the plan for a d
 `python v3/tools/show_plan.py <file.json>`.
 
 If the user agrees to it separately, the scan also looks inside text and office files for login details and
-personal numbers. Only counts are saved. Method and measurements: `thesis/notes/content_check_method.md`.
+personal numbers, with the model trained in Experiment 1. The user confirms each file found; only counts are saved. Method and measurements: `thesis/notes/content_check_method.md`.
 
 ```bash
 python v3/main.py              # run the participant window
