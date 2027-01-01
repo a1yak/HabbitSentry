@@ -10,7 +10,7 @@ part of the program.
 
 "gliner-d5c-v1" is the thorough check: the ready-made language model GLiNER, D2b of Experiment 1
 (gliner_detector.py), together with D5c. GLiNER finds most passwords in ordinary sentences, half of
-which D5c misses; D5c finds notes without any keyword, most of which GLiNER misses. It needs a large
+which D5c misses; D5c finds notes without any keyword, nearly all of which GLiNER misses. It needs a large
 download and is much slower. With both checks, the user confirms each file before it counts (gui.py).
 
 "d3-filtered-v1" is D3 of Experiment 1 with filters for tokens that are common in real
