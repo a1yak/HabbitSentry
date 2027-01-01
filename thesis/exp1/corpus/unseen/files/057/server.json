@@ -1,0 +1,22 @@
+{
+  "name": "garden-site",
+  "lockfileVersion": 3,
+  "packages": {
+    "node_modules/color-mix": {
+      "version": "4.8.23",
+      "integrity": "sha512-c/o3DtclvIHGKQyV8PmcrmZCCqB2rWG1XqWCQkjlY2rk+RAJosFwXmLQOpZIW0Mq33dCrttSy59M1GoRsLLOeQ=="
+    },
+    "node_modules/event-bus": {
+      "version": "1.5.31",
+      "integrity": "sha512-q7wKSsAg6XMXP3H2dUUfAOcYqlNIgnJsRbLo7BSxv8VmrEYsWe3dRDbOaJ82YzwIUMmNqAA5m1LgmZ8hqxokMg=="
+    },
+    "node_modules/tiny-date": {
+      "version": "0.10.11",
+      "integrity": "sha512-Zqyq3VLpP5pdPDb9DBZzG439rV1UNt1ajrEx5tYZ/SVGV/HFu3u2H+UduuL3dQar2HMcuGhw2PfUYoNGGqsBBg=="
+    },
+    "node_modules/left-align": {
+      "version": "1.8.28",
+      "integrity": "sha512-YpweaCe7FM8vL9W9l8dbp0spgQC+mF5mQpRhBghFnzqdOLcf11BHMyAAPzSS7mBhloU/o5Gadj+LdaXV71242Q=="
+    }
+  }
+}

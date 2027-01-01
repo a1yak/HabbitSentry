@@ -1,0 +1,10 @@
+for the mail.cottage.example.org machine
+
+-----BEGIN PRIVATE KEY-----
+6fiOgTg95ctycBep+VCpRI4yAo9rK5kTAeUMhWMvruQd5pboC8zdfabBxWaTRym4
+8qVM/X92AKCq2TCtA00c778bFOvRHLy75VO7aXzW6R0kSHCjO2avb2inhYH2PtiA
+DG7sTrOPE71c7ZVcjoAkXDwPiCbzo0Cu0yeCh+7I6sCBKaGM8tMy0cGDHC60EadX
+FFSjbJmpA5lNMigf5+ErWQP044NBBeEHNGLGyRHgHXMhSXSuchq3wcu4/iIO82sc
+TFXyHekxwLs3S+hdOyMshdeQ+Wv7p4Hw2CWoSnAuiiJaBgRlXerM/m+j0iJJycpH
+ZJSQculYuRl97kx8m8jpPY5uEo+smK02sCqdm+jZ82XmAA+vIuDvBNe3ze3G87m6
+-----END PRIVATE KEY-----

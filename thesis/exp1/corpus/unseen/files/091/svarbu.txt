@@ -1,0 +1,10 @@
+kompiuteriui nas.klinika.example.org
+
+-----BEGIN PRIVATE KEY-----
+UQHbQKROg2Y0KdO4WDuvKZocQ7PbkBG1wEWZJXRbOHKbqKdgD5uO9CZ+Bx5TFdTA
+ckRi2xVe2pQWuHWefSk+bvRZYmewHp89B+RvDO+UoNmw2bAHw+xzx2xX4+SeCfXB
+ysDk8wM24ailnsDQyNfJgrzRBWicf7DPpPvn40osIIB+nY8z1menFCuBtSH46KKg
+120aBLb27zzCoFRwWnFrA/nOpgolM8lVGxtvBcCh72gg2LFyFHP3/86M9K353SzE
+kYI3D9rFEOMFLkeJUkr/uUXsnvu5rTn6MHfXxqvYpmcf/dll8YKzFAj7C+VfpwGa
+4MCFkpYaUh9L5QYRaEXIOULw//q/vwLUwtaisgHasGK5hoEJsMDhLmKgzquJVvD2
+-----END PRIVATE KEY-----

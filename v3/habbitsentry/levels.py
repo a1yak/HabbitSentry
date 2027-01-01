@@ -125,22 +125,27 @@ RULE_BASE = {
 
 
 def inputs_from_features(f):
-    """Scan features -> {variable: value, or None when the check could not be collected}."""
+    """Scan features -> {variable: value, or None when the check could not be collected}.
+    Files found by the optional content check are added to those found by their names."""
+    def files(*names):
+        if any(f.get(n) is None for n in names):
+            return None
+        return sum(f[n] + (f.get("content_" + n.replace("plaintext_", "")) or 0) for n in names)
+
     lock = f.get("screen_lock_timeout_seconds")
     if lock == -1:
         lock = None
     elif lock == 0:                            # never locks
         lock = INF
     browsers = f.get("browser_profiles_count") or 0
-    desktop, downloads = f.get("sensitive_files_desktop_count"), f.get("sensitive_files_downloads_count")
     return {
         "firewall": f.get("firewall_enabled"),
         "encryption": f.get("disk_encryption_enabled"),
         "lock_timeout": lock,
         "safe_browsing": (f.get("safe_browsing_disabled_profiles_count", 0) == 0) if browsers else None,
         "extensions": f.get("total_extensions_discovered") if browsers else None,
-        "credential_files": f.get("plaintext_credential_files_count"),
-        "sensitive_files": None if desktop is None or downloads is None else desktop + downloads,
+        "credential_files": files("plaintext_credential_files_count"),
+        "sensitive_files": files("sensitive_files_desktop_count", "sensitive_files_downloads_count"),
         "archives": f.get("unencrypted_archives_count"),
         "desktop_files": f.get("desktop_file_count"),
         "password_manager": f.get("password_manager_detected"),

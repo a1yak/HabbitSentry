@@ -1,0 +1,80 @@
+{
+ "seeds": [
+  20270102,
+  20270104
+ ],
+ "D5": {
+  "synthetic_files": 1500,
+  "file_kinds": 32,
+  "public_documents": 1400,
+  "candidates": 40796,
+  "positive_candidates": 1738,
+  "model": "decision trees (100 x 8)",
+  "threshold": 0.1,
+  "cv_F1_all": 0.916,
+  "model_file_kb": 17.8,
+  "sensitive_files_without_candidate": 0,
+  "most_used_features": [
+   "last",
+   "classes",
+   "digit",
+   "longest_digits",
+   "entropy",
+   "len",
+   "upper",
+   "line_len",
+   "L:пароль",
+   "L:slapta",
+   "check_digits",
+   "symbol",
+   "L:passwo",
+   "dot",
+   "grouped",
+   "L:mysql",
+   "url_userinfo",
+   "lower",
+   "transitions",
+   "longest_letters"
+  ]
+ },
+ "D5b": {
+  "synthetic_files": 3000,
+  "file_kinds": 63,
+  "public_documents": 3400,
+  "candidates": 195096,
+  "positive_candidates": 3114,
+  "model": "decision trees (100 x 8)",
+  "threshold": 0.16,
+  "cv_F1_all": 0.835,
+  "model_file_kb": 17.8,
+  "sensitive_files_without_candidate": 1,
+  "most_used_features": [
+   "longest_digits",
+   "digit",
+   "check_digits",
+   "last",
+   "entropy",
+   "L:passwo",
+   "len",
+   "symbol",
+   "lower",
+   "L:slapta",
+   "line_len",
+   "L:пароль",
+   "grouped",
+   "classes",
+   "in_table",
+   "url_userinfo",
+   "tokens",
+   "dot",
+   "first_upper",
+   "P:exampl"
+  ]
+ },
+ "versions": {
+  "python": "3.13.18",
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.6.0"
+ }
+}

@@ -1,0 +1,708 @@
+{
+ "source": "corbt/enron-emails@cfc06c758093d90993abce1a43668fb7357258a6",
+ "seed": 20270106,
+ "population": 20000,
+ "eligible": 199312,
+ "flagged_in_population": {
+  "D1": 4004,
+  "D3": 3230,
+  "D3f": 456,
+  "D5": 2933,
+  "D5b": 1032
+ },
+ "detectors": [
+  "D1",
+  "D3",
+  "D3f",
+  "D5",
+  "D5b",
+  "D2b",
+  "D4"
+ ],
+ "main": {
+  "detectors": [
+   "D1",
+   "D3",
+   "D3f",
+   "D5",
+   "D5b",
+   "D2b",
+   "D4"
+  ],
+  "groups": {
+   "any": {
+    "files": 5016.109090909091,
+    "labelled": 108
+   },
+   "words": {
+    "files": 2457,
+    "labelled": 60
+   },
+   "hint": {
+    "files": 170.4857142857143,
+    "labelled": 54
+   },
+   "none": {
+    "files": 12009.449999999999,
+    "labelled": 59
+   }
+  },
+  "counts": [
+   {
+    "group": "any",
+    "label": "credential",
+    "flags": "0110001",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0000100",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0001000",
+    "files": 16
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0001001",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0001100",
+    "files": 6
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0001110",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0100000",
+    "files": 30
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0100001",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0100010",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0101000",
+    "files": 3
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0101001",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0101100",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0110000",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0111000",
+    "files": 3
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1000100",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1001000",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1001100",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1001101",
+    "files": 4
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1001111",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1100000",
+    "files": 13
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1100001",
+    "files": 3
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1100010",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1101100",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1101101",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1101111",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1110000",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1110001",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1111000",
+    "files": 1
+   },
+   {
+    "group": "hint",
+    "label": "credential",
+    "flags": "0000011",
+    "files": 1
+   },
+   {
+    "group": "hint",
+    "label": "no",
+    "flags": "0000000",
+    "files": 33
+   },
+   {
+    "group": "hint",
+    "label": "no",
+    "flags": "0000001",
+    "files": 10
+   },
+   {
+    "group": "hint",
+    "label": "no",
+    "flags": "0000010",
+    "files": 8
+   },
+   {
+    "group": "hint",
+    "label": "no",
+    "flags": "0000011",
+    "files": 2
+   },
+   {
+    "group": "none",
+    "label": "no",
+    "flags": "0000000",
+    "files": 55
+   },
+   {
+    "group": "none",
+    "label": "no",
+    "flags": "0000001",
+    "files": 4
+   },
+   {
+    "group": "words",
+    "label": "no",
+    "flags": "1000000",
+    "files": 53
+   },
+   {
+    "group": "words",
+    "label": "no",
+    "flags": "1000001",
+    "files": 2
+   },
+   {
+    "group": "words",
+    "label": "no",
+    "flags": "1000010",
+    "files": 2
+   },
+   {
+    "group": "words",
+    "label": "no",
+    "flags": "1000011",
+    "files": 3
+   }
+  ]
+ },
+ "with_meeting": {
+  "detectors": [
+   "D1",
+   "D3",
+   "D3f",
+   "D5",
+   "D5b",
+   "D2b",
+   "D4"
+  ],
+  "groups": {
+   "any": {
+    "files": 5109,
+    "labelled": 110
+   },
+   "words": {
+    "files": 2457,
+    "labelled": 60
+   },
+   "hint": {
+    "files": 221,
+    "labelled": 70
+   },
+   "none": {
+    "files": 12213,
+    "labelled": 60
+   }
+  },
+  "counts": [
+   {
+    "group": "any",
+    "label": "credential",
+    "flags": "0110001",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "meeting",
+    "flags": "0100011",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "meeting",
+    "flags": "0101000",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0000100",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0001000",
+    "files": 16
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0001001",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0001100",
+    "files": 6
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0001110",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0100000",
+    "files": 30
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0100001",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0100010",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0101000",
+    "files": 3
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0101001",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0101100",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0110000",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "0111000",
+    "files": 3
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1000100",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1001000",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1001100",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1001101",
+    "files": 4
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1001111",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1100000",
+    "files": 13
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1100001",
+    "files": 3
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1100010",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1101100",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1101101",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1101111",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1110000",
+    "files": 2
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1110001",
+    "files": 1
+   },
+   {
+    "group": "any",
+    "label": "no",
+    "flags": "1111000",
+    "files": 1
+   },
+   {
+    "group": "hint",
+    "label": "credential",
+    "flags": "0000011",
+    "files": 1
+   },
+   {
+    "group": "hint",
+    "label": "meeting",
+    "flags": "0000001",
+    "files": 4
+   },
+   {
+    "group": "hint",
+    "label": "meeting",
+    "flags": "0000011",
+    "files": 12
+   },
+   {
+    "group": "hint",
+    "label": "no",
+    "flags": "0000000",
+    "files": 33
+   },
+   {
+    "group": "hint",
+    "label": "no",
+    "flags": "0000001",
+    "files": 10
+   },
+   {
+    "group": "hint",
+    "label": "no",
+    "flags": "0000010",
+    "files": 8
+   },
+   {
+    "group": "hint",
+    "label": "no",
+    "flags": "0000011",
+    "files": 2
+   },
+   {
+    "group": "none",
+    "label": "meeting",
+    "flags": "0000000",
+    "files": 1
+   },
+   {
+    "group": "none",
+    "label": "no",
+    "flags": "0000000",
+    "files": 55
+   },
+   {
+    "group": "none",
+    "label": "no",
+    "flags": "0000001",
+    "files": 4
+   },
+   {
+    "group": "words",
+    "label": "no",
+    "flags": "1000000",
+    "files": 53
+   },
+   {
+    "group": "words",
+    "label": "no",
+    "flags": "1000001",
+    "files": 2
+   },
+   {
+    "group": "words",
+    "label": "no",
+    "flags": "1000010",
+    "files": 2
+   },
+   {
+    "group": "words",
+    "label": "no",
+    "flags": "1000011",
+    "files": 3
+   }
+  ]
+ },
+ "second": {
+  "found_by_search": {
+   "password": 690,
+   "number": 31
+  },
+  "drawn": 121,
+  "size": {
+   "secret": 85,
+   "credential": 63,
+   "personal": 22,
+   "no": 34
+  },
+  "flagged": {
+   "D1": {
+    "secret": 64,
+    "credential": 61,
+    "personal": 3,
+    "no": 25
+   },
+   "D3": {
+    "secret": 25,
+    "credential": 19,
+    "personal": 6,
+    "no": 11
+   },
+   "D3f": {
+    "secret": 11,
+    "credential": 5,
+    "personal": 6,
+    "no": 1
+   },
+   "D5": {
+    "secret": 50,
+    "credential": 44,
+    "personal": 6,
+    "no": 12
+   },
+   "D5b": {
+    "secret": 48,
+    "credential": 41,
+    "personal": 7,
+    "no": 7
+   },
+   "D2b": {
+    "secret": 72,
+    "credential": 59,
+    "personal": 13,
+    "no": 10
+   },
+   "D4": {
+    "secret": 85,
+    "credential": 63,
+    "personal": 22,
+    "no": 21
+   }
+  },
+  "mcnemar_on_secrets": {
+   "D5b vs D3": {
+    "only_first": 30,
+    "only_second": 7,
+    "p": 0.00019
+   },
+   "D5b vs D3f": {
+    "only_first": 38,
+    "only_second": 1,
+    "p": 0.0
+   },
+   "D5b vs D5": {
+    "only_first": 5,
+    "only_second": 7,
+    "p": 0.77441
+   },
+   "D5b vs D2b": {
+    "only_first": 4,
+    "only_second": 28,
+    "p": 2e-05
+   },
+   "D5b vs D4": {
+    "only_first": 0,
+    "only_second": 37,
+    "p": 0.0
+   },
+   "D4 vs D3f": {
+    "only_first": 74,
+    "only_second": 0,
+    "p": 0.0
+   }
+  },
+  "d5b_thresholds": [
+   {
+    "threshold": 0.05,
+    "harmless_flagged": 0.1756,
+    "secrets_found": 0.7176
+   },
+   {
+    "threshold": 0.1,
+    "harmless_flagged": 0.0661,
+    "secrets_found": 0.6235
+   },
+   {
+    "threshold": 0.16,
+    "harmless_flagged": 0.0569,
+    "secrets_found": 0.5647
+   },
+   {
+    "threshold": 0.2,
+    "harmless_flagged": 0.0355,
+    "secrets_found": 0.5294
+   },
+   {
+    "threshold": 0.3,
+    "harmless_flagged": 0.0213,
+    "secrets_found": 0.4118
+   },
+   {
+    "threshold": 0.4,
+    "harmless_flagged": 0.0047,
+    "secrets_found": 0.3294
+   },
+   {
+    "threshold": 0.5,
+    "harmless_flagged": 0.0024,
+    "secrets_found": 0.2471
+   }
+  ]
+ }
+}

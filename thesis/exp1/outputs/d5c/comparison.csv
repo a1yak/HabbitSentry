@@ -1,0 +1,45 @@
+test,part,texts,D5b_flagged,D5b_share,D5c_flagged,D5c_share
+"notes: host, login, password on three lines","random, no capital",500,116,0.232,421,0.842
+"notes: host, login, password on three lines","random, no symbol",500,495,0.990,499,0.998
+"notes: host, login, password on three lines","random, all kinds",500,464,0.928,470,0.940
+"notes: host, login, password on three lines","word, digits",500,489,0.978,489,0.978
+"notes: host, login, password on three lines","Word, digits, symbol",500,485,0.970,493,0.986
+notes: the same with blank lines,"random, no capital",500,88,0.176,400,0.800
+notes: the same with blank lines,"random, no symbol",500,485,0.970,497,0.994
+notes: the same with blank lines,"random, all kinds",500,426,0.852,469,0.938
+notes: the same with blank lines,"word, digits",500,489,0.978,489,0.978
+notes: the same with blank lines,"Word, digits, symbol",500,468,0.936,410,0.820
+notes: the same in a longer note,"random, no capital",500,116,0.232,421,0.842
+notes: the same in a longer note,"random, no symbol",500,495,0.990,499,0.998
+notes: the same in a longer note,"random, all kinds",500,464,0.928,470,0.940
+notes: the same in a longer note,"word, digits",500,489,0.978,489,0.978
+notes: the same in a longer note,"Word, digits, symbol",500,485,0.970,493,0.986
+"notes: service name, login, password on three lines","random, no capital",500,88,0.176,400,0.800
+"notes: service name, login, password on three lines","random, no symbol",500,485,0.970,497,0.994
+"notes: service name, login, password on three lines","random, all kinds",500,426,0.852,469,0.938
+"notes: service name, login, password on three lines","word, digits",500,489,0.978,489,0.978
+"notes: service name, login, password on three lines","Word, digits, symbol",500,468,0.936,410,0.820
+notes: login and password on two lines,"random, no capital",500,88,0.176,400,0.800
+notes: login and password on two lines,"random, no symbol",500,485,0.970,497,0.994
+notes: login and password on two lines,"random, all kinds",500,426,0.852,469,0.938
+notes: login and password on two lines,"word, digits",500,489,0.978,489,0.978
+notes: login and password on two lines,"Word, digits, symbol",500,468,0.936,410,0.820
+notes: one line with spaces,"random, no capital",500,13,0.026,154,0.308
+notes: one line with spaces,"random, no symbol",500,481,0.962,481,0.962
+notes: one line with spaces,"random, all kinds",500,373,0.746,344,0.688
+notes: one line with spaces,"word, digits",500,438,0.876,465,0.930
+notes: one line with spaces,"Word, digits, symbol",500,384,0.768,370,0.740
+notes: one line with slashes,"random, no capital",500,24,0.048,184,0.368
+notes: one line with slashes,"random, no symbol",500,491,0.982,486,0.972
+notes: one line with slashes,"random, all kinds",500,438,0.876,399,0.798
+notes: one line with slashes,"word, digits",500,439,0.878,479,0.958
+notes: one line with slashes,"Word, digits, symbol",500,384,0.768,378,0.756
+corpus pilot,sensitive files,75,69,0.920,67,0.893
+corpus pilot,harmless files,75,6,0.080,6,0.080
+corpus unseen,sensitive files,75,67,0.893,63,0.840
+corpus unseen,harmless files,75,17,0.227,17,0.227
+public documents,held out,250,3,0.012,4,0.016
+technical documents,real_documents_tuning_half,2402,101,0.042,106,0.044
+real e-mails,harmless (share weighted),279,24,0.057,19,0.045
+real e-mails,secrets: credential,63,41,0.651,38,0.603
+real e-mails,secrets: personal,22,7,0.318,9,0.409

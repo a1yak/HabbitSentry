@@ -14,9 +14,13 @@ upskilling plan ranks learning materials from `thesis/learning_catalogue/catalog
 choice. Method: `thesis/notes/level_and_plan_method.md`. To see the plan for a data file saved earlier:
 `python v3/tools/show_plan.py <file.json>`.
 
+If the user agrees to it separately, the scan also looks inside text and office files for login details and
+personal numbers. Only counts are saved. Method and measurements: `thesis/notes/content_check_method.md`.
+
 ```bash
 python v3/main.py              # run the participant window
 python v3/main.py --cli         # print the full report as JSON, no window
+python v3/main.py --cli --check-contents   # the same with the optional content check
 python v3/main.py --diagnose    # print raw probe values (for checking a new machine)
 ```
 

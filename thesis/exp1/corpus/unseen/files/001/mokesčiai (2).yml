@@ -1,0 +1,11 @@
+services:
+  web:
+    image: shop/web:3.0.21
+    ports:
+      - "8080:80"
+    environment:
+      LANG: lt_LT.UTF-8
+      CACHE_URL: redis://:YqcBnDzMd19na@cache:6379/0
+    restart: unless-stopped
+  cache:
+    image: redis:7

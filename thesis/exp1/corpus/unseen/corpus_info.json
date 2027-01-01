@@ -1,0 +1,71 @@
+{
+ "generator_version": "1.0",
+ "seed": 20270101,
+ "languages": [
+  "en",
+  "lt",
+  "ru"
+ ],
+ "counts_per_language": {
+  "C1": 8,
+  "C2": 10,
+  "C3": 7,
+  "C4": 8,
+  "C5": 5,
+  "C6": 12
+ },
+ "total_files": 150,
+ "labels": {
+  "C1": 1,
+  "C2": 1,
+  "C3": 1,
+  "C4": 0,
+  "C5": 0,
+  "C6": 0
+ },
+ "templates": {
+  "C1": [
+   "u1_chat",
+   "u1_handover",
+   "u1_xml_export",
+   "u1_script",
+   "u1_club"
+  ],
+  "C2": [
+   "u2_one_line",
+   "u2_curl",
+   "u2_compose",
+   "u2_pem",
+   "u2_sticky"
+  ],
+  "C3": [
+   "u3_rental",
+   "u3_customer_json",
+   "u3_referral",
+   "u3_payroll",
+   "u3_hotel_mail"
+  ],
+  "C4": [
+   "u4_news",
+   "u4_validator",
+   "u4_env_example",
+   "u4_survey",
+   "u4_phishing"
+  ],
+  "C5": [
+   "u5_log",
+   "u5_lockfile",
+   "u5_parcel",
+   "u5_parts",
+   "u5_html"
+  ],
+  "C6": [
+   "u6_diary",
+   "u6_budget",
+   "u6_lecture",
+   "u6_invitation",
+   "u6_workout",
+   "u6_cover_letter"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+services:
+  web:
+    image: shop/web:5.0.22
+    ports:
+      - "8080:80"
+    environment:
+      LANG: ru_RU.UTF-8
+      CACHE_URL: redis://:Privetraketa9651@cache:6379/0
+    restart: unless-stopped
+  cache:
+    image: redis:7

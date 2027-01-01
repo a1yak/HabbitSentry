@@ -38,6 +38,7 @@ import fakes  # noqa: E402
 import lang_data  # noqa: E402
 import templates_negative  # noqa: E402
 import templates_sensitive  # noqa: E402
+import templates_unseen  # noqa: E402
 import writers  # noqa: E402
 from habbitsentry import core as v3  # noqa: E402
 from tpl_common import Ctx  # noqa: E402
@@ -52,6 +53,8 @@ PILOT_COUNTS = {"C1": 8, "C2": 10, "C3": 7, "C4": 8, "C5": 5, "C6": 12}
 TEMPLATES = {}
 TEMPLATES.update(templates_sensitive.TEMPLATES)
 TEMPLATES.update(templates_negative.TEMPLATES)
+# "base" is the generator described in Section 2.3; "unseen" has other file kinds and is only for testing (D5).
+TEMPLATE_SETS = {"base": (TEMPLATES, Ctx), "unseen": (templates_unseen.TEMPLATES, templates_unseen.UnseenCtx)}
 
 IDENTIFIER_KINDS = {"personal_code", "id_document", "tax_id", "iban", "bank_account", "card_number"}
 
@@ -145,12 +148,13 @@ def file_name(r, lang, fmt):
 
 
 # ------------------------------------------------------------------ generation
-def generate(seed, out, counts, langs, max_retries=50):
+def generate(seed, out, counts, langs, max_retries=50, template_set="base"):
+    templates, ctx = TEMPLATE_SETS[template_set]
     r = random.Random(seed)
     plan = []
     for lang in langs:
         for cls in CLASSES:
-            tpls = TEMPLATES[cls]
+            tpls = templates[cls]
             order = []
             while len(order) < counts[cls]:
                 block = list(tpls)
@@ -168,7 +172,7 @@ def generate(seed, out, counts, langs, max_retries=50):
         fid = "%03d" % n
         for attempt in range(max_retries):
             fmt = r.choice(formats)
-            c = Ctx(r, lang, fmt)
+            c = ctx(r, lang, fmt)
             lines = fn(c)
             reason = check_class(cls, lines, c.marks, fmt)
             if reason is None:
@@ -202,7 +206,7 @@ def generate(seed, out, counts, langs, max_retries=50):
         json.dump(rows, f, ensure_ascii=False, indent=1)
     info = {"generator_version": GENERATOR_VERSION, "seed": seed, "languages": langs,
             "counts_per_language": counts, "total_files": len(rows),
-            "labels": LABEL, "templates": {k: [t[0] for t in v] for k, v in TEMPLATES.items()}}
+            "labels": LABEL, "templates": {k: [t[0] for t in v] for k, v in templates.items()}}
     with open(os.path.join(out, "corpus_info.json"), "w", encoding="utf-8") as f:
         json.dump(info, f, ensure_ascii=False, indent=1)
     return rows
@@ -215,9 +219,11 @@ def main():
     ap.add_argument("--scale", type=float, default=1.0,
                     help="multiply the Table 2 counts (e.g. 0.4 for a smaller development set)")
     ap.add_argument("--langs", default=",".join(LANGS))
+    ap.add_argument("--templates", default="base", choices=sorted(TEMPLATE_SETS),
+                    help="base: the file kinds of Section 2.3; unseen: other file kinds, for testing only")
     a = ap.parse_args()
     counts = {k: max(1, round(v * a.scale)) for k, v in PILOT_COUNTS.items()}
-    rows = generate(a.seed, a.out, counts, a.langs.split(","))
+    rows = generate(a.seed, a.out, counts, a.langs.split(","), template_set=a.templates)
     by = {}
     for row in rows:
         by[(row["language"], row["class"])] = by.get((row["language"], row["class"]), 0) + 1

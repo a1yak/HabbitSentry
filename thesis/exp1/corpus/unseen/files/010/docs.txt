@@ -1,0 +1,4 @@
+till | 192.0.2.211 | arthur67 | Rocket1975
+door station | print.example.com | arthur | must@ngG@rd3n85
+camera | 198.51.100.203 | arthur.work | mustang-yellow-cheese-85
+heating panel | 192.0.2.8 | arthur.work | Cheese3864!
