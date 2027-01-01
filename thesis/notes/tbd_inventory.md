@@ -44,3 +44,4 @@ remaining marker: the Windows row of Table 5 and its 3 cells, the clauses in 3.5
 Conclusions 2–3, and the two markers of the old 4.2 and 4.3, which were deleted with their sections. A search of the
 document text for "TBD", "planned", "future", "semester", "pending" and "will be" finds nothing (2026-12-20).
 When Anton finishes H02 or H04, T17b adds the results as normal text (no markers in between).
+H02 was done on 2026-12-29 and its result is in the report (T17b1); only H04 is left (T17b2).

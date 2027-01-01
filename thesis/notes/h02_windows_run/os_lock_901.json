@@ -1,0 +1,111 @@
+﻿{
+  "meta": {
+    "engine_version": "3.0.1",
+    "scan_timestamp_utc": "2026-12-29T19:29:13+00:00",
+    "target_os": "Windows",
+    "os_release": "11",
+    "elevated_privileges": true,
+    "privacy_note": "Local-only scan. Only aggregate counts are stored. Usernames, origins, and file names are read transiently and never persisted. Password values are never read.",
+    "uncollected_checks": []
+  },
+  "discovered_environments": [],
+  "competency_portfolio": {
+    "domain_scores": {
+      "OS & Device Posture": 72,
+      "Browser Security": 100,
+      "File Organization": 100,
+      "Password Management": 90
+    },
+    "overall_behavioral_hygiene_score": 91
+  },
+  "anomalies": [
+    {
+      "id": "ERR_OS_DISK_UNENCRYPTED",
+      "domain": "OS & Device Posture",
+      "risk_level": "HIGH",
+      "finding": "Full-disk encryption (BitLocker / LUKS) was not detected.",
+      "remediation": "Enable full-disk encryption to protect data if the device is lost or stolen.",
+      "competency_gap": "Data Protection Basics",
+      "score_impact": -18
+    },
+    {
+      "id": "WARN_OS_SCREEN_TIMEOUT",
+      "domain": "OS & Device Posture",
+      "risk_level": "MEDIUM",
+      "finding": "Automatic screen lock is disabled or too loose (901s).",
+      "remediation": "Set the screen to lock automatically within 300 seconds (5 minutes).",
+      "competency_gap": "Physical Environment Security",
+      "score_impact": -10
+    },
+    {
+      "id": "WARN_NO_PASSWORD_MANAGER",
+      "domain": "Password Management",
+      "risk_level": "MEDIUM",
+      "finding": "No dedicated password manager was detected.",
+      "remediation": "Adopt Bitwarden, KeePassXC, or 1Password instead of storing credentials manually.",
+      "competency_gap": "Password Management",
+      "score_impact": -10
+    }
+  ],
+  "upskilling_plan": [
+    {
+      "competency_gap": "Data Protection Basics",
+      "recommended_module": "Introduction to Data Protection Basics",
+      "estimated_time_investment": "20-30 min"
+    },
+    {
+      "competency_gap": "Password Management",
+      "recommended_module": "Introduction to Password Management",
+      "estimated_time_investment": "20-30 min"
+    },
+    {
+      "competency_gap": "Physical Environment Security",
+      "recommended_module": "Introduction to Physical Environment Security",
+      "estimated_time_investment": "20-30 min"
+    }
+  ],
+  "features": {
+    "firewall_enabled": true,
+    "disk_encryption_enabled": false,
+    "screen_lock_timeout_seconds": 901,
+    "browser_profiles_count": 0,
+    "safe_browsing_disabled_profiles_count": 0,
+    "total_extensions_discovered": 0,
+    "plaintext_credential_files_count": 0,
+    "sensitive_files_desktop_count": 0,
+    "sensitive_files_downloads_count": 0,
+    "unencrypted_archives_count": 0,
+    "desktop_file_count": 0,
+    "downloads_file_count": 0,
+    "documents_file_count": 0,
+    "browser_credential_store_detected": false,
+    "total_saved_passwords": 0,
+    "insecure_http_passwords_count": 0,
+    "stale_passwords_count": 0,
+    "reused_usernames_count": 0,
+    "password_manager_detected": false
+  },
+  "normalised_features": {
+    "screen_lock_risk": 0.238,
+    "extension_footprint": 0.0,
+    "desktop_clutter": 0.0,
+    "credential_reuse": 0.0
+  },
+  "experience_proxies": {
+    "controls_in_place": 1,
+    "password_manager": false,
+    "maturity_score": 91
+  },
+  "diagnostics": {
+    "windows_firewall_profiles": {
+      "DomainProfile": 1,
+      "StandardProfile": 1,
+      "PublicProfile": 1
+    },
+    "bitlocker_shell_property": "8",
+    "lock_timeout_candidates": {
+      "machine_inactivity_limit": 901,
+      "sleep_ac": 0
+    }
+  }
+}

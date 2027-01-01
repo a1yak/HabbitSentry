@@ -96,8 +96,10 @@ labelling (`thesis/learning_catalogue/`, not part of the report).
 ---
 
 ### Facts to have ready
-- Instrument re-validation: 26/0/0 (found / false alarms / missed) in 16 environments; 48/48 file names
-  (Section 3.5.6, Table 5), run on Linux; it covers the file, browser and password domains, not device posture.
+- Instrument re-validation (Section 3.5.6, Table 5): 33/0/0 (found / false alarms / missed) in 20 environments;
+  26/0/0 in the 16 file, browser and password environments (Linux) and 7/0/0 in the 4 device-posture environments
+  (Windows 11 virtual machine, administrator rights); 48/48 file names. BitLocker was not active in the virtual
+  machine, so the four environments test the disk-encryption finding only for a disk without active protection.
 - Pilot F1: context detector 0.87 [0.80, 0.92]; keyword search 0.50; Presidio 0.49; file-name rules 0.32 (Table 7).
   Precision 0.97, recall 0.79; F1 0.86 / 0.87 / 0.87 in EN / LT / RU.
 - Severity weights 30 / 18 / 10 / 5; screen-lock threshold 900 s (Sections 2.8 and 3.4).

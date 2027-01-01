@@ -36,8 +36,8 @@ Since T19b the slides and the script use plain names instead of the report's cod
 | 12 | Conclusions | Conclusions 1–6, 4.2 |
 
 Section and table numbers are those of the report after T25/T26 (2026-12-20). Since T27 the deck and the script
-contain no pending items, plans or next steps, like the report (Q14): slide 5 states that the re-validation ran on
-Linux, slide 9 describes the script check of the labels (4.1) and gives 450 files as the size a conclusive test needs,
+contain no pending items, plans or next steps, like the report (Q14): slide 5 gives the re-validation
+result (16 environments on Linux, the 4 device-posture ones on Windows 11; 26 + 7 = 33 findings, Table 5), slide 9 describes the script check of the labels (4.1) and gives 450 files as the size a conclusive test needs,
 and slide 12 gives the six conclusions instead of a "Next steps" list.
 
 ## Rebuild
@@ -49,6 +49,5 @@ python3 thesis/presentation/build_slides_vgtu.py   # needs python-pptx and lxml
 ## Things to update before the defence
 - Slides 6 and 8: the PII detector is Presidio only and the local language model was not run (T12b blocked); update
   if the model downloads are unblocked and the report changes.
-- Slides 5, 9 and 12: if Anton adds the Windows posture re-run (H02) or the manual label check (H04) to the report
-  (T17b), add the result here too.
+- Slide 9: if the manual label check (H04) is added to the report (T17b2), add the result here too.
 - Slide 1: the date says "January 2027"; set the defence date.
