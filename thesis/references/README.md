@@ -1,13 +1,13 @@
 # Mendeley import files for the MRW3 references (T24)
 
-The report's MRW2 citations and its Bibliography are Mendeley Cite content controls, but the 34 references
+The report's MRW2 citations and its Bibliography are Mendeley Cite content controls, but the 36 references
 added in MRW3 and the corrections to 9 MRW2 references are plain text (Q9 in `thesis/STATE.md`). Pressing
 **Refresh** in Mendeley Cite before the steps below would rebuild the Bibliography from the Mendeley library
 and drop the new entries. These files let you put everything into Mendeley first.
 
 | File | What it holds |
 |---|---|
-| `mrw3_new_references.ris` / `.bib` | The 34 references added in MRW3 (checked in T15 and on 2027-01-01, see `thesis/notes/reference_check.md`) |
+| `mrw3_new_references.ris` / `.bib` | The 36 references added in MRW3 (checked in T15 and on 2027-01-01, see `thesis/notes/reference_check.md`) |
 | `mrw2_corrected_references.ris` / `.bib` | 9 MRW2 references whose details were corrected in T16b (your Mendeley library still has the old versions) |
 | `citation_map.md` | Every place where these 43 references are cited in the report (section and surrounding text), and whether the citation is plain text or already a Mendeley citation |
 | `build_reference_exports.py` | Rebuilds all of the above from the working copy; stops with an error if a title, DOI/URL or first author does not match the report's Bibliography |
