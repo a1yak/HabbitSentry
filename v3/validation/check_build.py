@@ -45,5 +45,17 @@ def check(kind):
     return found == (4, 2)
 
 
+def has_runtime():
+    """onnxruntime needs the Microsoft C++ runtime, which a user's computer may lack, so it must be in the program."""
+    from PyInstaller.archive.readers import CArchiveReader
+    names = {name.replace("\\", "/").rpartition("/")[2].lower() for name in CArchiveReader(str(PROGRAM)).toc}
+    missing = {"msvcp140.dll", "msvcp140_1.dll", "vcruntime140.dll", "vcruntime140_1.dll"} - names
+    print("Microsoft C++ runtime: %s" % ("missing " + ", ".join(sorted(missing)) if missing else "included"))
+    return not missing
+
+
 if __name__ == "__main__":
-    sys.exit(0 if all([check(kind) for kind in ["quick"] + sys.argv[1:]]) else 1)
+    results = [check(kind) for kind in ["quick"] + sys.argv[1:]]
+    if os.name == "nt":
+        results.append(has_runtime())
+    sys.exit(0 if all(results) else 1)
