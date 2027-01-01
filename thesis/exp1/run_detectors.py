@@ -35,7 +35,10 @@ def main():
     rows = json.load(open(os.path.join(a.corpus, "manifest.json"), encoding="utf-8"))
     files = [(x["id"], os.path.join(a.corpus, x["path"]), x["file_name"]) for x in rows]
 
+    seen = {"D5": ("pilot", "dev"), "D5b": ("pilot", "dev", "unseen")}
     for d in a.detectors.split(","):
+        if os.path.basename(os.path.normpath(a.corpus)) in seen.get(d, ()):
+            raise SystemExit("%s was trained on the file kinds of this corpus; train_d5.py writes its decisions" % d)
         title, fn, reads = detectors.DETECTORS[d]
         res = []
         if d in ("D2b", "D4"):

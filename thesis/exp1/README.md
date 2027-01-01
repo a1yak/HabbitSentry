@@ -5,6 +5,9 @@ thesis (`thesis/MRW3_AntonAliaksandrau.docx`). Everything runs locally with Pyth
 standard library; the generator also imports the HabbitSentry v3 keyword lists from `v3/` in this
 repository.
 
+Added 2027-01-01 after the report's Section 4.1 was written: the trained detector D5/D5b, the corpus of unseen
+file kinds, a test on public documents and a program for testing on real files (see "D5: trained detector").
+
 Status: the corpus generator, the pilot corpus, the development set, the 20% label check, the detectors
 D0, D1, D2a (Presidio), D2b (GLiNER), D3 and D4 (local language model), and the evaluation with the
 pilot results are ready. Presidio was called D2 until 2027-01-01.
@@ -15,6 +18,7 @@ pilot results are ready. Presidio was called D2 until 2027-01-01.
 |---|---|---|---|
 | `corpus/pilot/` | 20261216 | 150 (50 per language; Table 2 counts) | evaluation only |
 | `corpus/dev/` | 20261217 | 60 (`--scale 0.4`: 20 per language) | D3 thresholds, the D2b model and the D4 prompt; never used for reported results |
+| `corpus/unseen/` | 20270101 | 150 (same counts as the pilot, 31 other file kinds) | test of D5 and of how far all detectors carry over; not used to train D5 |
 | `corpus/pilot/label_check/` | 20261218 | 30 (stratified 20% of the pilot) | manual label check by Anton (task H04) |
 
 To rebuild them exactly (the files are byte-identical for the same seed):
@@ -142,6 +146,9 @@ The same seed always produces byte-identical files (the .docx writer uses fixed 
 | D2b | Off-the-shelf PII detection: GLiNER with a fixed list of eleven credential and identifier types | yes | `detectors_models.d2b_gliner` |
 | D3 | Candidates and co-occurrence (no keyword lists): flagged by any of R1–R4 below | yes | `detectors.d3_cooccurrence` |
 | D4 | Local language-model classifier (Qwen3-4B, 4-bit, CPU) | yes | `detectors_models.d4_llm` |
+| D3f | D3 with the filters of the app's content check, tuned on real technical documents | yes | `v3/habbitsentry/detectors.py` |
+| D5 | Own trained model (gradient-boosted decision trees) | yes | `trained_detector.py`, `d5_model.json` |
+| D5b | The same model trained on more file kinds and more public documents | yes | `trained_detector.py`, `d5b_model.json` |
 
 D0 and D1 call the v3 code in `v3/habbitsentry/core.py` directly, so they use its keyword lists and
 matching rules unchanged; nothing is tuned on the pilot. Text extraction (`detectors.extract_text`)
@@ -255,6 +262,71 @@ If huggingface.co's Xet storage host is blocked, set `HF_HUB_DISABLE_XET=1`.
 
 Limits: one small language model and one prompt were tested, and the published language list of the GLiNER
 model does not include Lithuanian and Russian.
+
+### D5: trained detector
+
+D5 learns from labelled examples what a secret or a personal identifier looks like. For every string with
+a digit, an unusual symbol or an inner capital it gets 42 properties (length, character classes, entropy,
+valid check digits, position in the line, a host or e-mail nearby, ...) and up to 300 context words (the words
+before it, its column header, the line above) that were picked from the training data. A gradient-boosted
+model of 100 small trees gives each string a probability; the file is flagged when the highest one reaches
+the threshold. Hand-made are only the choice of strings and properties; there is no keyword list.
+
+**Training data** (`train_d5.py`, `fetch_background.py`): 1,500 synthetic files from the corpus generator (new
+seed) and 1,400 public documents (Wikipedia in three languages, files of Python packages) as ordinary text.
+D5b adds 1,500 files of the 31 new kinds and 2,000 more public technical documents. The pilot and unseen
+corpora themselves are never used for training.
+
+**No leak between training and test.** Files made from one template are alike, so a random split would flatter
+the model (cross-validation F1 0.97). All choices therefore use folds that leave out whole file kinds
+(F1 0.92), and every test file below was judged by a model that had never seen its kind. Five models were compared
+this way (`outputs/d5/cv.csv`): logistic regression (two settings), a small neural network and two sizes of
+tree models. Without the public documents the share of flagged public documents rises from 4% to 13%.
+
+| F1 | D0 | D1 | D2a | D2b | D3 | D3f | D4 | D5 | D5b |
+|---|---|---|---|---|---|---|---|---|---|
+| pilot corpus (150 files) | 0.32 | 0.50 | 0.49 | 0.78 | 0.87 | 0.86 | 0.87 | 0.95 | 0.92 |
+| unseen file kinds (150 files) | 0.22 | 0.55 | 0.37 | 0.63 | 0.72 | 0.71 | @D4U@ | 0.75 | 0.84 |
+
+| Real documents flagged (upper bound for false alarms; not labelled) | D1 | D2b | D3 | D3f | D4 | D5 | D5b |
+|---|---|---|---|---|---|---|---|
+| 250 public documents, same sources as the training part, other articles and packages (`test_public.py`) | 21% | @D2BP@ | 35% | 7% | @D4P@ | 7% | 1% |
+| 2,378 technical documents of a Linux machine (run by the author of the app's content check) | - | - | 70% | 4% | - | 28% | 4% |
+
+How to read this:
+
+- The results are for synthetic files. D5b beats the other detectors on the unseen kinds, but with 150 files the
+  paired tests against D3 and D3f are not significant (McNemar p = 0.19 for both).
+- All detectors except D1 lose on the new kinds. D3 falls from 0.87 to 0.72: its rules were written while looking at
+  files of the old kinds.
+- D5 flags every letter with a phone number, because no harmless training kind had one. More kinds of files help more than
+  more files of the same kinds: D5b has the same settings as D5 and only more kinds and more public documents.
+- **Order of events.** D5 was fixed before it met `corpus/unseen`. D5b was made after these results were known and
+  retrained once more (part `train2`) after errors on the 2,378 technical documents had been described, so these are not
+  untouched tests for D5b. Its first version flagged 10% of them. D3f was tuned on other documents of that same machine.
+- The supervisor's example `serveriai.txt` (host, login, secret on three lines): D5 flags it (0.11, threshold 0.10), D5b
+  narrowly misses it (0.14, threshold 0.16); D2b, D3, D3f and D4 flag it.
+- One person wrote all templates, the old and the new ones.
+
+```bash
+python3 -m venv .venv-train && .venv-train/bin/pip install -r thesis/exp1/requirements-train.txt
+HF_HUB_DISABLE_XET=1 .venv-train/bin/python thesis/exp1/fetch_background.py --out /tmp/background
+.venv-train/bin/python thesis/exp1/train_d5.py --background /tmp/background      # about 1.5 minutes
+python3 thesis/exp1/run_detectors.py --corpus thesis/exp1/corpus/unseen --detectors D0,D1,D3,D3f,D5
+python3 thesis/exp1/evaluate.py --corpus thesis/exp1/corpus/unseen
+python3 thesis/exp1/test_public.py --background /tmp/background --detectors D1,D3,D3f,D5,D5b
+```
+
+`run_detectors.py` must not be used for D5 or D5b on the pilot corpus, nor for D5b on the unseen corpus: the final models
+have seen these kinds. `train_d5.py` writes those decisions from the fold models.
+
+Using the detector needs only the standard library: `trained_detector.detect(text, trained_detector.load(path))`. A model
+file has 18 KB; a small file takes about 0.5 ms.
+
+### Real files
+
+`real_files/` holds a program for Windows with which a person labels up to 100 of their own files; only counts are
+saved. See its README.
 
 ## Evaluation
 
