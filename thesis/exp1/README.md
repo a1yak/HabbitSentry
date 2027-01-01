@@ -364,7 +364,9 @@ How to read this:
 - Secrets are rare in ordinary mail (about 1 e-mail in 400 by this small sample), so for every detector nearly all flagged e-mails are
   false alarms.
 - **Limits.** English work e-mails of one company, more than 20 years old; no attachments, no Lithuanian or Russian, and
-  passwords shorter than today's. Labels by one AI annotator, not checked by a person. The search needs a keyword or a number shape, which favours D1 (it
+  passwords shorter than today's. Labels by one AI annotator, not checked by a person; most
+  e-mails were read in a shortened view (lines with digits or words such as "password", "login", "card"), so a secret in
+  plain words could be overlooked. The search needs a keyword or a number shape, which favours D1 (it
   looks for the same words, and flags a fifth of all harmless e-mails), and secrets without either are missing. Some e-mails in the second sample are alike (nine
   come from two standard notices with new passwords), so the intervals are somewhat too narrow.
 
