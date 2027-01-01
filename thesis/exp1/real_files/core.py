@@ -225,7 +225,7 @@ def summary(result, boot=0, seed=20270105, keep=lambda c: True):
     """Per detector: raw counts in the labelled sample, and precision, recall, F1 and the false-alarm share
     estimated for all files read; with boot > 0 also 95% bootstrap intervals (resampled inside the groups)."""
     rows = rows_of(result, keep)
-    by = {g: [r for r in rows if r[0] == g] for g in GROUPS}
+    by = {g: [r for r in rows if r[0] == g] for g in result["groups"]}
     rng = random.Random(seed)
     draws = [[r for g in by.values() if g for r in rng.choices(g, k=len(g))] for _ in range(boot)]
     out = {}
