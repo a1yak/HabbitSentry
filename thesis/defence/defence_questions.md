@@ -92,10 +92,12 @@ is rated by panel B (actionability, efficacy, comprehensibility; incorrect advic
 set-ups are compared with paired tests, Cochran's Q and McNemar with Holm correction (Sections 2.5 and 2.6).
 
 **15. What happened to the learning-to-rank recommender planned in MRW2?**
-It is not part of the research design, because too few labelled profiles are available to train it. The upskilling
-plan is a fixed mapping from each competency gap to a module, and the rule-based score is the interpretable baseline
-S0 of Experiment 2 (Sections 2.2 and 3.4). A learning catalogue for the competency gaps has been compiled for expert
-labelling: 21 resources for all twelve gaps (Section 3.7, Table 7). The instrument does not use it yet.
+It is not part of the research design, because too few labelled profiles are available to train it. The upskilling plan
+uses methods that need no training data: a fuzzy system sets the user's level in each area, a ranker orders the problems
+by severity and the learning resources by fit to that level, and an explainer gives the reason for each choice
+(Section 3.8, Table A3). The resources come from a catalogue of 47 items for all twelve competency gaps (Section 3.7,
+Table 7). The fuzzy rules and weights are my proposal. They are separate from the fuzzy variant S2 of Experiment 2, whose
+rules are agreed with experts (Section 2.4).
 
 ---
 
