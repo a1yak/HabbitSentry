@@ -12,6 +12,7 @@ from xml.sax.saxutils import escape
 EXTENSIONS = {
     "txt": ".txt", "md": ".md", "csv": ".csv", "json": ".json", "ini": ".ini",
     "env": ".env", "yaml": ".yml", "conf": ".conf", "docx": ".docx",
+    "xml": ".xml", "py": ".py", "sh": ".sh", "log": ".log", "html": ".html",  # unseen-kinds corpus only
 }
 
 _FIXED_TIME = (2026, 1, 1, 0, 0, 0)

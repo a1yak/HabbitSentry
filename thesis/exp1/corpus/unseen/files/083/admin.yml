@@ -1,0 +1,12 @@
+services:
+  web:
+    image: shop/web:4.16.36
+    ports:
+      - "8080:80"
+    environment:
+      LANG: en_GB.UTF-8
+      CACHE_URL: redis://:Yellowrocket4107@cache:6379/0
+      QUEUE_URL: amqp://hannah_1988:NVr2jyNsuJNTJMcQI@git.clinic.example.com:5672/
+    restart: unless-stopped
+  cache:
+    image: redis:7

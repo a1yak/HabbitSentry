@@ -1,0 +1,12 @@
+services:
+  web:
+    image: shop/web:2.12.33
+    ports:
+      - "8080:80"
+    environment:
+      LANG: en_GB.UTF-8
+      CACHE_URL: redis://:Yellowyellow4361@cache:6379/0
+      QUEUE_URL: amqp://leo73:Rocketrocket9937@nas.clinic.example.com:5672/
+    restart: unless-stopped
+  cache:
+    image: redis:7

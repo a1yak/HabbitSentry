@@ -1,0 +1,10 @@
+для машины git.klinika.test
+
+-----BEGIN PRIVATE KEY-----
+iC5cnRVi1j+M4rOclwutMjthSwKcy2XEpHb0z43RttY/soBqSYr4Jt1SptyvcIgz
+2qYw9kaJl+BGU24QVLiXcaA1WDl7bKjW8mfYpp+j14NpBLvNRmWUklh4aSZ8uu4n
+ERHa9z9ZbIlrSF3LVDv+A+JmJD2572YSvTtAjnNwOz+zPUkuXzl3IYkf68mDvd8d
+pmaTIJyIkZrT9IukEMJLBIPARH3JN/E+4VX1O3/DpzMbIBbeVTXMjfYReQDujK39
+ZC5l74FJYpQkkXhphDk+sKoZ0eA2aalWKD3PO2WIg/pyizSLTPbKTNSqSE1YfSUa
+so9ffLJcQKgIqL6y5LHrCo/h+EnYyVJhKLR9yRwLapbh8f8yGwkW1C/qeiBjVOkC
+-----END PRIVATE KEY-----

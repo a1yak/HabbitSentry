@@ -1,0 +1,10 @@
+for the clinic.example.net machine
+
+-----BEGIN PRIVATE KEY-----
+K+61Fv2fI9C6TkJ8lB/ahk7H2M9MOYVfAX2K4lxwqs/qesxQxmLSh/q9qvla7Dme
+0e+fgTGjoH+7Zj/BrcY1jGQDEbf4jWM2E+9HMmPWF+4nxEBDzsoUwvelfsAlR3g1
+ui3JB5hmKrZ+rT+6GP6up7M/hSwoFvBw3Th1pvdlG1FqZTUgIQmPZcgjel0czJKh
+ydaBJWZsPYlrpgeQ7uSkck5AzrrBG5j1qaI0ZykUB3pfJsjhl6MZ/g19S3c0VqBL
+dtNGHZo9i/71GPot13pyFkKGLfX2FdZj8RIp4n8Vre9wIvAFui6DjYkFylSSouIc
+F+n7y/IwXMqW4sjmdQq5TVelW+pmKZVuatKmOjBQQBtpdX/Bxzl21LEXvlXedKZ4
+-----END PRIVATE KEY-----

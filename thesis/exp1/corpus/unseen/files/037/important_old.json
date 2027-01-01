@@ -1,0 +1,14 @@
+{
+  "name": "sait-sada",
+  "lockfileVersion": 3,
+  "packages": {
+    "node_modules/tiny-date": {
+      "version": "3.11.9",
+      "integrity": "sha512-LwDRmDubrLpUXEp6DODUAf3+HypyNzCt69sjbR7NC6y7HnKJRDDi/4KMForobKOw6Iq+R6Z26/L3RNan8awkkQ=="
+    },
+    "node_modules/left-align": {
+      "version": "4.16.40",
+      "integrity": "sha512-blapdTmtXWV9W8hEgBYQbBW+gywtPgjUIdKjOJUumcchbXDEK7euKfLHTKwT303j8pODar9TAhjE65xklaIpiA=="
+    }
+  }
+}

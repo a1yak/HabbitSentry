@@ -1,0 +1,18 @@
+{
+  "name": "sodo-svetaine",
+  "lockfileVersion": 3,
+  "packages": {
+    "node_modules/path-join": {
+      "version": "1.0.19",
+      "integrity": "sha512-/wLTwbm5F9pR+WVgjAwifl6EJjRUHhw79p1ztPlEGfrBKrwCwSIUV3VziKdPgVoABfBv+3QA1TQRS+VwBBF18Q=="
+    },
+    "node_modules/left-align": {
+      "version": "3.14.21",
+      "integrity": "sha512-mGxG2HVqvz+rUdseUdP+Kz0cZmN6f9RPBONiaWNMSl3jVHb6jb1Tr5PlJ34Uu4T155r1CKkN70PHPq5W9+UyRg=="
+    },
+    "node_modules/tiny-date": {
+      "version": "4.6.38",
+      "integrity": "sha512-SWkoiJK+STOIlzHxA/NA4BCe0tUejbV2v6VEISaYSnqhHLNiKJ+grmPC+QFWsDdtn+jxY6ddGHcvZ0nwkYvTOg=="
+    }
+  }
+}

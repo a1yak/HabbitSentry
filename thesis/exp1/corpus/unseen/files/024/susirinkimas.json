@@ -1,0 +1,13 @@
+{
+  "customerId": 28911,
+  "firstName": "Jurgita",
+  "lastName": "Navickienė",
+  "birthDate": "1992-11-13",
+  "nationalId": "49211133338",
+  "phone": "+370 650 95212",
+  "newsletter": true,
+  "payout": {
+    "iban": "LT94 0674 8027 7208 1684",
+    "currency": "EUR"
+  }
+}

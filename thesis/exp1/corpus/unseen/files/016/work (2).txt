@@ -1,0 +1,4 @@
+Prekybos tinklas patvirtino duomenų nutekėjimą
+Prekybos tinklas 23.06.2024 pranešė, kad įsilaužėliai nukopijavo klientų duomenų bazę, kurioje apie 299 tūkst. įrašų.
+Bazėje buvo el. pašto adresai ir maišos funkcija apsaugoti slaptažodžiai. Kortelių duomenys laikomi atskirai ir nenukentėjo, teigia įmonė.
+Tyrėjai sako, kad „123456“ ir „qwerty“ tebėra vieni dažniausių slaptažodžių tokiuose duomenyse.
